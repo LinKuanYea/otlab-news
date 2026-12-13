@@ -1,0 +1,91 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import BarChart from '../../components/BarChart.astro';
+import VerificationTable from '../../components/VerificationTable.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const d = post.data;
+const { Content } = await render(post);
+const date = d.date.toLocaleDateString('zh-TW', { timeZone: 'Asia/Taipei', year: 'numeric', month: 'long', day: 'numeric' });
+---
+<Base title={d.title} description={d.summary}>
+  <article>
+    <p class="meta"><span class="kind">{d.type}</span> <time datetime={d.date.toISOString().slice(0, 10)}>{date}</time>
+      {d.tags.map((t) => <span class="tag">{t}</span>)}</p>
+    <h1>{d.title}</h1>
+    <p class="dek">{d.summary}</p>
+
+    <section class="video" aria-label="影片">
+      {d.video.youtube_id ? (
+        <div class="yt">
+          <iframe src={`https://www.youtube-nocookie.com/embed/${d.video.youtube_id}`} title={`影片：${d.title}`}
+            loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      ) : (
+        <p class="novid">影片{d.video.status === '製作中' ? '製作中' : '還沒上傳'}，先放文字版和查證紀錄。</p>
+      )}
+    </section>
+
+    <section class="body">
+      <Content />
+    </section>
+
+    {d.charts.map((c, i) => <BarChart id={`${post.id}-${i}`} {...c} />)}
+
+    <section class="box">
+      <h2>這篇的依據</h2>
+      <p><strong>{d.primary.title}</strong><br />
+        {d.primary.authors && <>{d.primary.authors}・</>}{d.primary.id}{d.primary.published && <>・{d.primary.published}</>}<br />
+        狀態：{d.primary.status}</p>
+      {d.primary.disclosures.length > 0 && (
+        <p>揭露：{d.primary.disclosures.join(' ')}</p>
+      )}
+      <ul class="src">
+        {d.sources.map((s) => (
+          <li>{s.url ? <a href={s.url} rel="noopener">{s.title}</a> : s.title}（{s.kind}）<br /><span class="muted">授權：{s.license}{s.note && `；${s.note}`}</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="verify">
+      <h2>查證紀錄</h2>
+      <p class="muted">查證日期 {d.verification.checked_on}（台北）・方法：{d.verification.method}・讀過：{d.verification.read}{d.verification.reviewed_by && `・把關：${d.verification.reviewed_by}`}</p>
+      <VerificationTable rows={d.verification.rows} />
+      {d.verification.notes.length > 0 && <ul>{d.verification.notes.map((n) => <li>{n}</li>)}</ul>}
+    </section>
+
+    <section class="box">
+      <h2>AI 參與與分工</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>工作</th><th>誰做的</th></tr></thead>
+        <tbody>{d.ai_roles.map((r) => <tr><td>{r.task}</td><td>{r.by}</td></tr>)}</tbody>
+      </table></div>
+    </section>
+
+    <section id="corrections">
+      <h2>更正紀錄</h2>
+      {d.corrections.length === 0 ? <p class="muted">發布後還沒有更正。</p> : (
+        <ul>{d.corrections.map((c) => <li><strong>{c.date}</strong>：{c.what}{c.why && `（${c.why}）`}</li>)}</ul>
+      )}
+    </section>
+  </article>
+</Base>
+
+<style>
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--mute); font-size: 14px; margin: 0; }
+  h1 { font-size: clamp(28px, 6vw, 40px); margin: 10px 0 8px; }
+  .dek { font-size: 19px; color: var(--mute); margin: 0 0 18px; }
+  .yt { position: relative; aspect-ratio: 9 / 16; max-width: 360px; margin: 0 auto; }
+  .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .novid { background: var(--panel); padding: 12px 14px; margin: 0; }
+  .body { font-size: 18px; }
+  .box { background: var(--panel); padding: 2px 16px 10px; margin: 28px 0; }
+  .src { padding-left: 1.2em; }
+  section h2 { font-size: 22px; margin-top: 30px; }
+</style>

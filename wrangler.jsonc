@@ -1,0 +1,10 @@
+{
+  // news.otlab.org：純靜態網站，由 Workers 的靜態資源提供
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "otlab-news",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
