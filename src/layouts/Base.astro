@@ -4,7 +4,7 @@ interface Props {
   description?: string;
 }
 const { title, description = '科技時事與科普，每篇附公開查證紀錄。' } = Astro.props;
-const siteName = 'otlab 查證新聞';
+const siteName = 'OTLab 新聞網';
 const full = title === siteName ? title : `${title}｜${siteName}`;
 ---
 <!doctype html>
@@ -67,7 +67,7 @@ const full = title === siteName ? title : `${title}｜${siteName}`;
   <body>
     <header class="site">
       <div class="wrap">
-        <a class="brand" href="/">otlab <span>查證新聞</span></a>
+        <a class="brand" href="/">OTLab <span>新聞網</span></a>
         <nav class="site" aria-label="主選單">
           <a href="/">最新</a>
           <a href="/about/">關於與查證方法</a>
@@ -82,6 +82,7 @@ const full = title === siteName ? title : `${title}｜${siteName}`;
       <div class="wrap">
         <p>稿子、查證表與畫面由 AI 協助製作，每篇由林老師審核後才發布。發布後的修改都公開記錄在<a href="/corrections/">更正紀錄</a>。</p>
         <p>引用的論文與報導，版權屬原作者；本站的圖表都是自己畫的。</p>
+        <p>本站文字與自繪圖表採用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" rel="license">CC BY 4.0</a> 授權，轉載或用於教學請註明出處「OTLab 新聞網」。引用的原始資料不在此授權範圍內。</p>
       </div>
     </footer>
   </body>

@@ -8,7 +8,7 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
 const fmt = (d: Date) => d.toLocaleDateString('zh-TW', { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric' });
 const types = ['全部', '時事', '科普'];
 ---
-<Base title="otlab 查證新聞">
+<Base title="OTLab 新聞網">
   <section class="intro">
     <h1>科技新聞，附上查證紀錄</h1>
     <p>給高中生的科技時事與科普短片。每一篇都有文字版，也公開每一句話對照的原文出處和查證結果。</p>
