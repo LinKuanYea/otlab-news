@@ -5,8 +5,9 @@ date: 2026-12-14
 summary: 美國九成的地方公共事務搜尋都跳出 AI 摘要。實驗中，有摘要的結果被評得更相關、更可信，想點進來源的人卻從六成多掉到三成多。
 tags: [AI 搜尋, 資訊素養]
 video:
-  status: 未上傳
+  status: 製作中
   style: 白板手繪
+  checked_on: "2026-12-14"
 primary:
   title: Generative AI search boosts perceived result quality regardless of the underlying information availability
   authors: Aubin Le Quéré、Corpus、Dong、Naaman

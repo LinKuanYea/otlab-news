@@ -44,13 +44,23 @@ const posts = defineCollection({
     summary: z.string(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
+    // 影片：status 照 YouTube 上的實際狀態寫。scripts/sync-videos.mjs 會定時到 YouTube 核對並回填。
     video: z
       .object({
-        youtube_id: z.string().optional(), // 還沒上傳就留空
-        status: z.enum(['已上傳', '未上傳', '製作中']).default('未上傳'),
+        youtube_id: z.string().optional(), // 上傳後填；公開、不公開、私人都要填
+        status: z.enum(['公開', '不公開', '私人', '未上傳', '製作中']).default('未上傳'),
         style: z.string().optional(), // 例如 白板手繪、迷因大字
+        checked_on: z.string().optional(), // 最後一次到 YouTube 核對狀態的日期（台北）
+        // 影片和文字版不一樣的地方（例如影片是查證前做的）。有寫就會顯示在影片上方。
+        differs: z.array(z.string()).default([]),
       })
-      .default({ status: '未上傳' }),
+      .refine((v) => !['公開', '不公開', '私人'].includes(v.status) || !!v.youtube_id, {
+        message: '影片狀態是公開、不公開或私人時，一定要填 youtube_id',
+      })
+      .refine((v) => !v.youtube_id || ['公開', '不公開', '私人'].includes(v.status), {
+        message: '填了 youtube_id，狀態就要是公開、不公開或私人',
+      })
+      .default({ status: '未上傳', differs: [] }),
     // 主要依據（論文或官方報告）
     primary: z.object({
       title: z.string(),

@@ -6,8 +6,9 @@ summary: 很多假聲音資料集裡，真假聲音的長度、空白、音量�
 tags: [深偽, AI 偵測]
 video:
   youtube_id: "1_WwQxmp-KM"
-  status: 已上傳
+  status: 公開
   style: 白板手繪
+  checked_on: "2026-12-14"
 primary:
   title: "Right for the Wrong Reasons: Trivial Shortcuts in Audio Deepfake Datasets"
   authors: Müller、Kawa 等人

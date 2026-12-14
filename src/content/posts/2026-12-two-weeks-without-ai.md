@@ -6,8 +6,9 @@ summary: 625 位每天用 ChatGPT 的美國人，抽籤停用 AI 兩週。停用
 tags: [AI 與生活, 心理健康]
 video:
   youtube_id: "jhWIsPoxYsg"
-  status: 已上傳
+  status: 公開
   style: 白板手繪
+  checked_on: "2026-12-14"
 primary:
   title: AI Deactivation Reduces Loneliness and Increases Social Interaction
   authors: Zhao、Wang、Zhang、Ibrahim、Kraut、Yang

@@ -20,9 +20,11 @@
 | `summary` | 是 | 一兩句重點，列表和分享預覽會用 |
 | `tags` | | 主題標籤 |
 | `draft` | | `true` 就不發布 |
-| `video.youtube_id` | | YouTube 影片 ID，上傳後才填 |
-| `video.status` | | `已上傳`、`未上傳`、`製作中` |
+| `video.youtube_id` | | YouTube 影片 ID。狀態是公開、不公開或私人時一定要填 |
+| `video.status` | | 照 YouTube 上的實際狀態寫：`公開`、`不公開`（有連結才看得到）、`私人`、`未上傳`、`製作中`。公開和不公開會嵌入影片 |
 | `video.style` | | 例如 `白板手繪`、`迷因大字` |
+| `video.checked_on` | | 最後一次到 YouTube 核對的日期 |
+| `video.differs[]` | | 影片和文字版不一致的地方。影片已公開但內容有舊說法時寫這裡，頁面會在影片上方註明「以文字版為準」，不要為了這個把狀態改成未上傳 |
 | `primary` | 是 | 主要依據：`title`、`authors`、`id`、`url`、`published`、`status`（預印本、官方自行公布……）、`disclosures`（利益關係、經費來源） |
 | `sources[]` | | 所有來源：`title`、`url`、`kind`（論文／官方／新聞／其他）、`license`、`note` |
 | `verification.checked_on` | 是 | 查證日期，要加引號，例如 `"2026-12-14"` |
@@ -40,6 +42,20 @@
 - 查證表的值一律加雙引號（例如 `note: "3,143 個郡"`），因為數字裡的逗號會讓 YAML 讀錯。
 - 圖表只放原文寫得清楚的數字，`note` 寫頁碼。
 
-## 從 Shorts 素材產生
+## 影片狀態怎麼保持正確
 
-Shorts 的稿子（`script.json`）和驗證紀錄（`verification.md`）可以直接轉成一篇：稿子的句子變成內文段落，驗證表變成 `verification.rows`，「這版改了什麼」寫進 `verification.notes`。
+`video` 欄位不靠人記得回來改。`scripts/sync-videos.mjs` 會到 YouTube 核對：
+
+- 已經有 `youtube_id` 的，核對是公開、不公開、私人還是被刪除。
+- 還沒有 ID 的，到頻道 RSS 找標題一樣的公開影片，找到就填上 ID、改成公開。
+- 被刪除的影片只會警告，不會自動改。
+
+`node scripts/sync-videos.mjs` 只列結果，加 `--write` 才會改檔。影片上傳或改成公開後跑一次，改完推上 `main`。
+
+## 從 Shorts 素材寫成文章
+
+Shorts 的稿子（`script.json`）和驗證紀錄（`verification.md`）是起點，不是文章本身。不要把講稿照抄成內文：
+
+- 回到完整原始資料（論文全文、官方公告、報導原文），補上 Shorts 放不下的東西：背景、研究方法、樣本和數字、限制、不同說法。
+- 原文有清楚的數字可以比較時，就放圖表（`charts`），`note` 寫頁碼。
+- 驗證表變成 `verification.rows`，文章新增的每個說法也要有一列，`result` 寫 `新增`；「這版改了什麼」寫進 `verification.notes`。

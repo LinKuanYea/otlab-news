@@ -5,8 +5,9 @@ date: 2026-12-14
 summary: 新加坡和瑞士的團隊測試 ChatGPT：叫它忘掉的 24 個欄位，換個新對話填表時還是填了 16 個。大規模測試中，ChatGPT 和 Claude 平均四成到六成多的情況，用上了被要求不要記或不要用的資訊。
 tags: [AI 記憶, 隱私]
 video:
-  status: 未上傳
+  status: 製作中
   style: 白板手繪
+  checked_on: "2026-12-14"
 primary:
   title: "MemCtrl: Do users have control over their agent's memory?"
   authors: Yao Tong、Jie Zhang、Avital Shafran、Florian Tramèr、Reza Shokri
@@ -77,7 +78,7 @@ verification:
       note: "觀點與互動，不是論文的事實"
   notes:
     - 查證時修改：第 8 句「該忘掉的資訊」改成「被要求不要記或不要用的資訊」，因為 39.4%–64.7% 是三種指令合起來的結果。
-    - 這支影片是在查證前做的，影片第 8 句仍是舊說法；影片改好之前，本頁先不放影片。
+    - 這支影片是在查證前做的，影片第 8 句仍是舊說法；影片正依查證結果重新配音，改好後再放上來。
 charts:
   - title: 換個新對話填表，AI 填了多少欄位
     unit: "%"

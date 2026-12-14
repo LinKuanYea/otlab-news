@@ -5,8 +5,12 @@ date: 2026-12-14
 summary: Reddit 宣布在美國和多數國家用 AI 預測使用者年齡。被判定未滿 18 歲的帳號會被限制功能；猜錯的大人可以自己證明年齡，不證明也能繼續用。
 tags: [隱私, 社群平台, 年齡驗證]
 video:
-  status: 未上傳
+  youtube_id: "7_1QWr7JbBM"
+  status: 公開
   style: 白板手繪
+  checked_on: "2026-12-14"
+  differs:
+    - "影片第 8 句說，被猜錯的大人「要」透過 App Store、上傳證件或自拍來證明年齡。這是查證前的說法：報導寫的是證明年齡是自願的，大人可以證明，不證明也能繼續用，只是功能受限。"
 primary:
   title: Expanding safeguards for teens on Reddit（Reddit 官方公告）
   authors: Reddit
@@ -60,14 +64,17 @@ verification:
       note: "觀點與互動，不是報導的事實"
   notes:
     - 查證時修改：第 8 句「要」證明改成「可以」證明，並補上不證明也能繼續使用。
-    - 這支影片是在查證前做的，影片第 8 句仍是舊說法；影片改好之前，本頁先不放影片。
+    - 這支影片是在查證前做的，影片第 8 句仍是舊說法，影片上方有註明，以文字版為準。
     - Reddit 官方公告這次無法直接讀取，以兩篇報導互相核對；之後能讀到原文會再對一次。
 ai_roles:
   - { task: 選題、讀報導、寫稿, by: AI（Claude） }
   - { task: 逐句對照報導、寫查證表, by: AI（Claude） }
   - { task: 白板畫面（程式繪製）, by: AI（Claude） }
   - { task: 審稿、確認查證、決定發布, by: 林老師 }
-corrections: []
+corrections:
+  - date: "2026-12-14"
+    what: 補上影片。影片早已在 YouTube 公開，本頁原本誤寫「影片還沒上傳」。
+    why: 影片上傳公開後，沒有人回頭更新本站的影片欄位。現在加了一支程式，會到 YouTube 核對每篇的影片狀態，有出入就改正。
 ---
 
 AI 開始猜你幾歲了。
