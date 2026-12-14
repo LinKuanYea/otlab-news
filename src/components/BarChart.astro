@@ -1,5 +1,7 @@
 ---
-// 互動長條圖：點或滑過長條看數字與說明；沒有 JavaScript 也看得到下面的表格。
+// 互動長條圖：點或滑過長條看數字與說明；沒有 JavaScript 也看得到數字和下面的表格。
+// 用一般的 HTML 排版（不是 SVG 縮放），所以字不會被縮小，標籤也不會被長條蓋住：
+// 寬的時候標籤在左、長條在右；圖表窄於 520px 時，標籤放在長條上方一整行。
 interface Bar { label: string; value: number; detail?: string }
 interface Group { label: string; bars: Bar[] }
 interface Props {
@@ -13,72 +15,83 @@ interface Props {
 const { title, unit = '%', max, note, groups, id } = Astro.props;
 const all = groups.flatMap((g) => g.bars.map((b) => ({ ...b, group: g.label })));
 const top = max ?? Math.max(...all.map((b) => b.value)) * 1.1;
-const rowH = 44;
-const labelW = 120;
-const width = 640;
-const plotW = width - labelW - 70;
-const height = all.length * rowH + groups.length * 26 + 10;
-let y = 6;
-const rows: { kind: 'g' | 'b'; y: number; label: string; value?: number; detail?: string; i?: number }[] = [];
+// 保留原始資料的小數位數（最多兩位），0.33 不會被四捨五入成 0.3
+const fmt = (v: number) =>
+  `${v.toLocaleString('zh-TW', { maximumFractionDigits: 2 })}${unit === '%' ? '%' : ' ' + unit}`;
+const pct = (v: number) => `${Math.max(0.5, Math.min(100, (v / top) * 100))}%`;
+const showGroup = groups.length > 1 || groups.some((g) => g.label);
 let i = 0;
-for (const g of groups) {
-  if (groups.length > 1 || g.label) {
-    rows.push({ kind: 'g', y: y + 16, label: g.label });
-    y += 26;
-  }
-  for (const b of g.bars) {
-    rows.push({ kind: 'b', y, label: b.label, value: b.value, detail: b.detail, i: i++ });
-    y += rowH;
-  }
-}
-const fmt = (v: number) => `${Number.isInteger(v) ? v : v.toFixed(1)}${unit}`;
+const rows = groups.map((g) => ({
+  label: g.label,
+  bars: g.bars.map((b) => ({ ...b, i: i++ })),
+}));
 ---
 <figure class="chart" data-chart={id}>
   <figcaption class="ct">{title}</figcaption>
-  <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={title}>
-    {rows.map((r) =>
-      r.kind === 'g' ? (
-        <text x="0" y={r.y} class="gl">{r.label}</text>
-      ) : (
-        <g class="bar" tabindex="0" role="button"
-           aria-label={`${r.label}：${fmt(r.value!)}${r.detail ? '，' + r.detail : ''}`}
-           data-i={r.i} data-text={`${r.label}：${fmt(r.value!)}${r.detail ? '（' + r.detail + '）' : ''}`}>
-          <text x={labelW - 10} y={r.y + 25} text-anchor="end" class="bl">{r.label}</text>
-          <rect x={labelW} y={r.y + 8} width={plotW} height="26" class="track" />
-          <rect x={labelW} y={r.y + 8} width={Math.max(2, (r.value! / top) * plotW)} height="26"
-                class={`fill c${r.i! % 2}`} style={`--w:${Math.max(2, (r.value! / top) * plotW)}px`} />
-          <text x={labelW + Math.max(2, (r.value! / top) * plotW) + 8} y={r.y + 26} class="bv">{fmt(r.value!)}</text>
-        </g>
-      ),
-    )}
-  </svg>
+  <div class="plot">
+    {rows.map((g) => (
+      <div class="grp" role="group" aria-label={g.label || title}>
+        {showGroup && g.label && <p class="gl">{g.label}</p>}
+        {g.bars.map((b) => (
+          <button type="button" class={`bar c${b.i % 2}`}
+                  data-text={`${b.label}：${fmt(b.value)}${b.detail ? '（' + b.detail + '）' : ''}`}>
+            <span class="bl">{b.label}</span>
+            <span class="track" aria-hidden="true"><span class="fill" style={`--w:${pct(b.value)}`}></span></span>
+            <span class="bv">{fmt(b.value)}</span>
+          </button>
+        ))}
+      </div>
+    ))}
+  </div>
   <p class="readout" aria-live="polite">點一下長條看說明。</p>
   {note && <p class="cn">資料：{note}</p>}
   <details class="raw">
     <summary>看原始數字</summary>
-    <table>
-      <thead><tr><th>組別</th><th>項目</th><th>數值</th><th>說明</th></tr></thead>
-      <tbody>
-        {all.map((b) => (<tr><td>{b.group}</td><td>{b.label}</td><td>{fmt(b.value)}</td><td>{b.detail ?? ''}</td></tr>))}
-      </tbody>
-    </table>
+    <div class="tw">
+      <table>
+        <thead><tr><th>組別</th><th>項目</th><th>數值</th><th>說明</th></tr></thead>
+        <tbody>
+          {all.map((b) => (<tr><td>{b.group}</td><td>{b.label}</td><td>{fmt(b.value)}</td><td>{b.detail ?? ''}</td></tr>))}
+        </tbody>
+      </table>
+    </div>
   </details>
 </figure>
 
 <style>
-  .chart { margin: 28px 0; padding: 16px; background: var(--panel); }
-  .ct { font-weight: 700; margin-bottom: 8px; }
-  svg { width: 100%; height: auto; display: block; font-size: 15px; }
-  .gl { font-weight: 700; fill: var(--mute); font-size: 14px; }
-  .bl { fill: var(--ink); }
-  .bv { fill: var(--ink); font-weight: 700; }
-  .track { fill: var(--rule); opacity: .45; }
-  .fill { transition: opacity .15s; }
-  .fill.c0 { fill: var(--bar); }
-  .fill.c1 { fill: var(--bar2); }
-  .bar { cursor: pointer; outline: none; }
-  .bar:focus-visible .track { stroke: var(--ink); stroke-width: 2; }
+  .chart { margin: 28px 0; padding: 16px; background: var(--panel); container-type: inline-size; }
+  .ct { font-weight: 700; margin-bottom: 10px; line-height: 1.5; }
+  .grp + .grp { margin-top: 14px; }
+  .gl { margin: 0 0 4px; font-weight: 700; color: var(--mute); font-size: 14px; }
+  .bar {
+    display: grid;
+    grid-template-columns: minmax(6em, 11em) minmax(0, 1fr) auto;
+    grid-template-areas: "l t v";
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 4px;
+    width: 100%;
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .bl { grid-area: l; font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; text-align: right; }
+  .track { grid-area: t; display: block; height: 24px; background: color-mix(in srgb, var(--rule) 45%, transparent); }
+  .fill { display: block; height: 100%; width: var(--w); transition: opacity .15s; }
+  .c0 .fill { background: var(--bar); }
+  .c1 .fill { background: var(--bar2); }
+  .bv { grid-area: v; font-weight: 700; font-size: 15px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .bar:focus-visible { outline: 3px solid var(--bar); outline-offset: 2px; }
   .chart.has-active .bar:not(.active) .fill { opacity: .35; }
+  @container (max-width: 520px) {
+    .bar { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "l l" "t v"; }
+    .bl { text-align: left; }
+  }
   @media (prefers-reduced-motion: no-preference) {
     .chart.ready .fill { animation: grow .7s ease-out both; }
     @keyframes grow { from { width: 0; } to { width: var(--w); } }
@@ -86,14 +99,15 @@ const fmt = (v: number) => `${Number.isInteger(v) ? v : v.toFixed(1)}${unit}`;
   .readout { min-height: 1.6em; margin: 8px 0 0; font-weight: 700; }
   .cn { margin: 4px 0 0; font-size: 14px; color: var(--mute); }
   .raw { margin-top: 8px; font-size: 14px; }
+  .tw { overflow-x: auto; }
 </style>
 
 <script>
   for (const fig of document.querySelectorAll<HTMLElement>('figure.chart')) {
     fig.classList.add('ready');
     const out = fig.querySelector<HTMLElement>('.readout')!;
-    const bars = [...fig.querySelectorAll<SVGGElement>('.bar')];
-    const pick = (b: SVGGElement) => {
+    const bars = [...fig.querySelectorAll<HTMLButtonElement>('.bar')];
+    const pick = (b: HTMLButtonElement) => {
       bars.forEach((x) => x.classList.toggle('active', x === b));
       fig.classList.add('has-active');
       out.textContent = b.dataset.text ?? '';
@@ -102,9 +116,6 @@ const fmt = (v: number) => `${Number.isInteger(v) ? v : v.toFixed(1)}${unit}`;
       b.addEventListener('click', () => pick(b));
       b.addEventListener('mouseenter', () => pick(b));
       b.addEventListener('focus', () => pick(b));
-      b.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(b); }
-      });
     }
   }
 </script>
