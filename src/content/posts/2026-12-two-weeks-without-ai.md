@@ -5,7 +5,8 @@ date: 2026-12-14
 summary: 625 位每天用 ChatGPT 的美國人，抽籤停用 AI 兩週。停用那組寂寞感稍低、當面互動變多，工作時間沒有變少，差距不大。
 tags: [AI 與生活, 心理健康]
 video:
-  status: 未上傳
+  youtube_id: "jhWIsPoxYsg"
+  status: 已上傳
   style: 白板手繪
 primary:
   title: AI Deactivation Reduces Loneliness and Increases Social Interaction
