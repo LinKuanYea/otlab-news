@@ -1,0 +1,81 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+// 每篇一個 Markdown 檔：src/content/posts/<id>.md
+// 欄位說明見 docs/format.md
+
+const source = z.object({
+  title: z.string(),
+  url: z.string().url().optional(),
+  kind: z.enum(['論文', '官方', '新聞', '其他']).default('其他'),
+  // 授權：只有 CC BY 或 CC0 的圖才可以直接放，其餘一律自己畫
+  license: z.string().default('未確認'),
+  note: z.string().optional(),
+});
+
+const check = z.object({
+  line: z.string(), // 稿子第幾句，例如 "3" 或 "12–15"
+  claim: z.string(), // 稿子的說法
+  where: z.string(), // 原文位置：頁碼或段落
+  result: z.enum(['正確', '已修正', '新增', '觀點', '未確認', '錯誤']),
+  note: z.string().optional(),
+});
+
+const chart = z.object({
+  title: z.string(),
+  unit: z.string().default('%'),
+  max: z.number().optional(),
+  note: z.string().optional(), // 圖下的說明，含出處頁碼
+  groups: z.array(
+    z.object({
+      label: z.string(), // 例如 "商用偵測器"
+      bars: z.array(z.object({ label: z.string(), value: z.number(), detail: z.string().optional() })),
+    }),
+  ),
+});
+
+const posts = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),
+  schema: z.object({
+    title: z.string(),
+    type: z.enum(['時事', '科普']),
+    date: z.coerce.date(), // 網站發布日（台北）
+    summary: z.string(),
+    tags: z.array(z.string()).default([]),
+    draft: z.boolean().default(false),
+    video: z
+      .object({
+        youtube_id: z.string().optional(), // 還沒上傳就留空
+        status: z.enum(['已上傳', '未上傳', '製作中']).default('未上傳'),
+        style: z.string().optional(), // 例如 白板手繪、迷因大字
+      })
+      .default({ status: '未上傳' }),
+    // 主要依據（論文或官方報告）
+    primary: z.object({
+      title: z.string(),
+      authors: z.string().optional(),
+      id: z.string().optional(), // 例如 arXiv:2612.08402
+      url: z.string().url().optional(),
+      published: z.string().optional(),
+      status: z.string(), // 預印本、作者註明某會議接受、官方自行公布……
+      disclosures: z.array(z.string()).default([]), // 利益關係、經費來源
+    }),
+    sources: z.array(source).default([]),
+    verification: z.object({
+      checked_on: z.string(), // 查證日期（台北）
+      method: z.string(), // 例如 下載全文逐句對照
+      read: z.string(), // 讀過哪些頁
+      rows: z.array(check),
+      notes: z.array(z.string()).default([]),
+      reviewed_by: z.string().optional(), // 誰最後把關
+    }),
+    ai_roles: z.array(z.object({ task: z.string(), by: z.string() })),
+    charts: z.array(chart).default([]),
+    corrections: z
+      .array(z.object({ date: z.string(), what: z.string(), why: z.string().optional() }))
+      .default([]),
+  }),
+});
+
+export const collections = { posts };

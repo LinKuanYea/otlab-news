@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const posts = await getCollection('posts', ({ data }) => !data.draft);
+const all = posts
+  .flatMap((p) => p.data.corrections.map((c) => ({ ...c, id: p.id, title: p.data.title })))
+  .sort((a, b) => b.date.localeCompare(a.date));
+---
+<Base title="更正紀錄">
+  <h1>更正紀錄</h1>
+  <p>文章發布後的每一次更正都列在這裡：哪一天、哪一篇、改了什麼、為什麼。發布前在查證時改的地方，寫在各篇的查證紀錄裡。</p>
+  {all.length === 0 ? (
+    <p class="muted">目前還沒有發布後的更正。</p>
+  ) : (
+    <div class="scroll"><table>
+      <thead><tr><th>日期</th><th>文章</th><th>改了什麼</th><th>為什麼</th></tr></thead>
+      <tbody>
+        {all.map((c) => (
+          <tr><td>{c.date}</td><td><a href={`/posts/${c.id}/#corrections`}>{c.title}</a></td><td>{c.what}</td><td>{c.why ?? ''}</td></tr>
+        ))}
+      </tbody>
+    </table></div>
+  )}
+</Base>
+
+<style>
+  h1 { font-size: clamp(28px, 6vw, 38px); }
+</style>

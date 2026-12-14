@@ -1,0 +1,110 @@
+---
+// 互動長條圖：點或滑過長條看數字與說明；沒有 JavaScript 也看得到下面的表格。
+interface Bar { label: string; value: number; detail?: string }
+interface Group { label: string; bars: Bar[] }
+interface Props {
+  title: string;
+  unit?: string;
+  max?: number;
+  note?: string;
+  groups: Group[];
+  id: string;
+}
+const { title, unit = '%', max, note, groups, id } = Astro.props;
+const all = groups.flatMap((g) => g.bars.map((b) => ({ ...b, group: g.label })));
+const top = max ?? Math.max(...all.map((b) => b.value)) * 1.1;
+const rowH = 44;
+const labelW = 120;
+const width = 640;
+const plotW = width - labelW - 70;
+const height = all.length * rowH + groups.length * 26 + 10;
+let y = 6;
+const rows: { kind: 'g' | 'b'; y: number; label: string; value?: number; detail?: string; i?: number }[] = [];
+let i = 0;
+for (const g of groups) {
+  if (groups.length > 1 || g.label) {
+    rows.push({ kind: 'g', y: y + 16, label: g.label });
+    y += 26;
+  }
+  for (const b of g.bars) {
+    rows.push({ kind: 'b', y, label: b.label, value: b.value, detail: b.detail, i: i++ });
+    y += rowH;
+  }
+}
+const fmt = (v: number) => `${Number.isInteger(v) ? v : v.toFixed(1)}${unit}`;
+---
+<figure class="chart" data-chart={id}>
+  <figcaption class="ct">{title}</figcaption>
+  <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={title}>
+    {rows.map((r) =>
+      r.kind === 'g' ? (
+        <text x="0" y={r.y} class="gl">{r.label}</text>
+      ) : (
+        <g class="bar" tabindex="0" role="button"
+           aria-label={`${r.label}：${fmt(r.value!)}${r.detail ? '，' + r.detail : ''}`}
+           data-i={r.i} data-text={`${r.label}：${fmt(r.value!)}${r.detail ? '（' + r.detail + '）' : ''}`}>
+          <text x={labelW - 10} y={r.y + 25} text-anchor="end" class="bl">{r.label}</text>
+          <rect x={labelW} y={r.y + 8} width={plotW} height="26" class="track" />
+          <rect x={labelW} y={r.y + 8} width={Math.max(2, (r.value! / top) * plotW)} height="26"
+                class={`fill c${r.i! % 2}`} style={`--w:${Math.max(2, (r.value! / top) * plotW)}px`} />
+          <text x={labelW + Math.max(2, (r.value! / top) * plotW) + 8} y={r.y + 26} class="bv">{fmt(r.value!)}</text>
+        </g>
+      ),
+    )}
+  </svg>
+  <p class="readout" aria-live="polite">點一下長條看說明。</p>
+  {note && <p class="cn">資料：{note}</p>}
+  <details class="raw">
+    <summary>看原始數字</summary>
+    <table>
+      <thead><tr><th>組別</th><th>項目</th><th>數值</th><th>說明</th></tr></thead>
+      <tbody>
+        {all.map((b) => (<tr><td>{b.group}</td><td>{b.label}</td><td>{fmt(b.value)}</td><td>{b.detail ?? ''}</td></tr>))}
+      </tbody>
+    </table>
+  </details>
+</figure>
+
+<style>
+  .chart { margin: 28px 0; padding: 16px; background: var(--panel); }
+  .ct { font-weight: 700; margin-bottom: 8px; }
+  svg { width: 100%; height: auto; display: block; font-size: 15px; }
+  .gl { font-weight: 700; fill: var(--mute); font-size: 14px; }
+  .bl { fill: var(--ink); }
+  .bv { fill: var(--ink); font-weight: 700; }
+  .track { fill: var(--rule); opacity: .45; }
+  .fill { transition: opacity .15s; }
+  .fill.c0 { fill: var(--bar); }
+  .fill.c1 { fill: var(--bar2); }
+  .bar { cursor: pointer; outline: none; }
+  .bar:focus-visible .track { stroke: var(--ink); stroke-width: 2; }
+  .chart.has-active .bar:not(.active) .fill { opacity: .35; }
+  @media (prefers-reduced-motion: no-preference) {
+    .chart.ready .fill { animation: grow .7s ease-out both; }
+    @keyframes grow { from { width: 0; } to { width: var(--w); } }
+  }
+  .readout { min-height: 1.6em; margin: 8px 0 0; font-weight: 700; }
+  .cn { margin: 4px 0 0; font-size: 14px; color: var(--mute); }
+  .raw { margin-top: 8px; font-size: 14px; }
+</style>
+
+<script>
+  for (const fig of document.querySelectorAll<HTMLElement>('figure.chart')) {
+    fig.classList.add('ready');
+    const out = fig.querySelector<HTMLElement>('.readout')!;
+    const bars = [...fig.querySelectorAll<SVGGElement>('.bar')];
+    const pick = (b: SVGGElement) => {
+      bars.forEach((x) => x.classList.toggle('active', x === b));
+      fig.classList.add('has-active');
+      out.textContent = b.dataset.text ?? '';
+    };
+    for (const b of bars) {
+      b.addEventListener('click', () => pick(b));
+      b.addEventListener('mouseenter', () => pick(b));
+      b.addEventListener('focus', () => pick(b));
+      b.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(b); }
+      });
+    }
+  }
+</script>

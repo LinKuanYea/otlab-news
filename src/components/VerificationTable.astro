@@ -1,0 +1,58 @@
+---
+interface Row { line: string; claim: string; where: string; result: string; note?: string }
+interface Props { rows: Row[] }
+const { rows } = Astro.props;
+const cls: Record<string, string> = { 正確: 'ok', 已修正: 'fix', 新增: 'new', 觀點: 'op', 未確認: 'un', 錯誤: 'bad' };
+const counts = rows.reduce<Record<string, number>>((m, r) => ((m[r.result] = (m[r.result] ?? 0) + 1), m), {});
+const order = ['正確', '新增', '已修正', '觀點', '未確認', '錯誤'];
+---
+<div class="vt">
+  <div class="filters" role="group" aria-label="篩選查證結果">
+    <button type="button" class="f on" data-f="all">全部 {rows.length}</button>
+    {order.filter((k) => counts[k]).map((k) => (
+      <button type="button" class={`f ${cls[k]}`} data-f={k}>{k} {counts[k]}</button>
+    ))}
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>句</th><th>稿子的說法</th><th>原文位置</th><th>結果</th><th>說明</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr data-r={r.result}>
+            <td>{r.line}</td><td>{r.claim}</td><td>{r.where}</td>
+            <td><span class={`res ${cls[r.result] ?? ''}`}>{r.result}</span></td>
+            <td>{r.note ?? ''}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
+  .f { font: inherit; font-size: 14px; min-height: 36px; padding: 2px 12px; border: 1px solid var(--rule); background: transparent; color: var(--ink); cursor: pointer; }
+  .f.on { border-color: var(--ink); background: var(--panel); font-weight: 700; }
+  table { min-width: 640px; }
+  .res { font-weight: 700; white-space: nowrap; }
+  .res.ok { color: var(--ok); }
+  .res.fix { color: var(--fix); }
+  .res.new { color: var(--new); }
+  .res.op, .res.un { color: var(--mute); }
+  .res.bad { color: var(--accent); }
+  tr.hide { display: none; }
+</style>
+
+<script>
+  for (const vt of document.querySelectorAll<HTMLElement>('.vt')) {
+    const btns = [...vt.querySelectorAll<HTMLButtonElement>('.f')];
+    const rows = [...vt.querySelectorAll<HTMLTableRowElement>('tbody tr')];
+    for (const b of btns) {
+      b.addEventListener('click', () => {
+        btns.forEach((x) => x.classList.toggle('on', x === b));
+        const f = b.dataset.f;
+        rows.forEach((r) => r.classList.toggle('hide', f !== 'all' && r.dataset.r !== f));
+      });
+    }
+  }
+</script>
