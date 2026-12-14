@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../PostList.astro';
+import { type Post } from '../../lib/posts';
+import { type Lang, t, path } from '../../lib/i18n';
+
+interface Props { lang: Lang; name: string; posts: Post[] }
+const { lang, name, posts } = Astro.props;
+const T = t(lang);
+---
+<Base title={T.tagH(name)} description={T.tagDesc(name)} lang={lang}>
+  <p class="back"><a href={path(lang, '/tags/')}>{T.tagAll}</a></p>
+  <h1>{T.tagH(name)}</h1>
+  <p class="muted">{T.tagCount(posts.length)}</p>
+  <PostList posts={posts} lang={lang} />
+</Base>
+
+<style>
+  .back { margin: 0; font-size: 15px; }
+  h1 { margin: 4px 0 0; }
+</style>

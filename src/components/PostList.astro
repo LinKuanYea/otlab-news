@@ -1,22 +1,24 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-import { tagHref, fmtShort } from '../lib/posts';
+import { tagHref, fmtShort, postHref, type Post } from '../lib/posts';
+import { type Lang, t, label } from '../lib/i18n';
 
 interface Props {
-  posts: CollectionEntry<'posts'>[];
+  posts: Post[];
+  lang?: Lang;
 }
-const { posts } = Astro.props;
+const { posts, lang = 'zh' } = Astro.props;
+const T = t(lang);
 ---
 <ol class="list">
   {posts.map((p) => {
     const ok = p.data.verification.rows.filter((r) => r.result !== '觀點').length;
     return (
       <li data-t={p.data.type}>
-        <p class="meta"><span class="kind">{p.data.type}</span> {fmtShort(p.data.date)}・查證 {ok} 句{p.data.video.youtube_id && ['公開', '不公開'].includes(p.data.video.status) ? '・有影片' : ''}</p>
-        <h2><a href={`/posts/${p.id}/`}>{p.data.title}</a></h2>
+        <p class="meta"><span class="kind">{label(lang, p.data.type)}</span> {fmtShort(p.data.date, lang)}{T.metaSep}{T.checkedN(ok)}{p.data.video.youtube_id && ['公開', '不公開'].includes(p.data.video.status) ? T.metaSep + T.hasVideo : ''}</p>
+        <h2><a href={postHref(p.id, lang)}>{p.data.title}</a></h2>
         <p>{p.data.summary}</p>
         {p.data.tags.length > 0 && (
-          <p class="tags">{p.data.tags.map((t) => <a class="tag" href={tagHref(t)}>{t}</a>)}</p>
+          <p class="tags">{p.data.tags.map((tg) => <a class="tag" href={tagHref(tg, lang)}>{tg}</a>)}</p>
         )}
       </li>
     );

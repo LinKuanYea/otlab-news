@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import { publishedPosts, tagHref } from '../../lib/posts';
+import { type Lang, t, path } from '../../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = t(lang);
+const posts = await publishedPosts(lang);
+const counts = new Map<string, number>();
+for (const p of posts) for (const x of p.data.tags) counts.set(x, (counts.get(x) ?? 0) + 1);
+const tags = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], lang === 'en' ? 'en' : 'zh-Hant'));
+---
+<Base title={T.tagsH} description={T.tagsDesc} lang={lang} alt={path(lang === 'zh' ? 'en' : 'zh', '/tags/')}>
+  <h1>{T.tagsH}</h1>
+  <ul class="cloud">
+    {tags.map(([x, n]) => <li><a class="tag" href={tagHref(x, lang)}>{x}<span class="n">{n}</span></a></li>)}
+  </ul>
+</Base>
+
+<style>
+  .cloud { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .cloud .tag { font-size: 16px; padding: 4px 12px; text-decoration: none; }
+  .n { margin-left: 6px; font-size: 13px; color: var(--mute); }
+</style>

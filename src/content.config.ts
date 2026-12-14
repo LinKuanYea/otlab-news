@@ -35,58 +35,71 @@ const chart = z.object({
   ),
 });
 
+const fields = z.object({
+  title: z.string(),
+  type: z.enum(['時事', '科普']),
+  date: z.coerce.date(), // 網站發布日（台北）
+  summary: z.string(),
+  tags: z.array(z.string()).default([]),
+  draft: z.boolean().default(false),
+  // 影片：status 照 YouTube 上的實際狀態寫。scripts/sync-videos.mjs 會定時到 YouTube 核對並回填。
+  video: z
+    .object({
+      youtube_id: z.string().optional(), // 上傳後填；公開、不公開、私人都要填
+      status: z.enum(['公開', '不公開', '私人', '未上傳', '製作中']).default('未上傳'),
+      style: z.string().optional(), // 例如 白板手繪、迷因大字
+      checked_on: z.string().optional(), // 最後一次到 YouTube 核對狀態的日期（台北）
+      // 影片和文字版不一樣的地方（例如影片是查證前做的）。有寫就會顯示在影片上方。
+      differs: z.array(z.string()).default([]),
+    })
+    .refine((v) => !['公開', '不公開', '私人'].includes(v.status) || !!v.youtube_id, {
+      message: '影片狀態是公開、不公開或私人時，一定要填 youtube_id',
+    })
+    .refine((v) => !v.youtube_id || ['公開', '不公開', '私人'].includes(v.status), {
+      message: '填了 youtube_id，狀態就要是公開、不公開或私人',
+    })
+    .default({ status: '未上傳', differs: [] }),
+  // 主要依據（論文或官方報告）
+  primary: z.object({
+    title: z.string(),
+    authors: z.string().optional(),
+    id: z.string().optional(), // 例如 arXiv:2612.08402
+    url: z.string().url().optional(),
+    published: z.string().optional(),
+    status: z.string(), // 預印本、作者註明某會議接受、官方自行公布……
+    disclosures: z.array(z.string()).default([]), // 利益關係、經費來源
+  }),
+  sources: z.array(source).default([]),
+  verification: z.object({
+    checked_on: z.string(), // 查證日期（台北）
+    method: z.string(), // 例如 下載全文逐句對照
+    read: z.string(), // 讀過哪些頁
+    rows: z.array(check), // 文章的查證表：每段的說法對到原文
+    script_rows: z.array(check).default([]), // 影片講稿的逐句查證（有影片的稿子才有）
+    notes: z.array(z.string()).default([]),
+    reviewed_by: z.string().optional(), // 誰最後把關
+  }),
+  ai_roles: z.array(z.object({ task: z.string(), by: z.string() })),
+  charts: z.array(chart).default([]),
+  corrections: z
+    .array(z.object({ date: z.string(), what: z.string(), why: z.string().optional() }))
+    .default([]),
+});
+
 const posts = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),
-  schema: z.object({
-    title: z.string(),
-    type: z.enum(['時事', '科普']),
-    date: z.coerce.date(), // 網站發布日（台北）
-    summary: z.string(),
-    tags: z.array(z.string()).default([]),
-    draft: z.boolean().default(false),
-    // 影片：status 照 YouTube 上的實際狀態寫。scripts/sync-videos.mjs 會定時到 YouTube 核對並回填。
-    video: z
-      .object({
-        youtube_id: z.string().optional(), // 上傳後填；公開、不公開、私人都要填
-        status: z.enum(['公開', '不公開', '私人', '未上傳', '製作中']).default('未上傳'),
-        style: z.string().optional(), // 例如 白板手繪、迷因大字
-        checked_on: z.string().optional(), // 最後一次到 YouTube 核對狀態的日期（台北）
-        // 影片和文字版不一樣的地方（例如影片是查證前做的）。有寫就會顯示在影片上方。
-        differs: z.array(z.string()).default([]),
-      })
-      .refine((v) => !['公開', '不公開', '私人'].includes(v.status) || !!v.youtube_id, {
-        message: '影片狀態是公開、不公開或私人時，一定要填 youtube_id',
-      })
-      .refine((v) => !v.youtube_id || ['公開', '不公開', '私人'].includes(v.status), {
-        message: '填了 youtube_id，狀態就要是公開、不公開或私人',
-      })
-      .default({ status: '未上傳', differs: [] }),
-    // 主要依據（論文或官方報告）
-    primary: z.object({
-      title: z.string(),
-      authors: z.string().optional(),
-      id: z.string().optional(), // 例如 arXiv:2612.08402
-      url: z.string().url().optional(),
-      published: z.string().optional(),
-      status: z.string(), // 預印本、作者註明某會議接受、官方自行公布……
-      disclosures: z.array(z.string()).default([]), // 利益關係、經費來源
-    }),
-    sources: z.array(source).default([]),
-    verification: z.object({
-      checked_on: z.string(), // 查證日期（台北）
-      method: z.string(), // 例如 下載全文逐句對照
-      read: z.string(), // 讀過哪些頁
-      rows: z.array(check), // 文章的查證表：每段的說法對到原文
-      script_rows: z.array(check).default([]), // 影片講稿的逐句查證（有影片的稿子才有）
-      notes: z.array(z.string()).default([]),
-      reviewed_by: z.string().optional(), // 誰最後把關
-    }),
-    ai_roles: z.array(z.object({ task: z.string(), by: z.string() })),
-    charts: z.array(chart).default([]),
-    corrections: z
-      .array(z.object({ date: z.string(), what: z.string(), why: z.string().optional() }))
-      .default([]),
+  schema: fields,
+});
+
+// 英文版：src/content/posts-en/<和中文版同一個檔名>.md。
+// 影片的 youtube_id 和狀態只寫在中文版（同一支中文影片），英文版只寫影片和英文文字版不同的地方。
+// 列舉值（type、result、kind）照中文寫，顯示時換成英文。
+const postsEn = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/posts-en' }),
+  schema: fields.omit({ video: true }).extend({
+    translated_on: z.string(), // 翻譯完成日期（台北）
+    video_differs: z.array(z.string()).default([]),
   }),
 });
 
-export const collections = { posts };
+export const collections = { posts, posts_en: postsEn };

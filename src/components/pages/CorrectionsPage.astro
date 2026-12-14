@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import { allCorrections, postHref } from '../../lib/posts';
+import { type Lang, t, path } from '../../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = t(lang);
+const all = await allCorrections(lang);
+---
+<Base title={T.corrPageH} lang={lang} alt={path(lang === 'zh' ? 'en' : 'zh', '/corrections/')}>
+  <h1>{T.corrPageH}</h1>
+  {lang === 'en' ? (
+    <>
+      <p>Every correction made to an English post after it was published is listed here: the date, the post, what changed and why. Changes made while checking, before publication, are in each post’s fact-check record. The Chinese site keeps <a href="/corrections/" hreflang="zh-Hant-TW">its own corrections log</a> (in Chinese).</p>
+      <p>Found a mistake? Email <a href="mailto:news@otlab.org">news@otlab.org</a> with the post title and what you noticed. Once we confirm it, we fix it and record it here.</p>
+    </>
+  ) : (
+    <>
+      <p>文章發布後的每一次更正都列在這裡：哪一天、哪一篇、改了什麼、為什麼。發布前在查證時改的地方，寫在各篇的查證紀錄裡。</p>
+      <p>發現錯誤，請寫信到 <a href="mailto:news@otlab.org">news@otlab.org</a>，附上文章標題和你看到的問題；確認後會改正並記在這裡。</p>
+    </>
+  )}
+  {all.length === 0 ? (
+    <p class="muted">{T.corrPageNone}</p>
+  ) : (
+    <div class="scroll"><table>
+      <thead><tr>{T.corrCols.map((c) => <th>{c}</th>)}</tr></thead>
+      <tbody>
+        {all.map((c) => (
+          <tr><td>{c.date}</td><td><a href={`${postHref(c.id, lang)}#corrections`}>{c.title}</a></td><td>{c.what}</td><td>{c.why ?? ''}</td></tr>
+        ))}
+      </tbody>
+    </table></div>
+  )}
+</Base>
+
+<style>
+  h1 { font-size: clamp(28px, 6vw, 38px); }
+</style>

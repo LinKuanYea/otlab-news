@@ -1,0 +1,133 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { tagHref, postHref, type Post } from '../../lib/posts';
+import { type Lang, t, label, fmtLong } from '../../lib/i18n';
+import BarChart from '../BarChart.astro';
+import VerificationTable from '../VerificationTable.astro';
+
+interface Props { post: Post; lang: Lang }
+const { post, lang } = Astro.props;
+const T = t(lang);
+const d = post.data;
+const { Content } = await render(post.entry);
+const date = fmtLong(lang, d.date);
+const other: Lang = lang === 'zh' ? 'en' : 'zh';
+const alt = post.hasOther ? postHref(post.id, other) : undefined;
+const zhHref = postHref(post.id, 'zh');
+// 有影片講稿查證的文章，文章查證表是一段一段對；沒有的是一句一句對（以中文版為準）
+const hasScript = d.verification.script_rows.length > 0 || post.zhScriptCount > 0;
+const showScript = d.verification.script_rows.length > 0;
+---
+<Base title={d.title} description={d.summary} lang={lang} alt={alt}>
+  <article>
+    <p class="meta"><span class="kind">{label(lang, d.type)}</span> <time datetime={d.date.toISOString().slice(0, 10)}>{date}</time>
+      {d.tags.map((tg) => <a class="tag" href={tagHref(tg, lang)}>{tg}</a>)}</p>
+    <h1>{d.title}</h1>
+    <p class="dek">{d.summary}</p>
+    {lang === 'en' && <p class="tr"><a href={zhHref} hreflang="zh-Hant-TW">{T.translatedNote}</a></p>}
+
+    <section class="video" aria-label={T.videoLabel}>
+      {d.video.youtube_id && ['公開', '不公開'].includes(d.video.status) ? (
+        <>
+          {d.video.differs.length > 0 && (
+            <div class="differs">
+              <p><strong>{T.differsHead}</strong></p>
+              <ul>{d.video.differs.map((x) => <li>{x}</li>)}</ul>
+            </div>
+          )}
+          <div class="yt">
+            <iframe src={`https://www.youtube-nocookie.com/embed/${d.video.youtube_id}`} title={T.videoTitle(d.title)}
+              loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <p class="ytlink"><a href={`https://www.youtube.com/shorts/${d.video.youtube_id}`} rel="noopener">{T.watchOnYT}</a></p>
+          {T.videoLang && <p class="ytlink">{T.videoLang}</p>}
+        </>
+      ) : (
+        <p class="novid">{T.novid(d.video.status)}</p>
+      )}
+    </section>
+
+    <section class="body">
+      <Content />
+    </section>
+
+    <div class="charts">
+      {d.charts.map((c, i) => <div data-chart-index={i}><BarChart id={`${post.id}-${i}`} {...c} lang={lang} /></div>)}
+    </div>
+
+    <section class="box">
+      <h2>{T.basis}</h2>
+      <p><strong>{d.primary.title}</strong><br />
+        {[d.primary.authors, d.primary.id, d.primary.published].filter(Boolean).join('・')}<br />
+        {T.status}{d.primary.status}</p>
+      {d.primary.disclosures.length > 0 && (
+        <p>{T.disclosures}{d.primary.disclosures.join(' ')}</p>
+      )}
+      <ul class="src">
+        {d.sources.map((s) => (
+          <li>{s.url ? <a href={s.url} rel="noopener">{s.title}</a> : s.title}{T.paren(label(lang, s.kind))}<br /><span class="muted">{T.license}{s.license}{s.note && `${T.semi}${s.note}`}</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="verify">
+      <h2>{T.verifyH}</h2>
+      <p class="muted">{T.verifyMeta(d.verification)}</p>
+      <VerificationTable lang={lang} rows={d.verification.rows} unit={hasScript ? T.unitPara : T.unitLine} what={hasScript ? T.whatArticle : T.whatScript} />
+      {d.verification.notes.length > 0 && <ul>{d.verification.notes.map((n) => <li>{n}</li>)}</ul>}
+      {showScript && (
+        <details class="script">
+          <summary>{T.scriptSummary(d.verification.script_rows.length)}</summary>
+          <VerificationTable lang={lang} rows={d.verification.script_rows} unit={T.unitLine} what={T.whatSpoken} />
+        </details>
+      )}
+      {!showScript && lang === 'en' && post.zhScriptCount > 0 && (
+        <p class="muted">{T.scriptOnlyZh} <a href={`${zhHref}#verify`} hreflang="zh-Hant-TW">{t('zh').scriptSummary(post.zhScriptCount)}</a></p>
+      )}
+    </section>
+
+    <section class="box">
+      <h2>{T.aiH}</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>{T.aiTask}</th><th>{T.aiBy}</th></tr></thead>
+        <tbody>{d.ai_roles.map((r) => <tr><td>{r.task}</td><td>{r.by}</td></tr>)}</tbody>
+      </table></div>
+    </section>
+
+    <section id="corrections">
+      <h2>{T.corrH}</h2>
+      {d.corrections.length === 0 ? <p class="muted">{T.corrNone}</p> : (
+        <ul>{d.corrections.map((c) => <li><strong>{c.date}</strong>{T.colon}{T.corrItem(c)}</li>)}</ul>
+      )}
+      <p class="muted">{T.reportPre}<a href={`mailto:news@otlab.org?subject=${encodeURIComponent(T.reportSubject(d.title))}`}>news@otlab.org</a>{T.reportPost}</p>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--mute); font-size: 14px; margin: 0; }
+  h1 { font-size: clamp(28px, 6vw, 40px); margin: 10px 0 8px; }
+  .dek { font-size: 19px; color: var(--mute); margin: 0 0 18px; }
+  .tr { font-size: 15px; background: var(--panel); padding: 8px 14px; margin: -6px 0 18px; }
+  .yt { position: relative; aspect-ratio: 9 / 16; max-width: 360px; margin: 0 auto; }
+  .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .differs { background: var(--panel); border-left: 4px solid var(--bar); padding: 4px 14px; margin: 0 0 14px; }
+  .differs ul { margin: 4px 0 8px; padding-left: 1.2em; }
+  .ytlink { text-align: center; font-size: 14px; margin: 6px 0 0; }
+  .novid { background: var(--panel); padding: 12px 14px; margin: 0; }
+  .body { font-size: 18px; }
+  .box { background: var(--panel); padding: 2px 16px 10px; margin: 28px 0; }
+  .src { padding-left: 1.2em; }
+  section h2 { font-size: 22px; margin-top: 30px; }
+  .script { margin-top: 18px; }
+  .script summary { cursor: pointer; font-weight: 700; }
+</style>
+
+<script>
+  // 內文裡寫 <div data-chart-slot="0"></div> 的地方，把第 0 張圖搬過去；沒有 JavaScript 時圖就留在內文後面。
+  for (const slot of document.querySelectorAll<HTMLElement>('[data-chart-slot]')) {
+    const fig = document.querySelector<HTMLElement>(`[data-chart-index="${slot.dataset.chartSlot}"]`);
+    if (fig) slot.replaceWith(fig);
+  }
+</script>

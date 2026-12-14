@@ -1,26 +1,30 @@
 ---
+import { type Lang, t, label } from '../lib/i18n';
 interface Row { line: string; claim: string; where: string; result: string; note?: string }
-interface Props { rows: Row[]; unit?: string; what?: string }
-const { rows, unit = '段', what = '文章的說法' } = Astro.props;
+interface Props { rows: Row[]; unit?: string; what?: string; lang?: Lang }
+const { rows, lang = 'zh' } = Astro.props;
+const T = t(lang);
+const unit = Astro.props.unit ?? T.unitPara;
+const what = Astro.props.what ?? T.whatArticle;
 const cls: Record<string, string> = { 正確: 'ok', 已修正: 'fix', 新增: 'new', 觀點: 'op', 未確認: 'un', 錯誤: 'bad' };
 const counts = rows.reduce<Record<string, number>>((m, r) => ((m[r.result] = (m[r.result] ?? 0) + 1), m), {});
 const order = ['正確', '新增', '已修正', '觀點', '未確認', '錯誤'];
 ---
 <div class="vt">
-  <div class="filters" role="group" aria-label="篩選查證結果">
-    <button type="button" class="f on" data-f="all">全部 {rows.length}</button>
+  <div class="filters" role="group" aria-label={T.filterResults}>
+    <button type="button" class="f on" data-f="all">{T.all} {rows.length}</button>
     {order.filter((k) => counts[k]).map((k) => (
-      <button type="button" class={`f ${cls[k]}`} data-f={k}>{k} {counts[k]}</button>
+      <button type="button" class={`f ${cls[k]}`} data-f={k}>{label(lang, k)} {counts[k]}</button>
     ))}
   </div>
   <div class="scroll">
     <table>
-      <thead><tr><th>{unit}</th><th>{what}</th><th>原文位置</th><th>結果</th><th>說明</th></tr></thead>
+      <thead><tr><th>{unit}</th><th>{what}</th><th>{T.where}</th><th>{T.result}</th><th>{T.note}</th></tr></thead>
       <tbody>
         {rows.map((r) => (
           <tr data-r={r.result}>
             <td>{r.line}</td><td>{r.claim}</td><td>{r.where}</td>
-            <td><span class={`res ${cls[r.result] ?? ''}`}>{r.result}</span></td>
+            <td><span class={`res ${cls[r.result] ?? ''}`}>{label(lang, r.result)}</span></td>
             <td>{r.note ?? ''}</td>
           </tr>
         ))}

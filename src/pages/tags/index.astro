@@ -1,21 +1,4 @@
 ---
-import Base from '../../layouts/Base.astro';
-import { publishedPosts, tagHref } from '../../lib/posts';
-
-const posts = await publishedPosts();
-const counts = new Map<string, number>();
-for (const p of posts) for (const t of p.data.tags) counts.set(t, (counts.get(t) ?? 0) + 1);
-const tags = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-Hant'));
+import TagsIndexPage from '../../components/pages/TagsIndexPage.astro';
 ---
-<Base title="所有標籤" description="依主題瀏覽 OTLab 新聞網的文章。">
-  <h1>所有標籤</h1>
-  <ul class="cloud">
-    {tags.map(([t, n]) => <li><a class="tag" href={tagHref(t)}>{t}<span class="n">{n}</span></a></li>)}
-  </ul>
-</Base>
-
-<style>
-  .cloud { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-  .cloud .tag { font-size: 16px; padding: 4px 12px; text-decoration: none; }
-  .n { margin-left: 6px; font-size: 13px; color: var(--mute); }
-</style>
+<TagsIndexPage lang="zh" />

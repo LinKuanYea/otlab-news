@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../PostList.astro';
+import { publishedPosts } from '../../lib/posts';
+import { type Lang, t, path } from '../../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = t(lang);
+const posts = await publishedPosts(lang);
+const types = ['全部', '時事', '科普'];
+const show = (x: string) => (x === '全部' ? T.all : lang === 'en' ? (x === '時事' ? 'News' : 'Science') : x);
+---
+<Base title={T.siteName} lang={lang} alt={path(lang === 'zh' ? 'en' : 'zh', '/')}>
+  <section class="intro">
+    <h1>{T.homeH1}</h1>
+    <p>{T.homeIntro}</p>
+  </section>
+
+  <div class="tabs" role="group" aria-label={T.filterType}>
+    {types.map((x, i) => <button type="button" class={i === 0 ? 'on' : ''} aria-pressed={i === 0 ? 'true' : 'false'} data-t={x}>{show(x)}</button>)}
+  </div>
+
+  {posts.length ? <PostList posts={posts} lang={lang} /> : <p class="muted">{T.noPosts}</p>}
+</Base>
+
+<style>
+  .intro h1 { font-size: clamp(28px, 6vw, 40px); margin: 6px 0 8px; }
+  .intro p { color: var(--mute); margin-top: 0; }
+  .tabs { display: flex; gap: 6px; margin: 18px 0 6px; }
+  .tabs button { font: inherit; font-size: 15px; min-height: 40px; padding: 2px 16px; border: 1px solid var(--rule); background: transparent; color: var(--ink); cursor: pointer; }
+  .tabs button.on { border-color: var(--ink); background: var(--panel); font-weight: 700; }
+</style>
+
+<script>
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('.tabs button')];
+  const items = [...document.querySelectorAll<HTMLLIElement>('.list li')];
+  for (const b of btns) {
+    b.addEventListener('click', () => {
+      btns.forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+      items.forEach((li) => li.classList.toggle('hide', b.dataset.t !== '全部' && li.dataset.t !== b.dataset.t));
+    });
+  }
+</script>

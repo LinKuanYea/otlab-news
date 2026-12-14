@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="About & method" lang="en" alt="/about/">
+  <h1>About & method</h1>
+  <p>OTLab News is where Lin, a teacher in Taiwan, posts short tech news and science videos made for high-school students. Every post has a full text version and a public fact-check record, so you can see what each claim is based on.</p>
+  <p>The site is written in Chinese first. This English edition is for students who want to read about technology in English, so harder words are explained the first time they appear.</p>
+
+  <h2>How we check facts</h2>
+  <ol>
+    <li><strong>Read the whole source:</strong> for a research paper, we download and read the full PDF, not just the abstract (the short summary at the top). For news, we look for the first-hand source, such as an official report.</li>
+    <li><strong>Match every claim to the source:</strong> each factual claim is matched to a page or section of the source and written into the fact-check table.</li>
+    <li><strong>Label the result:</strong> correct, fixed while checking, added from the full text, or opinion. Opinions and questions to the reader are not facts, so they are labelled separately.</li>
+    <li><strong>Show the limits:</strong> whether a paper has been peer-reviewed (checked by other experts before publication), who was studied, who paid for the research and any conflicts of interest are listed under “What this post is based on”.</li>
+    <li><strong>Lin reviews it:</strong> nothing is published until Lin has read the post and the fact-check table and agreed to it.</li>
+  </ol>
+
+  <h2>How AI is used</h2>
+  <p>AI (mainly Claude) helps with choosing topics, reading sources, writing, fact-checking, visuals and voice-overs. The bottom of every post has a table that says which parts were done by AI and which by Lin. AI makes mistakes, which is why the fact-check tables are public: you can compare them with the sources yourself.</p>
+
+  <h2>About the English edition</h2>
+  <ul>
+    <li>The English posts are translated from the Chinese posts by AI (Claude) and reviewed by Lin before publication.</li>
+    <li>The fact-checking was done on the Chinese version. If the English and Chinese versions differ, the Chinese version is the one that was checked. Each English post links to its Chinese original.</li>
+    <li>The fact-check table for each article is translated. The line-by-line check of the video script stays on the Chinese page, because the videos are in Mandarin Chinese.</li>
+  </ul>
+
+  <h2>Images and licences</h2>
+  <p>Unless an image is licensed CC BY or CC0, every image and chart on this site is drawn by us, using only numbers from the source with the page cited. The papers and news reports we cite belong to their authors.</p>
+
+  <h2>When we get something wrong</h2>
+  <p>If we find a mistake after publication, we fix it and record the date, what changed and why, both in the post’s own “Corrections” section and on the site-wide <a href="/en/corrections/">Corrections</a> page. Old mistakes don’t quietly disappear. If you spot one, email <a href="mailto:news@otlab.org">news@otlab.org</a>. The site’s source files are on GitHub, so every change is recorded.</p>
+</Base>
+
+<style>
+  h1 { font-size: clamp(28px, 6vw, 38px); }
+  li { margin: 6px 0; }
+</style>
