@@ -46,12 +46,14 @@ const date = d.date.toLocaleDateString('zh-TW', { timeZone: 'Asia/Taipei', year:
       <Content />
     </section>
 
-    {d.charts.map((c, i) => <BarChart id={`${post.id}-${i}`} {...c} />)}
+    <div class="charts">
+      {d.charts.map((c, i) => <div data-chart-index={i}><BarChart id={`${post.id}-${i}`} {...c} /></div>)}
+    </div>
 
     <section class="box">
       <h2>這篇的依據</h2>
       <p><strong>{d.primary.title}</strong><br />
-        {d.primary.authors && <>{d.primary.authors}・</>}{d.primary.id}{d.primary.published && <>・{d.primary.published}</>}<br />
+        {[d.primary.authors, d.primary.id, d.primary.published].filter(Boolean).join('・')}<br />
         狀態：{d.primary.status}</p>
       {d.primary.disclosures.length > 0 && (
         <p>揭露：{d.primary.disclosures.join(' ')}</p>
@@ -66,8 +68,14 @@ const date = d.date.toLocaleDateString('zh-TW', { timeZone: 'Asia/Taipei', year:
     <section id="verify">
       <h2>查證紀錄</h2>
       <p class="muted">查證日期 {d.verification.checked_on}（台北）・方法：{d.verification.method}・讀過：{d.verification.read}{d.verification.reviewed_by && `・把關：${d.verification.reviewed_by}`}</p>
-      <VerificationTable rows={d.verification.rows} />
+      <VerificationTable rows={d.verification.rows} unit={d.verification.script_rows.length ? '段' : '句'} what={d.verification.script_rows.length ? '文章的說法' : '稿子的說法'} />
       {d.verification.notes.length > 0 && <ul>{d.verification.notes.map((n) => <li>{n}</li>)}</ul>}
+      {d.verification.script_rows.length > 0 && (
+        <details class="script">
+          <summary>影片講稿的逐句查證（{d.verification.script_rows.length} 列）</summary>
+          <VerificationTable rows={d.verification.script_rows} unit="句" what="講稿的說法" />
+        </details>
+      )}
     </section>
 
     <section class="box">
@@ -102,4 +110,14 @@ const date = d.date.toLocaleDateString('zh-TW', { timeZone: 'Asia/Taipei', year:
   .box { background: var(--panel); padding: 2px 16px 10px; margin: 28px 0; }
   .src { padding-left: 1.2em; }
   section h2 { font-size: 22px; margin-top: 30px; }
+  .script { margin-top: 18px; }
+  .script summary { cursor: pointer; font-weight: 700; }
 </style>
+
+<script>
+  // 內文裡寫 <div data-chart-slot="0"></div> 的地方，把第 0 張圖搬過去；沒有 JavaScript 時圖就留在內文後面。
+  for (const slot of document.querySelectorAll<HTMLElement>('[data-chart-slot]')) {
+    const fig = document.querySelector<HTMLElement>(`[data-chart-index="${slot.dataset.chartSlot}"]`);
+    if (fig) slot.replaceWith(fig);
+  }
+</script>

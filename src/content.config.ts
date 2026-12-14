@@ -76,7 +76,8 @@ const posts = defineCollection({
       checked_on: z.string(), // 查證日期（台北）
       method: z.string(), // 例如 下載全文逐句對照
       read: z.string(), // 讀過哪些頁
-      rows: z.array(check),
+      rows: z.array(check), // 文章的查證表：每段的說法對到原文
+      script_rows: z.array(check).default([]), // 影片講稿的逐句查證（有影片的稿子才有）
       notes: z.array(z.string()).default([]),
       reviewed_by: z.string().optional(), // 誰最後把關
     }),

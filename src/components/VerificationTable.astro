@@ -1,7 +1,7 @@
 ---
 interface Row { line: string; claim: string; where: string; result: string; note?: string }
-interface Props { rows: Row[] }
-const { rows } = Astro.props;
+interface Props { rows: Row[]; unit?: string; what?: string }
+const { rows, unit = '段', what = '文章的說法' } = Astro.props;
 const cls: Record<string, string> = { 正確: 'ok', 已修正: 'fix', 新增: 'new', 觀點: 'op', 未確認: 'un', 錯誤: 'bad' };
 const counts = rows.reduce<Record<string, number>>((m, r) => ((m[r.result] = (m[r.result] ?? 0) + 1), m), {});
 const order = ['正確', '新增', '已修正', '觀點', '未確認', '錯誤'];
@@ -15,7 +15,7 @@ const order = ['正確', '新增', '已修正', '觀點', '未確認', '錯誤']
   </div>
   <div class="scroll">
     <table>
-      <thead><tr><th>句</th><th>稿子的說法</th><th>原文位置</th><th>結果</th><th>說明</th></tr></thead>
+      <thead><tr><th>{unit}</th><th>{what}</th><th>原文位置</th><th>結果</th><th>說明</th></tr></thead>
       <tbody>
         {rows.map((r) => (
           <tr data-r={r.result}>
