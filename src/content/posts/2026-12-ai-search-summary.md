@@ -5,7 +5,8 @@ date: 2026-12-14
 summary: "美國九成的地方公共事務搜尋都跳出 AI 摘要，資料少的小地方也一樣。實驗中，有摘要的結果被評得更相關、更可信，覺得需要點進來源的比例卻從六成多掉到三成多。"
 tags: [AI 搜尋, 資訊素養]
 video:
-  status: 製作中
+  youtube_id: "UqqrSxob4Gc"
+  status: 公開
   style: 白板手繪
   checked_on: "2026-12-14"
 primary:
