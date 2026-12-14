@@ -73,6 +73,7 @@ const date = d.date.toLocaleDateString('zh-TW', { timeZone: 'Asia/Taipei', year:
       {d.corrections.length === 0 ? <p class="muted">發布後還沒有更正。</p> : (
         <ul>{d.corrections.map((c) => <li><strong>{c.date}</strong>：{c.what}{c.why && `（${c.why}）`}</li>)}</ul>
       )}
+      <p class="muted">發現這篇有錯？請寫信到 <a href={`mailto:news@otlab.org?subject=${encodeURIComponent(`回報錯誤：${d.title}`)}`}>news@otlab.org</a>，信件主旨會自動帶入文章標題。</p>
     </section>
   </article>
 </Base>
