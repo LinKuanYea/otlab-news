@@ -5,7 +5,8 @@ date: 2026-12-14
 summary: 很多假聲音資料集裡，真假聲音的長度、空白、音量本來就不同，偵測器只看長短就能分對八成多。真人說話剪成 1 秒，商用偵測器誤判跳到 20%。
 tags: [深偽, AI 偵測]
 video:
-  status: 未上傳
+  youtube_id: "1_WwQxmp-KM"
+  status: 已上傳
   style: 白板手繪
 primary:
   title: "Right for the Wrong Reasons: Trivial Shortcuts in Audio Deepfake Datasets"
