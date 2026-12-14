@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { publishedPosts, tagSlug } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await publishedPosts();
+  const names = [...new Set(posts.flatMap((p) => p.data.tags))];
+  return names.map((name) => ({
+    params: { tag: tagSlug(name) },
+    props: { name, posts: posts.filter((p) => p.data.tags.includes(name)) },
+  }));
+}
+
+const { name, posts } = Astro.props;
+---
+<Base title={`標籤：${name}`} description={`OTLab 新聞網關於「${name}」的文章。`}>
+  <p class="back"><a href="/tags/">所有標籤</a></p>
+  <h1>標籤：{name}</h1>
+  <p class="muted">共 {posts.length} 篇</p>
+  <PostList posts={posts} />
+</Base>
+
+<style>
+  .back { margin: 0; font-size: 15px; }
+  h1 { margin: 4px 0 0; }
+</style>
