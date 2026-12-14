@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { tagHref } from '../../lib/posts';
 import BarChart from '../../components/BarChart.astro';
 import VerificationTable from '../../components/VerificationTable.astro';
 
@@ -17,7 +18,7 @@ const date = d.date.toLocaleDateString('zh-TW', { timeZone: 'Asia/Taipei', year:
 <Base title={d.title} description={d.summary}>
   <article>
     <p class="meta"><span class="kind">{d.type}</span> <time datetime={d.date.toISOString().slice(0, 10)}>{date}</time>
-      {d.tags.map((t) => <span class="tag">{t}</span>)}</p>
+      {d.tags.map((t) => <a class="tag" href={tagHref(t)}>{t}</a>)}</p>
     <h1>{d.title}</h1>
     <p class="dek">{d.summary}</p>
 

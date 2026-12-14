@@ -1,11 +1,9 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { publishedPosts } from '../lib/posts';
 
-const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf() || a.data.title.localeCompare(b.data.title),
-);
-const fmt = (d: Date) => d.toLocaleDateString('zh-TW', { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric' });
+const posts = await publishedPosts();
 const types = ['全部', '時事', '科普'];
 ---
 <Base title="OTLab 新聞網">
@@ -15,21 +13,10 @@ const types = ['全部', '時事', '科普'];
   </section>
 
   <div class="tabs" role="group" aria-label="篩選類型">
-    {types.map((t, i) => <button type="button" class={i === 0 ? 'on' : ''} data-t={t}>{t}</button>)}
+    {types.map((t, i) => <button type="button" class={i === 0 ? 'on' : ''} aria-pressed={i === 0 ? 'true' : 'false'} data-t={t}>{t}</button>)}
   </div>
 
-  <ol class="list">
-    {posts.map((p) => {
-      const ok = p.data.verification.rows.filter((r) => r.result !== '觀點').length;
-      return (
-        <li data-t={p.data.type}>
-          <p class="meta"><span class="kind">{p.data.type}</span> {fmt(p.data.date)}・查證 {ok} 句{p.data.video.youtube_id ? '・有影片' : ''}</p>
-          <h2><a href={`/posts/${p.id}/`}>{p.data.title}</a></h2>
-          <p>{p.data.summary}</p>
-        </li>
-      );
-    })}
-  </ol>
+  <PostList posts={posts} />
 </Base>
 
 <style>
@@ -38,13 +25,6 @@ const types = ['全部', '時事', '科普'];
   .tabs { display: flex; gap: 6px; margin: 18px 0 6px; }
   .tabs button { font: inherit; font-size: 15px; min-height: 40px; padding: 2px 16px; border: 1px solid var(--rule); background: transparent; color: var(--ink); cursor: pointer; }
   .tabs button.on { border-color: var(--ink); background: var(--panel); font-weight: 700; }
-  .list { list-style: none; padding: 0; margin: 0; }
-  .list li { border-bottom: 1px solid var(--rule); padding: 18px 0; }
-  .list li.hide { display: none; }
-  .list h2 { font-size: 23px; margin: 6px 0; }
-  .list h2 a { text-decoration: none; }
-  .list p { margin: 0; }
-  .meta { font-size: 14px; color: var(--mute); }
 </style>
 
 <script>
@@ -52,7 +32,7 @@ const types = ['全部', '時事', '科普'];
   const items = [...document.querySelectorAll<HTMLLIElement>('.list li')];
   for (const b of btns) {
     b.addEventListener('click', () => {
-      btns.forEach((x) => x.classList.toggle('on', x === b));
+      btns.forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
       items.forEach((li) => li.classList.toggle('hide', b.dataset.t !== '全部' && li.dataset.t !== b.dataset.t));
     });
   }
