@@ -6,6 +6,8 @@ const { rows, lang = 'zh' } = Astro.props;
 const T = t(lang);
 const unit = Astro.props.unit ?? T.unitPara;
 const what = Astro.props.what ?? T.whatArticle;
+// 英文頁：「第 3 段」顯示成「3」（欄名已經寫 Para. 或 Line）
+const showLine = (l: string) => (lang === 'en' ? l.replace(/^第\s*(.+?)\s*[段句]$/, '$1') : l);
 const cls: Record<string, string> = { 正確: 'ok', 已修正: 'fix', 新增: 'new', 觀點: 'op', 未確認: 'un', 錯誤: 'bad' };
 const counts = rows.reduce<Record<string, number>>((m, r) => ((m[r.result] = (m[r.result] ?? 0) + 1), m), {});
 const order = ['正確', '新增', '已修正', '觀點', '未確認', '錯誤'];
@@ -23,7 +25,7 @@ const order = ['正確', '新增', '已修正', '觀點', '未確認', '錯誤']
       <tbody>
         {rows.map((r) => (
           <tr data-r={r.result}>
-            <td>{r.line}</td><td>{r.claim}</td><td>{r.where}</td>
+            <td>{showLine(r.line)}</td><td>{r.claim}</td><td>{r.where}</td>
             <td><span class={`res ${cls[r.result] ?? ''}`}>{label(lang, r.result)}</span></td>
             <td>{r.note ?? ''}</td>
           </tr>

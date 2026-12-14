@@ -17,8 +17,8 @@ primary:
   published: "2026-12-04（v1）；本站讀的是 v2（PDF 標示 2026-12-07）"
   status: "作者在 arXiv 頁註明 AAAI 2027 接受；PDF 本身沒有寫"
   disclosures:
-    - "作者之一的單位是 Resemble AI（美國的語音 AI 公司）；該公司官網列出自家的深偽偵測產品（Resemble Detect）與語音合成服務。"
-    - "論文測的商用偵測器沒有公開是哪一家；論文說作者知道它用了哪些資料集訓練。"
+    - "包括第一作者在內，有三位作者的單位是 Resemble AI（美國的語音 AI 公司）；該公司官網列出自家的深偽偵測產品（Resemble Detect）與語音合成服務。"
+    - "論文測的商用偵測器沒有公開是哪一家；論文說這個偵測器已知用了其中幾個有捷徑的資料集訓練。"
     - "論文沒有利益揭露、經費來源或致謝段落（全文 18 頁查過）。"
     - "第一作者 Müller 也是受檢資料集 In-The-Wild、MLAAD、ReplayDF 的作者（論文參考文獻）。"
 sources:
@@ -248,7 +248,7 @@ verification:
       result: "新增"
       note: "產品頁列出 Resemble Detect（Detect synthetic audio, video, and images），頁面描述提供 detection, watermarking, and text-to-speech"
     - line: "第 17 段"
-      claim: "論文說作者知道商用偵測器用哪些資料訓練，但沒公開是哪家"
+      claim: "論文說商用偵測器已知用了其中幾個有捷徑的資料集訓練，但沒公開是哪家"
       where: "p3 (c)"
       result: "新增"
       note: "a major provider (architecture and provider withheld). The system is known to train on several of the audited, shortcut-affected corpora"
@@ -408,6 +408,9 @@ corrections:
   - date: "2026-12-14"
     what: "改寫成完整文章：讀完全文 18 頁，依原始資料補上背景、方法、數字、限制和利益關係，並加上 3 張圖表。"
     why: "原本內文只是影片講稿"
+  - date: "2026-12-14"
+    what: "「利益關係」一段與來源揭露：「作者之一」任職 Resemble AI 改成「包括第一作者在內，有三位作者」；「論文說作者知道商用偵測器用了哪些資料集訓練」改成「論文說這個偵測器已知用了其中幾個有捷徑的資料集訓練」。"
+    why: "翻譯英文版時對照原文發現：論文 p1 有三位作者標示 Resemble AI；p3 原文是被動語態（The system is known to train on several of the audited, shortcut-affected corpora），沒說是作者知道。"
 ---
 
 ## 發生什麼事
@@ -458,7 +461,7 @@ corrections:
 
 第一，商用偵測器只測了一個，而且沒公開是哪一家。作者對它的說法是「行為符合」短就是假的傾向；排除「證據變少」的對照實驗，只做在自己訓練的模型上。自己訓練的模型主要只用 FakeOrReal 一個資料集；改用長度差異較小的資料集訓練，1 秒誤判平均 14.4%，而且很看模型，Nes2Net 只有 3.6%，AASIST 有 20.5%。另外，論文表 3 的每種設定只訓練了一次。
 
-第二，利益關係。作者之一任職的 Resemble AI 是語音 AI 公司，官網列出自家的深偽偵測產品和語音合成服務。論文說作者知道那個商用偵測器用了哪些資料集訓練，卻沒說是誰家的；全文也沒有利益揭露或經費說明的段落。這不代表結果有問題，但讀的時候值得知道。另一方面，第一作者自己就做過 MLAAD、In-The-Wild 等幾個被檢查的資料集，等於連自己的資料也一起挑毛病。
+第二，利益關係。包括第一作者在內，有三位作者的單位是 Resemble AI，這是語音 AI 公司，官網列出自家的深偽偵測產品和語音合成服務。論文說那個商用偵測器已知用了其中幾個有捷徑的資料集訓練，卻沒說是誰家的；全文也沒有利益揭露或經費說明的段落。這不代表結果有問題，但讀的時候值得知道。另一方面，第一作者自己就做過 MLAAD、In-The-Wild 等幾個被檢查的資料集，等於連自己的資料也一起挑毛病。
 
 ## 作者的建議
 

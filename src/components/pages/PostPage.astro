@@ -83,7 +83,7 @@ const showScript = d.verification.script_rows.length > 0;
         </details>
       )}
       {!showScript && lang === 'en' && post.zhScriptCount > 0 && (
-        <p class="muted">{T.scriptOnlyZh} <a href={`${zhHref}#verify`} hreflang="zh-Hant-TW">{t('zh').scriptSummary(post.zhScriptCount)}</a></p>
+        <p class="muted">{T.scriptOnlyZh} <a href={`${zhHref}#verify`} hreflang="zh-Hant-TW" lang="zh-Hant-TW">{t('zh').scriptSummary(post.zhScriptCount)}</a></p>
       )}
     </section>
 
