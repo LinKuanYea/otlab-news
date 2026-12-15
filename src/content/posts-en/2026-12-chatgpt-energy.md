@@ -210,7 +210,7 @@ verification:
   - 2026-12-14, rewritten as an article. Added background (why estimates differ, and the difference between inference and training); method (0.1% sample, what a query is, the three cloud companies and 27% of capacity, extra weight for Codex, sharing out electricity by tokens, sharing out PUE and standby machines, API not included); results (median, 90th percentile and average electricity use, direct and indirect water, indirect water without hydropower, carbon emissions); what was not counted, the 2.43 Wh pre-training number and the report's warning about using it; what the outside review covered; other limits (one month, 76% using regional average water efficiency, which makes estimates too high, not totals or local impacts); the change in efficiency from March to July; the comparison with Google's and Microsoft's estimates; and two charts.
   - '2026-12-14, found on rereading: lines 8–9 of the video script ("like using Codex to write code") were not exact. The report does not directly blame the high average on Codex, and the explainer page''s example is choosing a drug candidate. The article uses the explainer page''s example instead, and a note was added to the script check table (on the Chinese page). Line 10 ("making hardware") stays, with a note that the explainer page says chips and the report says servers.'
   - 'Changes made during checking: line 2, removed "the first time"; line 9, removed "running tests"; line 10, changed "making chips" to "making hardware"; line 11, changed to "an outside researcher read the method, but the results were not independently checked".'
-  - This video was made before the check, so lines 2, 9, 10 and 11 of the video still use the old wording. The video is being re-voiced to match the check results and will be put up again when it is ready.
+  - "2026-12-15: The video, voiced again to match the check, is now public. Lines 2, 10 and 11 use the checked wording. Line 9 still gives \"writing code\" as the example, and there is a note above the video."
   - The original script also used i10X News, Gizbot and Quartz. These are news stories that retell the OpenAI report. The numbers on this page come only from OpenAI's original report.
   - The full report was read through a web page tool, not by downloading the PDF. The tool only gave page-by-page summaries and short original quotes, so the full text was not read word for word. Every quoted sentence has a report page number. Appendix A (p15–17) was read as a summary only, and the article does not use it.
 charts:
@@ -266,7 +266,8 @@ ai_roles:
   by: AI (Claude); reviewed by Lin
 corrections: []
 translated_on: '2026-12-14'
-video_differs: []
+video_differs:
+  - 'Line 9 of the video gives "writing code" as an example. The report says the average is pushed up by a small number of long, hard jobs, but it does not say these are coding jobs. The explainer page''s example is asking Codex to pick the most promising drug candidate.'
 ---
 
 ## What happened
