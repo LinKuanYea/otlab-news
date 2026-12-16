@@ -94,6 +94,7 @@ verification:
   checked_on: "2026-12-16"
   method: "We compared each paragraph with the CNA report, two Taipei Times articles, six other news reports, the text of the Telecommunications Management Act and GEODNET's own web pages (the where column names the source). We mark which claims come from officials, from the company, from the media, and which are this site's own view. Where only one source says something, the note names it."
   read: "Everything was read through a web fetch tool, which returns stored copies as paragraph summaries plus short quotes, not the full text word for word. News sites and geodnet.com could not be downloaded directly (blocked by this work environment's network settings). Could not read: CNA's own page (we read the Economic Daily News copy), Bloomberg's own page (the site does not allow it; we read the Taipei Times copy), single-article pages of the law database (we read the full-law page), and the e-GNSS yearly report PDF. We found no written press release from the Ministry of National Defense or the NCC, and we did not see the original Threads post by taiwanadiz. We did not get around any of this with a cache, an archive or a copy on another site."
+  reviewed_by: Lin
   rows:
     - line: "第 1 段"
       claim: "On the evening of December 13, CNA reported, quoting security officials, that GEODNET used simplified-Chinese Facebook ads to recruit people in Taiwan to put base stations on their roofs, for US$500 a year plus free high-precision positioning"
