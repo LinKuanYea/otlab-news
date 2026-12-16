@@ -6,8 +6,10 @@ summary: "境外業者 GEODNET 用每年 500 美元招募台灣民眾在屋頂�
 tags: ["國安", "衛星定位", "媒體識讀"]
 draft: false
 video:
-  status: "未上傳"
+  youtube_id: "lwgPXZuNUA4"
+  status: 公開
   style: "迷因大字"
+  checked_on: "2026-12-16"
 primary:
   title: "中央社：境外業者誘架導航基準站 安全單位：恐助中共精準打擊（記者游凱翔，2026/12/13）"
   authors: "中央社"
