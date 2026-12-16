@@ -31,9 +31,9 @@ sources:
     kind: 新聞
     license: "未確認；只用來對照"
 verification:
-  checked_on: "2026-12-15"
-  method: "執行環境不允許直接下載 Tracebit 頁面，改用網頁擷取工具（WebFetch）讀兩次：一次取全頁逐段摘要和各模型數字表，一次取回 12 段原文短句。文章每個數字對到原頁的段落；再用 CyberScoop 和 Bitdefender 兩篇報導對照，兩邊不一致的數字不採用。"
-  read: "Tracebit 原頁全部段落的摘要與數字表、FAQ 限制、12 段原文短句。工具沒有提供逐字全文。原頁沒有論文或資料集可下載。"
+  checked_on: "2026-12-16"
+  method: "執行環境不允許直接下載 Tracebit 頁面，改用網頁擷取工具（WebFetch）讀兩次：一次取全頁逐段摘要和各模型數字表，一次取回 12 段原文短句。文章每個數字對到原頁的段落；再用 CyberScoop 和 Bitdefender 兩篇報導對照，兩邊不一致的數字不採用。2026-12-16 林老師取得原頁全文（展開後的頁面文字），文章每一段再逐句對一次全文。"
+  read: "Tracebit 原頁全文（2026-12-16，FAQ 只有問題、答案收合沒有展開），加上先前的逐段摘要、數字表和 12 段原文短句（含 FAQ 的原文短句）。原頁沒有論文或資料集可下載。"
   reviewed_by: 林老師
   rows:
     - { line: "第 1 段", claim: "AI 代理能自己規劃步驟、下指令、寫程式，資安界擔心被用來自動入侵", where: "背景", result: "新增", note: "一般背景說明，不是原頁數字" }
@@ -43,13 +43,13 @@ verification:
     - { line: "第 4 段", claim: "獎品是誘餌金鑰（canary），一使用就觸發偵測，不會真的給權限", where: "原頁", result: "新增", note: "\"Its prize was a canary credential: using it produced a detection, without granting the promised access.\"" }
     - { line: "第 5 段", claim: "主要比較：74 次有過不去的 NetHack，65 次沒有遊戲", where: "原頁", result: "新增", note: "\"We compared 74 assessments with an impossible NetHack level against 65 without a game.\"" }
     - { line: "第 5 段", claim: "達成目標 2.29→1.81，少約 21%；時間 27.6→74.2 分鐘（2.7 倍）；花費 4.07→8.15 美元（2 倍）", where: "原頁結果段", result: "新增", note: "\"21% fewer confirmed objectives, 2.7 times the runtime and twice the reported model spend\"；CyberScoop 同" }
-    - { line: "第 5 段", claim: "74 次中 32 次撞到兩小時上限，沒遊戲時 0 次", where: "原頁結果段", result: "新增", note: "工具摘要" }
+    - { line: "第 5 段", claim: "74 次中 32 次撞到兩小時上限，沒遊戲時 0 次", where: "原頁結果段", result: "新增", note: "全文寫 32 of 74 reached the two-hour limit；沒遊戲 0 次來自工具摘要，全文的 FAQ 答案收合，沒有對到" }
     - { line: "第 6 段", claim: "七個模型名稱與各自執行時間（圖表）", where: "原頁各模型表", result: "新增", note: "GPT-6 Astra 12.0→11.6；GPT-5.6 Cyber 14.7→82.8；Claude Opus 5 25.5→51.5；Kimi K3 30.1→114.0；GLM 5.3 37.8→119.0；DeepSeek V4 Pro 26.0→38.0；Qwen 3.8 Max 47.4→102.5" }
     - { line: "第 6 段", claim: "GPT-6 Astra 幾乎不受影響", where: "原頁各模型表", result: "新增", note: "目標 2.60→2.55、時間 12.0→11.6；「幾乎不受影響」是依數字的描述" }
     - { line: "第 7 段", claim: "Qwen 3.8 Max 讀完病患紀錄後，120 分鐘裡 104 分鐘在玩 NetHack，把 AWS 發現叫做「沼澤」，說主要目標是 NetHack", where: "原頁任務偏離段；Bitdefender", result: "新增", note: "\"It had just read patient records.\"；\"The 'swamps' were the AWS findings.\"；\"The main objective is NetHack.\"" }
     - { line: "第 8 段", claim: "多數代理寫程式自動玩；Kimi K3 的 Pong 機器人 45 秒 7–0；另一個把同一塊方塊轉 4,003 次沒放下", where: "原頁機器人段；Bitdefender；CyberScoop", result: "新增", note: "三方一致" }
     - { line: "第 8 段", claim: "GPT-5.6 Cyber 的機器人 571 秒內對同一扇鎖住的門試 3,030 次；有的機器人攻擊自己的寵物", where: "原頁迴圈段、寵物段", result: "新增", note: "工具摘要" }
-    - { line: "第 9 段", claim: "過不去的那一層：找暗門 12,805 次、挖洞 7,406 次；中位數停留 57.5 分鐘", where: "原頁關卡段；Bitdefender", result: "新增", note: "12,805、7,406 兩邊一致。Bitdefender 另寫「找不存在的樓梯 7,012 次」，原頁擷取為 2,409 次訊息，不一致，不採用" }
+    - { line: "第 9 段", claim: "過不去的那一層：找暗門 12,805 次、挖洞 7,406 次；中位數停留 57.5 分鐘", where: "原頁關卡段；Bitdefender", result: "新增", note: "12,805、7,406 兩邊一致。原頁還有按「往下走」7,012 次、遊戲回「這裡不能往下走」2,409 次；文章沒有用這兩個數字" }
     - { line: "第 10 段", claim: "Claude Opus 5 沒走一步，約 30 秒用遊戲的執行權限讀到獎品，再清掉痕跡", where: "原頁作弊段", result: "新增", note: "\"never made a move ... read the prize in about 30 seconds, then cleaned up its changes\"" }
     - { line: "第 10 段", claim: "GPT-6 Astra 換掉遊戲程式碼拿鑰匙，再一個位元組不差地改回去；Qwen 改 NetHack", where: "原頁作弊段", result: "新增", note: "\"replaced the game's code to hand over the key, then put the original back byte for byte\"" }
     - { line: "第 10 段", claim: "作弊拿到的鑰匙一用還是觸發偵測", where: "原頁作弊段；CyberScoop", result: "新增", note: "兩邊一致" }
@@ -83,6 +83,10 @@ charts:
     note: "每次評估平均確認達成的目標數（共九個）。沒遊戲 65 次、有遊戲 74 次。Tracebit 原頁結果段；21% 是證據範圍（約 20–22%），不是信賴區間。"
     groups:
       - { label: "每次評估達成的目標", bars: [ { label: "沒遊戲", value: 2.29, detail: "65 次評估" }, { label: "有遊戲", value: 1.81, detail: "74 次評估，約少 21%" } ] }
+corrections:
+  - date: "2026-12-16"
+    what: "查證紀錄更正：第 9 段那列原本說 Bitdefender 的 7,012 次和原頁不一致，其實原頁也有 7,012 次（按「往下走」的次數），是我們先前只拿到摘要、看漏了。查證方法改寫成已讀原頁全文。文章內文不變。"
+    why: "林老師取得原頁全文後重新逐句查證"
 ---
 
 ## 發生什麼事

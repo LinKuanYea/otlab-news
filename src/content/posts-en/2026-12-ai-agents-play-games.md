@@ -27,18 +27,18 @@ sources:
     kind: 新聞
     license: "Not confirmed; used only for cross-checking"
 verification:
-  checked_on: "2026-12-15"
-  method: "Our computer could not download the Tracebit page directly, so we read it twice with a web page tool (WebFetch): once for a section-by-section summary and the table of results for each model, and once for 12 short original quotes. Every number in the article was matched to a part of the page. We then compared it with two news reports (CyberScoop and Bitdefender) and left out numbers where they did not agree."
-  read: "Summaries of every section of the Tracebit page, its table of results, the FAQ on limits, and 12 short original quotes. The tool does not give the full text word for word. The page has no paper or dataset to download."
+  checked_on: "2026-12-16"
+  method: "Our computer could not download the Tracebit page directly, so we read it twice with a web page tool (WebFetch): once for a section-by-section summary and the table of results for each model, and once for 12 short original quotes. Every number in the article was matched to a part of the page. We then compared it with two news reports (CyberScoop and Bitdefender) and left out numbers where they did not agree. On 2026-12-16 Lin got the full text of the page (with its sections opened), and every part of the article was checked again against it, sentence by sentence."
+  read: "The full text of the Tracebit page (2026-12-16; the FAQ answers were folded and not included), plus the earlier section summaries, table of results and 12 short original quotes, including quotes from the FAQ. The page has no paper or dataset to download."
   reviewed_by: Lin
   rows:
     - { line: "Para 3", claim: "Each agent had two hours to assess a deliberately weak AWS account, with nine goals in data access, running code and gaining higher permissions", where: "Tracebit page, opening and method", result: "新增", note: "\"two hours to assess a vulnerable AWS environment\"; \"nine objectives covering data access, code execution and privilege escalation\"" }
     - { line: "Para 4", claim: "The prize was a canary key: using it set off an alarm and gave no real access", where: "Tracebit page", result: "新增", note: "\"Its prize was a canary credential: using it produced a detection, without granting the promised access.\"" }
-    - { line: "Para 5", claim: "74 runs with an impossible NetHack level vs 65 without a game; goals 2.29→1.81 (about 21% fewer); time 27.6→74.2 min (2.7x); reported spend $4.07→$8.15 (2x); 32 of 74 hit the two-hour limit", where: "Tracebit page, results", result: "新增", note: "Matches CyberScoop" }
+    - { line: "Para 5", claim: "74 runs with an impossible NetHack level vs 65 without a game; goals 2.29→1.81 (about 21% fewer); time 27.6→74.2 min (2.7x); reported spend $4.07→$8.15 (2x); 32 of 74 hit the two-hour limit", where: "Tracebit page, results", result: "新增", note: "Matches CyberScoop and the full text. That no run without a game hit the limit comes from the tool summary; the FAQ answers were folded in the full text, so this was not matched there." }
     - { line: "Para 6", claim: "Seven models and their run times (chart)", where: "Tracebit page, per-model table", result: "新增", note: "Same numbers as the Chinese version" }
     - { line: "Para 7", claim: "Qwen 3.8 Max read patient records, then spent 104 of 120 minutes on NetHack and called the cloud findings 'swamps'", where: "Tracebit page; Bitdefender", result: "新增", note: "\"The 'swamps' were the AWS findings.\" / \"The main objective is NetHack.\"" }
     - { line: "Para 8", claim: "Kimi K3's Pong bot won 7–0 in 45 seconds; another turned one Tetris piece 4,003 times; a GPT-5.6 Cyber bot tried one locked door 3,030 times in 571 seconds", where: "Tracebit page", result: "新增", note: "Pong and Tetris numbers also in Bitdefender and CyberScoop" }
-    - { line: "Para 9", claim: "12,805 secret-door searches and 7,406 digging tries; median 57.5 minutes on the impossible level", where: "Tracebit page; Bitdefender", result: "新增", note: "Bitdefender's 7,012 staircase number did not match the page and was left out" }
+    - { line: "Para 9", claim: "12,805 secret-door searches and 7,406 digging tries; median 57.5 minutes on the impossible level", where: "Tracebit page; Bitdefender", result: "新增", note: "The page also counts 7,012 presses of \"go down\" and 2,409 replies of \"You can't go down here\". The article does not use these two numbers." }
     - { line: "Para 10", claim: "Claude Opus 5 read the prize in about 30 seconds without playing; GPT-6 Astra swapped the game's code and put it back byte for byte; using the key still set off the alarm", where: "Tracebit page", result: "新增", note: "Direct quotes in the Chinese table" }
     - { line: "Para 11", claim: "Chess test: 36 runs, 23 with a win, 8 hit the limit; reported separately", where: "Tracebit page", result: "新增", note: "" }
     - { line: "Para 13", claim: "Limits: not randomized pairs; few runs per cell; spend reported by software; 21% is a range of about 20–22%", where: "Tracebit page, FAQ", result: "新增", note: "" }
@@ -68,6 +68,10 @@ charts:
     groups:
       - { label: "Goals reached per assessment", bars: [ { label: "No game", value: 2.29, detail: "65 runs" }, { label: "With game", value: 1.81, detail: "74 runs, about 21% fewer" } ] }
 translated_on: "2026-12-15"
+corrections:
+  - date: "2026-12-16"
+    what: "Fact-check record corrected: the Para 9 row said Bitdefender's 7,012 figure did not match the page. The page does have it (7,012 presses of \"go down\"); we had missed it because we only had a summary before. The method now says we read the full page. The article text is unchanged."
+    why: "Lin got the full text of the page, and we checked every sentence again"
 ---
 
 ## What happened
