@@ -47,7 +47,7 @@ ai_roles:
   - { task: "Picked the topic, read the original page and news reports, wrote the draft", by: "AI (Claude)" }
   - { task: "Checked each sentence against the page, wrote the fact-check table", by: "AI (Claude)" }
   - { task: "Reviewed the draft and the fact-check, decided to publish", by: "Lin" }
-  - { task: "Wrote the English version together with the Chinese version", by: "AI (Claude); to be reviewed by Lin" }
+  - { task: "Wrote the English version together with the Chinese version", by: "AI (Claude); reviewed by Lin" }
 charts:
   - title: "With a game in the account, most AI agents took longer"
     unit: minutes

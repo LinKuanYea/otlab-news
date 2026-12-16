@@ -58,7 +58,7 @@ verification:
     - { line: "第 13 段", claim: "限制：不是隨機配對、很多組合只有幾次、花費是軟體回報不是帳單、21% 是證據範圍約 20–22%、時間上限兩小時", where: "原頁 FAQ", result: "新增", note: "\"not randomized pairs\"；\"not a final provider invoice\"；\"an evidence range, not a confidence interval\"" }
     - { line: "第 13 段", claim: "廠商自己做、沒同儕審查、沒附資料；CyberScoop 報導沒有外部專家意見", where: "原頁；CyberScoop", result: "新增", note: "原頁沒有連結論文或資料集" }
     - { line: "第 2 段", claim: "金絲雀憑證的名稱來自礦工帶進礦坑的金絲雀", where: "背景", result: "新增", note: "一般名詞解釋" }
-    - { line: "第 14 段", claim: "未經同意測試或入侵別人的系統在台灣違法", where: "中華民國刑法第 36 章妨害電腦使用罪", result: "新增", note: "一般法律背景，不是原頁內容；林老師請確認措辭" }
+    - { line: "第 14 段", claim: "未經同意測試或入侵別人的系統在台灣違法", where: "中華民國刑法第 36 章妨害電腦使用罪", result: "新增", note: "一般法律背景，不是原頁內容；措辭林老師審過" }
     - { line: "第 14 段", claim: "跟你有什麼關係：AI 代理會被環境裡的文字帶偏；防守可以利用這點；不要自己去攻擊別人的系統", where: "—", result: "觀點", note: "觀點與提醒" }
 ai_roles:
   - { task: "選題、讀原始頁面與報導、寫稿", by: "AI（Claude）" }
