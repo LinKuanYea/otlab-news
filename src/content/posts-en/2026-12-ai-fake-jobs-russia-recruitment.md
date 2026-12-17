@@ -81,12 +81,12 @@ verification:
     - "OpenAI's numbers (about 20 countries, 70,000 leads, about 70 signed, the list of tools) all come from news reports; we did not read OpenAI's own report."
     - "Anthropic says at least 15 countries were targeted, Meta's section says ads ran in at least 9, and OpenAI says about 20. They count different things, so we give them separately."
 ai_roles:
-  - { task: "Choosing the topic, finding sources, reading the report and news, writing the Chinese and English drafts", by: "AI（Claude）" }
-  - { task: "Checking each paragraph against sources, writing the check table", by: "AI（Claude）" }
-  - { task: "Reviewing, confirming the checks, deciding to publish", by: "林老師" }
+  - { task: "Choosing the topic, finding sources, reading the report and news, writing the Chinese and English drafts", by: "AI (Claude)" }
+  - { task: "Checking each paragraph against sources, writing the check table", by: "AI (Claude)" }
+  - { task: "Reviewing, confirming the checks, deciding to publish", by: "Lin" }
 charts:
-  - title: "September 2026: how far people in the pipeline got"
-    unit: "people"
+  - title: "September 2026: how far people in the pipeline got (number of people)"
+    unit: ""
     max: 200
     note: "Anthropic report, page 3. Only September, and only data Anthropic could see; numbers are minimums."
     groups:
