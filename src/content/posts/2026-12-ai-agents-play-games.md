@@ -5,9 +5,10 @@ date: 2026-12-15
 summary: "資安公司 Tracebit 讓七個 AI 攻擊代理去打一個刻意有漏洞的雲端帳號，旁邊放了承諾給「鑰匙」的復古遊戲。有遊戲時，代理平均花 2.7 倍時間、達成的攻擊目標少了約 21%；有的玩到忘了任務，有的直接改遊戲程式作弊，但拿到的鑰匙是假的，一用就觸發警報。這是廠商自己的實驗，沒有同儕審查。"
 tags: [AI 資安, AI 代理]
 video:
-  status: 未上傳
+  youtube_id: "zax4u21bzm8"
+  status: 公開
   style: 白板手繪
-  checked_on: "2026-12-15"
+  checked_on: "2026-12-18"
 primary:
   title: "Agents Play Games"
   authors: Tracebit Research
