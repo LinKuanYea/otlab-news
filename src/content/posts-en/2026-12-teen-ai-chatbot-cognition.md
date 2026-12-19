@@ -97,11 +97,15 @@ charts:
           - { label: "General", value: 8.1, detail: "63 teens" }
           - { label: "Companion", value: 7.4, detail: "58 teens" }
           - { label: "Educational", value: 5.1, detail: "40 teens" }
+corrections:
+  - date: "2026-12-19"
+    what: "Wording: \"Jason Nagata ... and his team\" changed to \"and colleagues\". The Chinese original does not say this, and we do not guess people's pronouns. Nothing else changed."
+    why: "Checked the live page right after publishing"
 ---
 
 ## What happened
 
-On December 15, Jason Nagata of the University of California, San Francisco (UCSF) and his team published a study in the medical journal BMC Medicine. They looked at phone use and thinking tests for 780 teens (average age 16, from 14.6 to 17.7). They found that teens who used "educational" AI chatbot apps scored 8.83 points lower, on average, on an overall thinking score than teens who did not.
+On December 15, Jason Nagata of the University of California, San Francisco (UCSF) and colleagues published a study in the medical journal BMC Medicine. They looked at phone use and thinking tests for 780 teens (average age 16, from 14.6 to 17.7). They found that teens who used "educational" AI chatbot apps scored 8.83 points lower, on average, on an overall thinking score than teens who did not.
 
 ## How the study worked
 
