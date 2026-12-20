@@ -6,8 +6,10 @@ summary: "美國研究團隊 12 月 15 日在《BMC Medicine》發表：分析 7
 tags: ["AI 與學習", "認知卸載", "研究判讀"]
 draft: false
 video:
-  status: 未上傳
+  youtube_id: "77lTWrYh-wE"
+  status: 公開
   style: "迷因大字"
+  checked_on: "2026-12-20"
 primary:
   title: "Artificial intelligence chatbot use and cognitive outcomes among adolescents: findings from the Adolescent Brain Cognitive Development Study"
   authors: "Jason M. Nagata, Kevin Bao, Hasan Alsamman, Henry Huynh, Kristen E. Kim, Alexander Testa, Ryan K. McBain, Jonathan Cantor, Caroline Figueroa, Claire D. Brindis, Fiona C. Baker"
