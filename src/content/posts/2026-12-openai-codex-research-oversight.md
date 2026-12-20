@@ -6,8 +6,10 @@ summary: "OpenAI 12 月 18 日公布一份對自家研究團隊的調查：寫�
 tags: ["AI 代理", "認知卸載", "研究判讀"]
 draft: false
 video:
-  status: 未上傳
+  youtube_id: "1dNM5nL0uCU"
+  status: 公開
   style: "白板手繪"
+  checked_on: "2026-12-20"
 primary:
   title: "Staying in the loop: Measuring human oversight of agent-mediated AI research"
   authors: "OpenAI（頁面未列作者）"
