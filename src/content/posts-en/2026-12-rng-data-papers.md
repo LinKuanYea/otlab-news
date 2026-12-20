@@ -100,13 +100,17 @@ charts:
           - { label: "Scientific Reports", value: 12 }
   - title: "Elton's 423 findings: where the numbers were hiding"
     unit: "findings"
-    note: "Dan Elton's blog (December 10, updated December 12–13). Supplementary files are the spreadsheets and data files attached to a paper. Few people read them closely, yet most findings were there."
+    note: "Dan Elton's blog (December 10, updated December 12–13). Supplementary files are the spreadsheets and data files attached to a paper. Few people read them closely, yet most findings were there. The three groups add up to 419, four fewer than the total of 423; the source does not explain the gap."
     groups:
       - label: "Where the numbers were"
         bars:
           - { label: "Supplementary files", value: 237 }
           - { label: "Points in PDF figures", value: 105 }
           - { label: "Tables in the paper", value: 77 }
+corrections:
+  - date: "2026-12-21"
+    what: "Clarification: in the second chart, the three groups (237 supplementary files, 105 PDF figures, 77 tables) add up to 419, four fewer than Elton's total of 423. The source does not explain this, and the chart note now says so. No numbers were changed."
+    why: "Found while re-reading Elton's post for the video"
 ---
 
 ## What happened
