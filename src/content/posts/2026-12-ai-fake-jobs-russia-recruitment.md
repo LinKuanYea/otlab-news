@@ -6,8 +6,10 @@ summary: "Anthropic、OpenAI 和 Meta 12 月 15 日揭露，一家莫斯科公�
 tags: ["求職詐騙", "AI 濫用", "資安", "媒體識讀"]
 draft: false
 video:
-  status: 未上傳
+  youtube_id: "ueVPT6TYiF8"
+  status: 公開
   style: "白板手繪"
+  checked_on: "2026-12-20"
 primary:
   title: "GTG-23003: Deceptive recruitment as a service（Anthropic 威脅情報報告，含 Meta 撰寫的章節）"
   authors: "Anthropic Threat Intelligence；Meta（第 7–8 頁）"
