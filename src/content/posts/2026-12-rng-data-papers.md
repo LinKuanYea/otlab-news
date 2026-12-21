@@ -6,7 +6,9 @@ summary: "12 月 10 日起，新創公司 Blacklight 和研究者 Dan Elton 的�
 tags: ["研究判讀", "亂數", "AI 工具", "研究誠信"]
 draft: false
 video:
-  status: 未上傳
+  youtube_id: "I669UKgwnoE"
+  status: 公開
+  checked_on: "2026-12-21"
   style: "迷因大字"
 primary:
   title: "Blacklight Science：papers-report-rng-data（2026/12/10，12/16–12/18 更新）"
