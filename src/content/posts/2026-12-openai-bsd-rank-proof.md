@@ -6,7 +6,9 @@ summary: "OpenAI 12 月 19 日在 GitHub 公布一篇 896 頁的論文，說內�
 tags: ["AI 與數學", "研究判讀", "形式化證明"]
 draft: false
 video:
-  status: 未上傳
+  youtube_id: "y721b0TeSs8"
+  status: 公開
+  checked_on: "2026-12-23"
   style: "白板手繪"
 primary:
   title: "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ（2026/12/19 版）"
