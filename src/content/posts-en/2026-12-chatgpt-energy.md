@@ -264,7 +264,10 @@ ai_roles:
   by: Lin
 - task: Translating the post into English (text, tables, charts)
   by: AI (Claude); reviewed by Lin
-corrections: []
+corrections:
+  - date: '2026-12-25'
+    what: 'The water chart showed the median for direct water use as "0 mL". It now shows 0.002 mL. The numbers in the text and the fact-check table were already right and have not changed.'
+    why: 'Our chart code kept only two decimal places, so a very small number was rounded down to 0. This is now fixed.'
 translated_on: '2026-12-14'
 video_differs:
   - 'Line 9 of the video gives "writing code" as an example. The report says the average is pushed up by a small number of long, hard jobs, but it does not say these are coding jobs. The explainer page''s example is asking Codex to pick the most promising drug candidate.'
