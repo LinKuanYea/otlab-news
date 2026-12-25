@@ -25,14 +25,15 @@ const order = ['正確', '新增', '已修正', '觀點', '未確認', '錯誤']
       <tbody>
         {rows.map((r) => (
           <tr data-r={r.result}>
-            <td>{showLine(r.line)}</td><td>{r.claim}</td><td>{r.where}</td>
-            <td><span class={`res ${cls[r.result] ?? ''}`}>{label(lang, r.result)}</span></td>
-            <td>{r.note ?? ''}</td>
+            <td data-l={unit}>{showLine(r.line)}</td><td data-l={what} class="claim">{r.claim}</td><td data-l={T.where}>{r.where}</td>
+            <td data-l={T.result}><span class={`res ${cls[r.result] ?? ''}`}>{label(lang, r.result)}</span></td>
+            <td data-l={T.note}>{r.note ?? ''}</td>
           </tr>
         ))}
       </tbody>
     </table>
   </div>
+  {rows.length > 8 && <button type="button" class="more" hidden>{lang === 'en' ? `Show all ${rows.length} rows` : `看全部 ${rows.length} 列查證`}</button>}
 </div>
 
 <style>
@@ -47,14 +48,33 @@ const order = ['正確', '新增', '已修正', '觀點', '未確認', '錯誤']
   .res.op, .res.un { color: var(--mute); }
   .res.bad { color: var(--accent); }
   tr.hide { display: none; }
+  .more { font: inherit; font-weight: 700; width: 100%; min-height: 44px; margin-top: 10px; border: 1px solid var(--ink); background: var(--panel); color: var(--ink); cursor: pointer; }
+  .more[hidden] { display: none; }
+  /* 手機：一列變成一張卡，不用左右滑；先列 5 句，其他按了才展開 */
+  @media (max-width: 600px) {
+    table { min-width: 0; font-size: 15px; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    tbody, tr:not(.hide), td { display: block; }
+    tr { border-bottom: 1px solid var(--rule); padding: 10px 0; }
+    td { border: 0; padding: 2px 0; }
+    td:empty { display: none; }
+    td::before { content: attr(data-l) '：'; color: var(--mute); font-size: 13px; }
+    td.claim { font-weight: 700; }
+    td.claim::before { content: none; }
+    .vt.fold tbody tr:nth-child(n + 6) { display: none; }
+  }
 </style>
 
 <script>
   for (const vt of document.querySelectorAll<HTMLElement>('.vt')) {
     const btns = [...vt.querySelectorAll<HTMLButtonElement>('.f')];
     const rows = [...vt.querySelectorAll<HTMLTableRowElement>('tbody tr')];
+    const more = vt.querySelector<HTMLButtonElement>('.more');
+    const open = () => { vt.classList.remove('fold'); if (more) more.hidden = true; };
+    if (more && matchMedia('(max-width: 600px)').matches) { vt.classList.add('fold'); more.hidden = false; more.addEventListener('click', open); }
     for (const b of btns) {
       b.addEventListener('click', () => {
+        open();
         btns.forEach((x) => x.classList.toggle('on', x === b));
         const f = b.dataset.f;
         rows.forEach((r) => r.classList.toggle('hide', f !== 'all' && r.dataset.r !== f));
