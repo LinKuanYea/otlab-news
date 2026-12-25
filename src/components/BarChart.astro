@@ -18,25 +18,37 @@ const { title, unit = '%', max, note, groups, id, lang = 'zh' } = Astro.props;
 const T = t(lang);
 const all = groups.flatMap((g) => g.bars.map((b) => ({ ...b, group: g.label })));
 const top = max ?? Math.max(...all.map((b) => b.value)) * 1.1;
-// 保留原始資料的小數位數（最多兩位），0.33 不會被四捨五入成 0.3
-const fmt = (v: number) =>
-  `${v.toLocaleString(numLocale(lang), { maximumFractionDigits: 2 })}${unit === '%' ? '%' : ' ' + unit}`;
+// 英文單位遇到 1 要用單數（1 day，不是 1 days）
+const singular: Record<string, string> = {
+  days: 'day', papers: 'paper', goals: 'goal', points: 'point', minutes: 'minute', seconds: 'second', findings: 'finding', people: 'person',
+};
+const unitOf = (v: number) => (lang === 'en' && v === 1 ? singular[unit] ?? unit : unit);
+// 保留原始資料的小數位數（最多兩位），0.33 不會被四捨五入成 0.3；
+// 太小的數（例如 0.002）改留兩位有效數字，不會變成 0
+const num = (v: number) =>
+  v.toLocaleString(numLocale(lang), v !== 0 && Math.abs(v) < 0.01 ? { maximumSignificantDigits: 2 } : { maximumFractionDigits: 2 });
+const fmt = (v: number) => `${num(v)}${unit === '%' ? '%' : unit ? ' ' + unitOf(v) : ''}`;
+// 右邊數字欄每一列一樣寬，長條才會用同一把尺（中文字算 2 格）
+const cells = (t: string) => [...t].reduce((n, c) => n + (c.charCodeAt(0) > 0x2e7f ? 2 : 1), 0);
+const valueWidth = `${Math.max(...all.map((b) => cells(fmt(b.value)))) + 0.5}ch`;
+// 顏色跟著標籤走：同一個標籤在每一組都同色；只有一組、或標籤超過三種時用單一顏色，免得顏色看起來有意思
+const names = [...new Set(all.map((b) => b.label))];
+const tone = (l: string) => (groups.length > 1 && names.length <= 3 ? names.indexOf(l) : 0);
 const pct = (v: number) => `${Math.max(0.5, Math.min(100, (v / top) * 100))}%`;
 const showGroup = groups.length > 1 || groups.some((g) => g.label);
-let i = 0;
 const rows = groups.map((g) => ({
   label: g.label,
-  bars: g.bars.map((b) => ({ ...b, i: i++ })),
+  bars: g.bars,
 }));
 ---
 <figure class="chart" data-chart={id}>
   <figcaption class="ct">{title}</figcaption>
-  <div class="plot">
+  <div class="plot" style={`--vw:${valueWidth}`}>
     {rows.map((g) => (
       <div class="grp" role="group" aria-label={g.label || title}>
         {showGroup && g.label && <p class="gl">{g.label}</p>}
         {g.bars.map((b) => (
-          <button type="button" class={`bar c${b.i % 2}`}
+          <button type="button" class={`bar c${tone(b.label)}`}
                   data-text={`${b.label}${T.colon}${fmt(b.value)}${b.detail ? T.paren(b.detail) : ''}`}>
             <span class="bl">{b.label}</span>
             <span class="track" aria-hidden="true"><span class="fill" style={`--w:${pct(b.value)}`}></span></span>
@@ -68,7 +80,7 @@ const rows = groups.map((g) => ({
   .gl { margin: 0 0 4px; font-weight: 700; color: var(--mute); font-size: 14px; }
   .bar {
     display: grid;
-    grid-template-columns: minmax(6em, 11em) minmax(0, 1fr) auto;
+    grid-template-columns: minmax(6em, 11em) minmax(0, 1fr) minmax(var(--vw), auto);
     grid-template-areas: "l t v";
     align-items: center;
     column-gap: 10px;
@@ -88,11 +100,12 @@ const rows = groups.map((g) => ({
   .fill { display: block; height: 100%; width: var(--w); transition: opacity .15s; }
   .c0 .fill { background: var(--bar); }
   .c1 .fill { background: var(--bar2); }
-  .bv { grid-area: v; font-weight: 700; font-size: 15px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .c2 .fill { background: var(--mute); }
+  .bv { grid-area: v; font-weight: 700; font-size: 15px; white-space: nowrap; font-variant-numeric: tabular-nums; text-align: right; }
   .bar:focus-visible { outline: 3px solid var(--bar); outline-offset: 2px; }
   .chart.has-active .bar:not(.active) .fill { opacity: .35; }
   @container (max-width: 520px) {
-    .bar { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "l l" "t v"; }
+    .bar { grid-template-columns: minmax(0, 1fr) minmax(var(--vw), auto); grid-template-areas: "l l" "t v"; }
     .bl { text-align: left; }
   }
   @media (prefers-reduced-motion: no-preference) {
