@@ -16,7 +16,7 @@ const T = t(lang);
       <li data-t={p.data.type}>
         <p class="meta"><span class="kind">{label(lang, p.data.type)}</span> {fmtShort(p.data.date, lang)}{T.metaSep}{T.checkedN(ok)}{p.data.video.youtube_id && ['公開', '不公開'].includes(p.data.video.status) ? T.metaSep + T.hasVideo : ''}</p>
         <h2><a href={postHref(p.id, lang)}>{p.data.title}</a></h2>
-        <p>{p.data.summary}</p>
+        <p class="sum">{p.data.summary}</p>
         {p.data.tags.length > 0 && (
           <p class="tags">{p.data.tags.map((tg) => <a class="tag" href={tagHref(tg, lang)}>{tg}</a>)}</p>
         )}
@@ -33,5 +33,11 @@ const T = t(lang);
   .list h2 a { text-decoration: none; }
   .list p { margin: 0; }
   .meta { font-size: 14px; color: var(--mute); }
+  /* 手機上摘要只留三行，一個畫面看得到兩則 */
+  @media (max-width: 600px) {
+    .list li { padding: 14px 0; }
+    .list h2 { font-size: 20px; }
+    .sum { font-size: 15px; line-height: 1.6; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+  }
   .tags { margin-top: 8px !important; display: flex; flex-wrap: wrap; gap: 6px; }
 </style>
