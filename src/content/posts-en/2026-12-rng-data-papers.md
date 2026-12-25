@@ -176,6 +176,8 @@ Elton explained his method. First, the computer makes long lists of random numbe
 
 Elton found 423 cases, about 5 in every 100,000 papers. Most of them (237) were in *supplementary files*, the spreadsheets attached to a paper. That is more than in the paper's own tables (77), because few people read the attached files closely. He checked 34 cases carefully by hand. The AI's judgment was right on 33, about 97%. The unchecked cases may still include mistakes. His website now lists 415 papers and marks whether a person has checked each one.
 
+<div data-chart-slot="1"></div>
+
 ## Not the same as faking
 
 Both teams stress that they make no claims about why the numbers are there. Some uses are normal: a paper that says its data is simulated, small "jitter" that plotting software adds so dots don't overlap, or a standard way of filling in missing values. These were removed. Some of the rest may be placeholder numbers that someone forgot to replace, or simulations that were not explained. Either way, any conclusion built on those numbers needs a second look.
@@ -185,6 +187,8 @@ One flagged paper has David Baker, the 2024 Nobel Prize winner in chemistry, as 
 ## Read journal rankings with care
 
 On Blacklight's list, Nature Communications had the most papers: 168. But both teams warn that this journal publishes many papers and asks authors to share raw data, so its papers are *easier to check*. Journals that keep data hidden can't be checked at all. A high rank does not mean a worse journal.
+
+<div data-chart-slot="0"></div>
 
 ## The debate
 

@@ -196,6 +196,8 @@ The idea comes from the Alignment Research Center. Documents about AI evaluation
 
 On September 16, 2026, OpenAI started a "model misalignment reporting framework." It says it will publish examples that show how misalignment happens, what it looks like, and where safeguards work or fail, even when it is not sure how serious they are. By December 21, the list page had 29 reports and 3 notices. This time, OpenAI posted the report one day after finding the problem. That is faster than any other incident since the framework started (see the chart).
 
+<div data-chart-slot="0"></div>
+
 ## Things to keep in mind
 
 - This is a preliminary report. OpenAI itself says it "may contain inaccuracies," and a full report is expected in a few days. Everything comes from OpenAI, and no outside group has checked it.

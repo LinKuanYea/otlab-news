@@ -71,7 +71,7 @@ verification:
     - { line: "What BSD asks", claim: "In the 1960s Birch and Swinnerton-Dyer used computer experiments with products of point counts", where: "Paper p1 (numerical experiments, refs [3] 1963, [4] 1965)", result: "正確" }
     - { line: "What BSD asks", claim: "Their prediction: the product grows roughly like C × (log x) to the power of the rank", where: "Paper section 1.1, p2", result: "新增", note: "Added after reading the body" }
     - { line: "Try it yourself", claim: "y² = x³ − x has 4, 8, 8, 12, 8 points for p = 3, 5, 7, 11, 13", where: "We ran Python 3.13 ourselves", result: "新增" }
-    - { line: "Try it yourself / Chart 2", claim: "Products of (points ÷ p) up to p ≤ 100 … 20000 for both curves", where: "We ran Python 3.13 ourselves (bad primes skipped)", result: "新增" }
+    - { line: "Try it yourself / chart", claim: "Products of (points ÷ p) up to p ≤ 100 … 20000 for both curves", where: "We ran Python 3.13 ourselves (bad primes skipped)", result: "新增" }
     - { line: "What OpenAI claims", claim: "Rank equality for every elliptic curve over ℚ; the paper says this is Wiles's formulation of the prize problem", where: "Paper p1 (Theorem 1.1)", result: "正確" }
     - { line: "What OpenAI claims", claim: "Two inequalities proved separately: Part I, Chapters 2–7 (pp. 13–505), and Part II, Chapters 8–15 (pp. 506–888), which the paper says is independent of Part I", where: "Paper p2 (Theorems 1.2, 1.3), contents p12, p13, p506; proof of 1.2 p21, proof of 1.3 p888", result: "新增", note: "Added after reading the body" }
     - { line: "What OpenAI claims", claim: "The leading coefficient is not determined in general", where: "Paper p1; paper README; Chapter 16 uses only rank equality (pp. 889–893)", result: "正確" }
@@ -174,7 +174,9 @@ for p in [3, 5, 7, 11, 13]:
 # 13 8
 ```
 
-We multiplied "points ÷ p" for both curves, for all primes up to 20,000. The results are in the second chart. The rank-0 curve y² = x³ − x stays near 2. The rank-1 curve y² = x³ − 2 slowly grows from 5.4 to 8.4, which fits the "grows slowly, like log x" prediction. This is a small version of the experiment from 60 years ago. It is an example, not a proof.
+We multiplied "points ÷ p" for both curves, for all primes up to 20,000. The results are in the chart below. The rank-0 curve y² = x³ − x stays near 2. The rank-1 curve y² = x³ − 2 slowly grows from 5.4 to 8.4, which fits the "grows slowly, like log x" prediction. This is a small version of the experiment from 60 years ago. It is an example, not a proof.
+
+<div data-chart-slot="1"></div>
 
 ## What OpenAI claims
 
@@ -241,7 +243,9 @@ Chapter 16 also gives another use: a method for finding the rank that always sto
 
 ## Not the first time, and some were withdrawn
 
-This repository put out a large batch of manuscripts in its first release on October 6. After that, it added more in smaller batches, from one paper to a dozen at a time (first chart, 38 papers in all). The README says there are 756 manuscripts now. One unnamed internal model made them. OpenAI says the model was given about 4,000 problems. Each result used about 3 hours of ChatGPT Pro thinking compute on average. Then OpenAI picked the important ones and turned them into papers.
+This repository put out a large batch of manuscripts in its first release on October 6. After that, it added more in smaller batches, from one paper to a dozen at a time (see the chart below, 38 papers in all). The README says there are 756 manuscripts now. One unnamed internal model made them. OpenAI says the model was given about 4,000 problems. Each result used about 3 hours of ChatGPT Pro thinking compute on average. Then OpenAI picked the important ones and turned them into papers.
+
+<div data-chart-slot="0"></div>
 
 On October 7, OpenAI withdrew 3 papers. One had a sign error (a plus that should be a minus, or the reverse), and two other papers depended on it. It also fixed 14 papers. This is a normal part of science: share your work, others find mistakes, you correct them. But it also reminds us that "the AI says it proved it" and "the proof is correct" are not the same thing. And when one paper is wrong, the papers that depend on it can fall with it.
 

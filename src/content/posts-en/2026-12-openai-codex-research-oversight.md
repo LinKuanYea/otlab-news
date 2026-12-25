@@ -119,11 +119,15 @@ They chose "unsure" on 43% of the questions. Of the 266 questions they tried, th
 
 For the decisions they rated most important (7 out of 7), they did a bit better: only 9% unsure, and 51% right. But Codex told them about only 60% of these most important decisions.
 
+<div data-chart-slot="0"></div>
+
 Here is an interesting part. Most researchers rated their own understanding as "moderate" (39%) or "good" (35%), and nobody chose "very poor." But every group scored between 41% and 49%, with no real difference between groups. Feeling that you understand and really understanding are not the same.
 
 ## New hires and old hands
 
 Another quiz asked how OpenAI's internal systems work, for example how GPUs are scheduled. 201 researchers took part, with at least 30 in each tenure group. People who had worked there longer did better, from 46.7% to 66.8% right. New hires chose "I don't know" more often. OpenAI says it will repeat the quiz to see how this gap changes as people use AI more.
+
+<div data-chart-slot="1"></div>
 
 ## What decision makers say
 

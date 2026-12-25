@@ -158,9 +158,13 @@ OpenAI does not name the makers in any of these cases.
 
 OpenAI published many test scores. The one most news reports used is ExploitBench Plus: GPT-6.2 Cyber succeeded 82.7% of the time, Google's Gemini Titanium 63.5%, and Anthropic's Mythos 5.2 36.5%. It also used fewer than one fifth as many output tokens as Gemini (see Chart 1).
 
+<div data-chart-slot="0"></div>
+
 But look at what the test measures. OpenAI's footnote says it tests whether a model can "use a known vulnerability" to run any code it wants inside Chrome's renderer. In other words, the model is **given** the bug. The test measures building a working attack, not finding the bug.
 
 Another result is more interesting. Real products often turn on protections such as ASLR (putting a program at a different place in memory each time) and stack canaries (a "canary" value in memory that stops the program if it gets changed). With these on, GPT-6.2 Cyber's success rate only fell from 78.3% to 75.4% (see Chart 2). These older protections did not slow it down much. For the older GPT-6 Cyber, the two official documents disagree: the announcement says it fell 13.7 points, the system card says 11.4.
+
+<div data-chart-slot="1"></div>
 
 The UK AI Security Institute has a security exercise called "Zero Energy." OpenAI quotes the institute's results: with safeguards turned off, GPT-6.2 Astra solved it in all 12 runs, while the older GPT-5.6 Sol solved 0 of 12. The institute had expected nobody to solve it before the end of 2027.
 

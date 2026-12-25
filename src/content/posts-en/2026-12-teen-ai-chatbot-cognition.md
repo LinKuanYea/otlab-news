@@ -121,7 +121,11 @@ Thinking skills were measured with seven tests from the US National Institutes o
 
 Of the 780 teens, 17.9% (140 teens) had an AI chatbot app recorded on their phones: 8.1% general, 7.4% companion and 5.1% educational (40 teens).
 
+<div data-chart-slot="1"></div>
+
 For educational app users, the adjusted overall score was 100.25, compared with 109.08 for non-users. Crystallized skills were 7.53 points lower and fluid skills 7.32 points lower. Looking at single tests, the ones that stayed lower after correcting for many comparisons were picture vocabulary and picture sequence memory. There was no difference in attention, processing speed or rule switching.
+
+<div data-chart-slot="0"></div>
 
 Teens who used general or companion AI scored about the same as non-users, with no clear difference. All of these comparisons already take out the effects of age, sex, race and ethnicity, family income, parent education and test site. The results were the same for boys and girls and for younger and older teens.
 

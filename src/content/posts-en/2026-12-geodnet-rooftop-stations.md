@@ -334,6 +334,8 @@ We read the law itself. Article 66(1) says controlled radio-frequency devices mu
 
 We did not find any article in this law that directly fines ordinary people for "setting up" or "using" a device that has not been inspected. The closest ones are about making or importing controlled devices without approval (Articles 65 and 80), and about continuing to use a device after the authorities have ordered you to stop (Articles 67 and 80). Both carry fines of NT$100,000 to NT$1 million. We have not seen the NCC formally explain how the fine the officials mentioned would apply to people who install a station. This is our reading of the law, not legal advice.
 
+<div data-chart-slot="0"></div>
+
 The officials encourage people who find such a device to report it to prosecutors and investigators. A Newtalk report also suggests taking a photo to record where it is, not removing it yourself, and not removing survey equipment by mistake.
 
 ## Why this matters to you

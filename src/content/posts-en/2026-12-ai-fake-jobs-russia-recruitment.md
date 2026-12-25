@@ -124,6 +124,8 @@ The report describes four steps: a paid ad, then a chatbot that pretends to be a
 
 Meta wrote one section of the report. It says the targets included men in poor areas, people living outside their home countries, students and job-seeking forums. Most ads hid the military side of the work and promised sign-up bonuses of $10,000 to $18,000, $2,500 to $3,000 a month, and a way to become a Russian citizen. The report also shows how cheap this was: on August 27, $390 of ads brought in 1,153 leads (people who showed interest) and 16 passports. Each recruiting manager had to get 30 leads a day, and the monthly goal was to send 3 people to Russia.
 
+<div data-chart-slot="1"></div>
+
 In August, the service changed its name to ReloCare. Its ads used fake reviews and pictures made by AI.
 
 ## What the app could do
@@ -137,6 +139,8 @@ Recruits were promised $15,000 when they arrived. But the report says the compan
 ## How many people
 
 The report says that in September 2026, about 190 people entered the recruiting pipeline, at least 61 had visas processed, at least 15 arrived in Russia, and 1 was recorded as joining the army. This is only one month that Anthropic could see. According to news reports, OpenAI's report says the operators claimed about 70,000 leads and about 70 people signed since 2025. Leads and signed recruits are different stages, so these numbers should not be added together. The report also says several recruits were stopped from leaving at the airport in Harare, Zimbabwe's capital. Zimbabwe's foreign ministry had warned its citizens in March 2026.
+
+<div data-chart-slot="0"></div>
 
 ## What AI did, and what it refused to do
 
