@@ -1,0 +1,93 @@
+---
+// 文章最後的三題真假題：讀者先猜，點了馬上看到答案、原文位置和原句。
+// 題目寫在文章的 quiz 欄位，每題的 row 要和查證表某一列的 claim 一模一樣（建置時會檢查），
+// 所以原文位置直接取自查證表；查證表改了而題目沒跟著改，網站會建置失敗。
+import { type Lang, t } from '../lib/i18n';
+interface Q { statement: string; answer: boolean; row: string; explain: string; quote?: string; url?: string }
+interface Row { claim: string; where: string }
+interface Props { quiz: Q[]; rows: Row[]; url?: string; lang?: Lang }
+const { quiz, rows, url, lang = 'zh' } = Astro.props;
+const T = t(lang).quiz;
+const items = quiz.map((q) => {
+  const where = rows.find((r) => r.claim === q.row)!.where;
+  // 有些文章的「原文位置」本身就寫了原句，不重複列一次
+  return { ...q, where, quote: q.quote && !where.includes(q.quote) ? q.quote : undefined, link: q.url ?? url };
+});
+---
+<section class="quiz" aria-labelledby="quiz-h">
+  <h2 id="quiz-h">{T.h}</h2>
+  <p class="muted">{T.intro}</p>
+  <ol>
+    {items.map((q) => (
+      <li data-a={String(q.answer)}>
+        <p class="st">{q.statement}</p>
+        <div class="btns">
+          <button type="button" data-g="true">{T.yes}</button>
+          <button type="button" data-g="false">{T.no}</button>
+        </div>
+        <div role="status">
+          <div class="ans" hidden>
+            <p class="v"><span class="hit" data-right={T.right} data-wrong={T.wrong}></span>{q.answer ? T.isTrue : T.isFalse}</p>
+            <p>{q.explain}</p>
+            <p class="srcline"><strong>{T.source}</strong>{q.where}</p>
+            {q.quote && <blockquote lang={/[\u4e00-\u9fff]/.test(q.quote) ? 'zh-Hant-TW' : 'en'}>{q.quote}</blockquote>}
+            <p class="srcline">{q.link && <a href={q.link} rel="noopener">{T.open}</a>} <a href="#verify">{T.table}</a></p>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <p class="score" role="status" data-t={T.score}></p>
+  <noscript><style is:inline>.quiz .ans{display:block!important}.quiz .btns{display:none!important}</style></noscript>
+</section>
+
+<style>
+  .quiz { background: var(--panel); padding: 2px 16px 12px; margin: 32px 0 28px; }
+  h2 { font-size: 22px; margin: 16px 0 4px; }
+  .muted { margin: 0 0 6px; font-size: 15px; }
+  ol { margin: 0; padding: 0; list-style: none; counter-reset: q; }
+  li { counter-increment: q; border-top: 1px solid var(--rule); padding: 14px 0; }
+  .st { margin: 0 0 10px; font-weight: 700; font-size: 18px; line-height: 1.6; }
+  .st::before { content: counter(q) '. '; }
+  .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 420px; }
+  button { font: inherit; font-weight: 700; min-height: 46px; padding: 4px 10px; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); cursor: pointer; }
+  button:disabled { cursor: default; border-color: var(--rule); color: var(--mute); }
+  button.picked:disabled { border: 2px solid var(--ink); color: var(--ink); }
+  .ans { margin-top: 12px; font-size: 16px; }
+  .ans p { margin: 0 0 6px; }
+  .v { font-weight: 700; }
+  li.ok .v { color: var(--ok); }
+  li.no .v { color: var(--accent); }
+  .srcline { font-size: 14.5px; }
+  .srcline a { display: inline-block; padding: 6px 12px 6px 0; }
+  blockquote { margin: 6px 0; padding: 2px 0 2px 12px; border-left: 3px solid var(--bar); font-size: 15px; overflow-wrap: anywhere; }
+  .score { margin: 0; font-weight: 700; }
+  .score:empty { display: none; }
+</style>
+
+<script>
+  for (const quiz of document.querySelectorAll<HTMLElement>('.quiz')) {
+    const items = [...quiz.querySelectorAll<HTMLElement>('li')];
+    const score = quiz.querySelector<HTMLElement>('.score')!;
+    for (const li of items) {
+      const btns = [...li.querySelectorAll<HTMLButtonElement>('button')];
+      for (const b of btns) {
+        b.addEventListener('click', () => {
+          if (li.dataset.done) return;
+          li.dataset.done = '1';
+          const ok = b.dataset.g === li.dataset.a;
+          b.classList.add('picked');
+          btns.forEach((x) => (x.disabled = true));
+          li.classList.add(ok ? 'ok' : 'no');
+          const hit = li.querySelector<HTMLElement>('.hit')!;
+          hit.textContent = (ok ? hit.dataset.right : hit.dataset.wrong) ?? '';
+          li.querySelector<HTMLElement>('.ans')!.hidden = false;
+          if (items.every((x) => x.dataset.done)) {
+            const n = items.filter((x) => x.classList.contains('ok')).length;
+            score.textContent = (score.dataset.t ?? '').replace('{n}', String(n)).replace('{all}', String(items.length));
+          }
+        });
+      }
+    }
+  }
+</script>

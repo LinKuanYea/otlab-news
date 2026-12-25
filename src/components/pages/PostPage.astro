@@ -5,6 +5,7 @@ import { tagHref, postHref, type Post } from '../../lib/posts';
 import { type Lang, t, label, fmtLong } from '../../lib/i18n';
 import BarChart from '../BarChart.astro';
 import VerificationTable from '../VerificationTable.astro';
+import Quiz from '../Quiz.astro';
 
 interface Props { post: Post; lang: Lang }
 const { post, lang } = Astro.props;
@@ -55,6 +56,8 @@ const showScript = d.verification.script_rows.length > 0;
     <div class="charts">
       {d.charts.map((c, i) => <div data-chart-index={i}><BarChart id={`${post.id}-${i}`} {...c} lang={lang} /></div>)}
     </div>
+
+    {d.quiz && <Quiz quiz={d.quiz} rows={d.verification.rows} url={d.primary.url} lang={lang} />}
 
     <section class="box">
       <h2>{T.basis}</h2>

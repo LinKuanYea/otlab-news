@@ -35,6 +35,16 @@ const chart = z.object({
   ),
 });
 
+// 文章最後的三題真假題。row 要和 verification.rows 某一列的 claim 完全一樣，原文位置就取自那一列。
+const quizItem = z.object({
+  statement: z.string(), // 給讀者猜的一句話
+  answer: z.boolean(), // true＝真的，false＝假的
+  row: z.string(), // 對應的查證表說法（claim）
+  explain: z.string(), // 點了之後的一兩句說明
+  quote: z.string().optional(), // 原文原句，查證表說明欄裡有的才放
+  url: z.string().url().optional(), // 不寫就用 primary.url；依據是別的來源時寫那個來源的網址
+});
+
 const fields = z.object({
   title: z.string(),
   type: z.enum(['時事', '科普']),
@@ -81,14 +91,24 @@ const fields = z.object({
   }),
   ai_roles: z.array(z.object({ task: z.string(), by: z.string() })),
   charts: z.array(chart).default([]),
+  quiz: z.array(quizItem).length(3).optional(),
   corrections: z
     .array(z.object({ date: z.string(), what: z.string(), why: z.string().optional() }))
     .default([]),
 });
 
+// 真假題的 row 對不到查證表就建置失敗，避免查證表更正了、題目還是舊的
+const quizMatchesRows = (d: { quiz?: { row: string }[]; verification: { rows: { claim: string }[] } }, ctx: z.RefinementCtx) => {
+  d.quiz?.forEach((q, i) => {
+    if (!d.verification.rows.some((r) => r.claim === q.row)) {
+      ctx.addIssue({ code: 'custom', path: ['quiz', i, 'row'], message: `真假題第 ${i + 1} 題的 row 在查證表找不到一樣的說法` });
+    }
+  });
+};
+
 const posts = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),
-  schema: fields,
+  schema: fields.superRefine(quizMatchesRows),
 });
 
 // 英文版：src/content/posts-en/<和中文版同一個檔名>.md。
@@ -99,7 +119,7 @@ const postsEn = defineCollection({
   schema: fields.omit({ video: true }).extend({
     translated_on: z.string(), // 翻譯完成日期（台北）
     video_differs: z.array(z.string()).default([]),
-  }),
+  }).superRefine(quizMatchesRows),
 });
 
 export const collections = { posts, posts_en: postsEn };
