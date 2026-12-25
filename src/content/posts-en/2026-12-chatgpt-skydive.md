@@ -275,6 +275,8 @@ OpenAI says that the time from a change on the screen to a click is 17 times sho
 
 On a computer-use test called OSWorld 2.1, OpenAI says Skydive was about as accurate as the old feature. But the average time to finish one task fell from about 11 minutes to about 2 minutes. These are OpenAI's own numbers. OpenAI also admits that real speed still depends on how fast apps and websites respond.
 
+<div data-chart-slot="0"></div>
+
 ## Early tests
 
 Latent Space, a tech newsletter, collected some early tests, and the results were mixed. When someone asked Skydive to win the geography game GeoGuessr, it opened Google. When someone asked it to find who used the most filler words, it first picked the wrong person and only got it right about 13 minutes later. Some commenters said that being reliable matters more than being fast.
@@ -284,6 +286,8 @@ Latent Space, a tech newsletter, collected some early tests, and the results wer
 At launch, Skydive only worked in the ChatGPT desktop app on a Mac. Since December 18 it also works on Windows. It is open to Pro users (except in the European Economic Area, Switzerland and the UK) and to Business Premium users everywhere. Digital Trends reports that Plus users ($20 a month) and Business Standard users can also try it, for up to one hour a week, until January 2.
 
 Skydive shares its usage limits with ChatGPT and Codex, and it uses them up fast. OpenAI says that if you spent your whole weekly limit on Skydive, the cheapest plan, Pro 100, would give you only about 5 hours. According to Engadget, the top plan, Pro 500, costs $500 a month.
+
+<div data-chart-slot="1"></div>
 
 In other words, after the trial ends, using the most moving part of the demo long term still takes an expensive plan. None of the official pages or reports we read say which languages the voice feature understands, so we do not know yet whether it works in Chinese.
 
