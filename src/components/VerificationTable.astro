@@ -25,9 +25,9 @@ const order = ['正確', '新增', '已修正', '觀點', '未確認', '錯誤']
       <tbody>
         {rows.map((r) => (
           <tr data-r={r.result}>
-            <td data-l={unit}>{showLine(r.line)}</td><td data-l={what} class="claim">{r.claim}</td><td data-l={T.where}>{r.where}</td>
-            <td data-l={T.result}><span class={`res ${cls[r.result] ?? ''}`}>{label(lang, r.result)}</span></td>
-            <td data-l={T.note}>{r.note ?? ''}</td>
+            <td data-l={unit + T.colon}>{showLine(r.line)}</td><td data-l={what + T.colon} class="claim">{r.claim}</td><td data-l={T.where + T.colon}>{r.where}</td>
+            <td data-l={T.result + T.colon}><span class={`res ${cls[r.result] ?? ''}`}>{label(lang, r.result)}</span></td>
+            <td data-l={T.note + T.colon}>{r.note ?? ''}</td>
           </tr>
         ))}
       </tbody>
@@ -58,7 +58,7 @@ const order = ['正確', '新增', '已修正', '觀點', '未確認', '錯誤']
     tr { border-bottom: 1px solid var(--rule); padding: 10px 0; }
     td { border: 0; padding: 2px 0; }
     td:empty { display: none; }
-    td::before { content: attr(data-l) '：'; color: var(--mute); font-size: 13px; }
+    td::before { content: attr(data-l); color: var(--mute); font-size: 13px; }
     td.claim { font-weight: 700; }
     td.claim::before { content: none; }
     .vt.fold tbody tr:nth-child(n + 6) { display: none; }
