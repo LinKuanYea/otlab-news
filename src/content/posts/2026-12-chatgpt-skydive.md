@@ -6,8 +6,10 @@ summary: "OpenAI 12 月 14 日發表 ChatGPT 新功能 Skydive：用說話或打
 tags: ["無障礙", "AI 代理", "OpenAI"]
 draft: false
 video:
-  status: "未上傳"
-  style: "迷因大字"
+  youtube_id: "2rfRTvIapX8"
+  status: 公開
+  style: "白板手繪"
+  checked_on: "2026-12-28"
 primary:
   title: "Meet Skydive（OpenAI 官方公告）"
   authors: "OpenAI"
