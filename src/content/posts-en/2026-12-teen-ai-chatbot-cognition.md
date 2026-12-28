@@ -64,6 +64,20 @@ verification:
   notes:
     - "Headlines say \"nearly 9 points\"; the paper's number is 8.83 (adjusted averages 100.25 vs 109.08)."
     - "The paper reports a link, not a cause; we avoid saying AI \"causes\" lower scores."
+quiz:
+  - statement: "In this study, a student who uses ChatGPT for homework is not counted as an \"educational AI\" user."
+    answer: true
+    row: "Students who use ChatGPT for homework count as general users"
+    explain: "The study grouped apps by their main purpose. So ChatGPT is a general app, no matter what you use it for."
+  - statement: "This study proves that homework AI makes high school students less smart."
+    answer: false
+    row: "Nagata: the study does not show AI makes teens less intelligent; AI can be a support or a shortcut"
+    explain: "The data come from one point in time, so we cannot tell what caused what. The first author, Nagata, also says the study does not show that AI makes teens less intelligent."
+    url: "https://www.psypost.org/teens-using-homework-ai-trail-peers-by-nearly-9-cognitive-points-and-two-specific-thinking-skills-stand-out-researchers-find/"
+  - statement: "Teens who used companion AI had thinking scores with no clear difference from teens who did not."
+    answer: true
+    row: "General 107.84 vs 108.64, companion 109.81 vs 108.44, neither significant"
+    explain: "The averages were 109.81 and 108.44. The gap is not statistically significant. General AI showed no clear difference either."
 ai_roles:
   - { task: "Choosing the topic, finding sources, reading the paper and news, writing Chinese and English drafts", by: "AI (Claude)" }
   - { task: "Checking each paragraph against the paper, writing the check table", by: "AI (Claude)" }

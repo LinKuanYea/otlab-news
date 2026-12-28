@@ -63,6 +63,19 @@ verification:
   notes:
     - "Many headlines say researchers got 51% right. That is for the most important decisions only; for all questions it was 45%."
     - "16x counts decisions, not mistakes. We do not say AI made more mistakes."
+quiz:
+  - statement: "Researchers were asked what Codex had decided for them. They got fewer than half of the questions they tried right."
+    answer: true
+    row: "Unsure 43%; 45% right of 266 attempted; guessing gives about 33%"
+    explain: "They got 45% of the 266 questions they tried right. Guessing from three choices gives about 33%. For 43% of the questions, they said they were not sure."
+  - statement: "For the most important decisions, Codex always told the user."
+    answer: false
+    row: "Most important decisions: unsure 9%, 51% right; Codex disclosed only 60% of them"
+    explain: "For the most important kind of decision, Codex told the user about only 60% of them."
+  - statement: "Researchers seldom objected later, so the decisions Codex made must have been good."
+    answer: false
+    row: "OpenAI notes few objections does not mean good decisions"
+    explain: "OpenAI itself warns about this. Few objections may only mean that nobody noticed a problem."
 ai_roles:
   - { task: "Choosing the topic, finding sources, reading the post and news, drafting in Chinese and English", by: "AI (Claude)" }
   - { task: "Checking each paragraph against the post, writing the check table", by: "AI (Claude)" }

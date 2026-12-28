@@ -264,6 +264,23 @@ verification:
     - "Difference in the law: officials and the media say people who install a station can be fined NT$10,000 to NT$200,000 (Article 66(1)), but the matching penalty, Article 81(1), names sellers. We show both and do not reach a legal conclusion."
     - "Yudan Yi's job: the website says current Head of GNSS; the Taipei Times (December 15) says former employee. We follow the website."
     - "We cannot independently confirm the 47 stations, which device model they are, or whether they still work."
+quiz:
+  - statement: "Article 81(1) of Taiwan's Telecommunications Management Act punishes people who sell devices that have not passed inspection."
+    answer: true
+    row: "Article 66(1): devices may be sold only after passing inspection; Article 81(1) punishes selling such devices, with a warning or NT$10,000 to NT$200,000"
+    explain: "News reports quoted officials saying that people who install the stations can be fined. But this part of the law is about selling. We still need the authorities to explain how they will apply it."
+    quote: "違反第六十六條第一項規定，販賣未經審驗合格之電信管制射頻器材者，處警告或新臺幣一萬元以上二十萬元以下罰鍰。"
+    url: "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0060111"
+  - statement: "Officials said there are 47 stations in Taiwan, and they explained how they counted them."
+    answer: false
+    row: "The officials are not named; no written press release from the ministry or the NCC was found; how the 47 were counted is not public"
+    explain: "The report only says that \"statistics show\" this number. It does not say who counted or how. The officials are not named either."
+  - statement: "GEODNET told the media that it works with the military."
+    answer: false
+    row: "Horton's email: no link to any military or defense contractor; only civilian signals; decoding military signals needs special equipment and security clearance"
+    explain: "The company denies this. It says it has no link to any military or defense contractor. This is what the company says. Officials say something different."
+    quote: "GEODNET has no affiliation with any militaries or any defense contractors"
+    url: "https://www.taipeitimes.com/News/taiwan/archives/2026/12/16/2003869559"
 ai_roles:
   - { task: "Finding sources, reading reports and the law, writing", by: "AI (Claude)" }
   - { task: "Checking each paragraph against sources, writing the fact-check table", by: "AI (Claude)" }

@@ -224,6 +224,23 @@ verification:
     - "2026-12-25 更新：補上 12/18 的 Windows 版與假期試用，改寫第 8、14、16 段。Digital Trends 與官方頁的更新註記是用網頁擷取工具讀重點和短句，不是逐字全文。"
     - "示範影片本站沒有看到，影片裡的內容（小指剪片、Steve Way 的話）都標明是哪家媒體轉述。"
     - "來源不一致：Kurtzman／Kurtsman 拼法、Steve Way 不能用鍵盤的原因、只有一家寫剪片軟體（Premiere，本文不寫）、每分鐘 300 次只有媒體寫，詳見 sources 紀錄。"
+quiz:
+  - statement: "Skydive 是 OpenAI 新推出的 AI 模型。"
+    answer: false
+    row: "Skydive 是新功能不是新模型；系統卡寫明背後是 GPT-6.1 Terra"
+    explain: "它是 ChatGPT 的新功能。系統卡寫明，背後用的模型是 GPT-6.1 Terra。"
+    quote: "powered by GPT-6.1 Terra"
+    url: "https://deploymentsafety.openai.com/gpt-6-1-terra/skydive"
+  - statement: "Steve Way 用說話剪片的那段示範，是事先錄好的影片，不是現場操作。"
+    answer: true
+    row: "最受注目的是一段事先錄好的影片：Steve Way 先用小指剪片，再改用 Skydive 說話剪片"
+    explain: "TechRadar 和 Engadget 都說那是預先錄製的。看示範時，可以先問是誰拍的、怎麼挑的。"
+    url: "https://www.engadget.com/2345641/chatgpt-can-now-use-your-computer-while-you-tell-it-what-to-do/"
+  - statement: "OpenAI 說的「快 17 倍」，是跟自己以前的電腦操作功能比，不是跟真人比。"
+    answer: true
+    row: "反應時間標準速度快 17 倍、最快速度快 26 倍，比較對象是 GPT-6.1 Terra 用舊的電腦操作功能"
+    explain: "比較對象是用舊版電腦操作功能的 GPT-6.1 Terra，比的是反應時間。"
+    quote: "compared with GPT-6.1 Terra on the Fast tier using existing computer use"
 ai_roles:
   - { task: "找原始公告、讀來源、寫稿", by: "AI（Claude）" }
   - { task: "逐段對照來源、寫查證表", by: "AI（Claude）" }

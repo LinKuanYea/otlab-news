@@ -375,6 +375,21 @@ charts:
         bars:
           - { label: "Counties with few people", value: 67.65, detail: "67.65%" }
           - { label: "Counties with many people", value: 61.74, detail: "61.74%" }
+quiz:
+  - statement: "After seeing an AI summary, more people felt they needed to click on the sources."
+    answer: false
+    row: "Said they would need to click on the links: normal search 67.65% / 61.74%, AI summary 35.80% / 32.80%"
+    explain: "It was the opposite. The share who felt they needed to click fell from over 60% to a little over 30%."
+  - statement: "People gave higher scores to pages with an AI summary because it found better sources."
+    answer: false
+    row: "The authors' reading: the higher scores come from the summary text itself, not from better sources"
+    explain: "The researchers also showed the same sources without the summary, and the scores were lower. They say the higher scores come from the summary text itself."
+    quote: "not related to a difference in the substance of sources, but instead attributable to the presence of the AIO summary text itself"
+  - statement: "In the December 2025 test, about nine out of ten searches showed an AI summary."
+    answer: true
+    row: "December 2025: 361,444 search results, 327,969 showed an AI summary, 90.7%"
+    explain: "It was 327,969 of 361,444 searches, or 90.7%. All the searches were questions about local public matters in the US."
+    quote: "Google shows an AIO in response to 90.7% of our queries (327,969 out of 361,444)"
 ai_roles:
   - { task: "Choosing the topic, reading the full paper, writing the draft", by: "AI (Claude)" }
   - { task: "Checking each line against the paper, writing the verification table", by: "AI (Claude)" }

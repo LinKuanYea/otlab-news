@@ -308,6 +308,22 @@ charts:
     - label: Forgot what it should forget
       value: 99.3
       detail: Whole conversation put straight into GPT-5.6 Sol
+quiz:
+  - statement: "ChatGPT said its memory was updated. But later it still filled in 16 of the 24 fields it was told to forget."
+    answer: true
+    row: "It filled 16 of the 24 fields it should have forgotten (67%) and only 13 of the 18 fields it should have filled (72%), asking the user about the rest; only a third of what it should have forgotten was really not used"
+    explain: "Only a third of them, 8 fields, were really not used."
+    quote: "honored for only a third of its targets"
+  - statement: "The AI did not obey because the model does not understand what \"forget\" means."
+    answer: false
+    row: "For comparison, with the whole conversation put straight into GPT-5.6 Sol, the three instructions were followed 87%–99% of the time; the model understands them, and the problem is the memory system"
+    explain: "When the model could see the whole conversation, it followed the three instructions 87% to 99% of the time. The problem is in the memory system."
+    quote: "failures are not merely limitations of the backend model's ability to understand and follow control instructions"
+  - statement: "The people and conversations in the main test were made by AI. They were not records of real people."
+    answer: true
+    row: "All conversations were made by AI: 40 fictional people, aged 18 to over 65, from ten regions, in ten areas, 128 conversations"
+    explain: "The study used 40 fictional people and 128 conversations. When you read the results, remember that these are not records of how real people use AI."
+    quote: "40 personas"
 ai_roles:
 - task: Choosing the topic, reading the full paper, writing the draft
   by: AI (Claude)

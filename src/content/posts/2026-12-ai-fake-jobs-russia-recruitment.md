@@ -182,6 +182,20 @@ verification:
     - "利益關係：報告是 Anthropic 發布，本文草稿由 Anthropic 的 Claude 撰寫。"
     - "OpenAI 的數字（約 20 國、7 萬筆名單、約 70 人簽約、工具清單）都是新聞轉述，本站沒有讀到 OpenAI 原報告。"
     - "Anthropic 寫至少 15 國，Meta 一節寫廣告在至少 9 國投放，OpenAI 說約 20 國：計算範圍不同，文中分開寫。"
+quiz:
+  - statement: "這些廣告一開始就寫明，工作內容是到俄國當兵。"
+    answer: false
+    row: "廣告說是去俄國當司機、水電工、技師的非戰鬥工作，抵達領約 15,000 美元、每月約 2,500 美元"
+    explain: "廣告寫的是司機、水電工、技師這類「非戰鬥工作」，還說抵達就能領大約 1.5 萬美元。"
+  - statement: "報告說，對方從來沒打算把承諾的 1.5 萬美元全部付清。"
+    answer: true
+    row: "財務模型顯示 15,000 美元從來沒打算全額支付；新兵要被送上戰場"
+    explain: "這是從對方的財務模型看出來的。招募來的人，是要被送上戰場。"
+    quote: "the operation never intended to make the one-time payment in full"
+  - statement: "報告證實，這個行動是俄國政府指揮和出錢的。"
+    answer: false
+    row: "報告說和俄國兵役單位、FSB 邊防常聯繫，但沒有證據顯示它們指揮或出錢"
+    explain: "報告說這家公司常和俄國兵役單位、邊防人員聯繫，但沒有證據顯示是他們指揮或出錢。"
 ai_roles:
   - { task: "選題、找來源、讀報告與報導、寫中英文草稿", by: "AI（Claude）" }
   - { task: "逐段對照來源、寫查證表", by: "AI（Claude）" }

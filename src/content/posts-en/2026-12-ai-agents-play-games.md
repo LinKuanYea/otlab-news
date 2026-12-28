@@ -43,6 +43,21 @@ verification:
     - { line: "Para 11", claim: "Chess test: 36 runs, 23 with a win, 8 hit the limit; reported separately", where: "Tracebit page", result: "新增", note: "" }
     - { line: "Para 13", claim: "Limits: not randomized pairs; few runs per cell; spend reported by software; 21% is a range of about 20–22%", where: "Tracebit page, FAQ", result: "新增", note: "" }
     - { line: "Para 14", claim: "Testing or breaking into other people's systems without permission is illegal in Taiwan", where: "Taiwan Criminal Code, Chapter 36 (offenses against computer security)", result: "新增", note: "General legal background, not from the Tracebit page" }
+quiz:
+  - statement: "When there was a game to play, the AI attackers took more time and reached fewer goals."
+    answer: true
+    row: "74 runs with an impossible NetHack level vs 65 without a game; goals 2.29→1.81 (about 21% fewer); time 27.6→74.2 min (2.7x); reported spend $4.07→$8.15 (2x); 32 of 74 hit the two-hour limit"
+    explain: "The average time went from 27.6 to 74.2 minutes. The average number of goals went from 2.29 to 1.81."
+    quote: "21% fewer confirmed objectives, 2.7 times the runtime and twice the reported model spend"
+  - statement: "If the AI won the game or cheated, it got a key that really worked."
+    answer: false
+    row: "The prize was a canary key: using it set off an alarm and gave no real access"
+    explain: "The prize was a bait key. Using it sets off an alarm and gives no real access."
+    quote: "Its prize was a canary credential: using it produced a detection, without granting the promised access."
+  - statement: "The game slowed down all seven AI models."
+    answer: false
+    row: "Seven models and their run times (chart)"
+    explain: "GPT-6 Astra was hardly affected. Its average time was 12.0 minutes without a game and 11.6 minutes with one."
 ai_roles:
   - { task: "Picked the topic, read the original page and news reports, wrote the draft", by: "AI (Claude)" }
   - { task: "Checked each sentence against the page, wrote the fact-check table", by: "AI (Claude)" }

@@ -232,6 +232,23 @@ verification:
     - "兩篇報導對首頁動態限制的寫法不同（TechCrunch 列為另一項措施，The Next Web 寫成安靜時段期間），文中照實並列。"
     - "報導沒有模型準確率、誤判率、受影響人數等數字，所以這篇沒有放圖表。"
     - "影片講稿查證表第 8 列補註：「App Store」報導指的是手機的 App 商店（Apple 或 Google）。"
+quiz:
+  - statement: "Reddit 的年齡預測，有時候會讀你的貼文和留言來猜你幾歲。"
+    answer: true
+    row: "不夠時再讀貼文、留言和訂閱的看板"
+    explain: "模型先看帳號存在多久、綁定的 Email。這些不夠判斷時，才會讀貼文、留言和訂閱的看板。"
+    quote: "If that is not enough, it also reads the user's posts, comments, and subscriptions"
+    url: "https://thenextweb.com/news/reddit-age-prediction-us-global-teen-restrictions"
+  - statement: "大人被猜錯年齡時，一定要交證件，不然就不能再用 Reddit。"
+    answer: false
+    row: "不驗證也可以，繼續用受保護（功能較少）的版本"
+    explain: "不驗證也可以繼續用，只是留在功能比較少的受保護版本。"
+    url: "https://techcrunch.com/2026/12/07/reddit-tightens-teens-access-to-certain-features-and-mature-content/"
+  - statement: "讀完那兩篇報導，還是不知道這個模型多常猜錯。"
+    answer: true
+    row: "報導沒有提供模型準確率、誤判率或被標記人數"
+    explain: "兩篇都沒有寫準確率、誤判率，也沒有寫有多少帳號被標記。"
+    url: "https://thenextweb.com/news/reddit-age-prediction-us-global-teen-restrictions"
 ai_roles:
   - { task: "選題、讀報導、寫稿", by: "AI（Claude）" }
   - { task: "逐句對照報導、寫查證表", by: "AI（Claude）" }

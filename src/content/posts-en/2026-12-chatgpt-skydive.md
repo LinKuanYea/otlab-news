@@ -216,6 +216,23 @@ verification:
     - "Updated December 25, 2026: added the December 18 Windows version and holiday trial, and rewrote paragraphs 8, 14 and 16. Digital Trends and the update note were read as key points and short quotes through a web tool, not word for word."
     - "We did not see the demo video. Everything about what happens in it (editing with a little finger, Steve Way's words) names the news report it comes from."
     - "Sources disagree on: the spelling Kurtzman/Kurtsman, why Steve Way cannot use a keyboard, the editing app (only one report names Premiere, so we leave it out), and 300 clicks per minute (only news reports give it)."
+quiz:
+  - statement: "Skydive is a new AI model from OpenAI."
+    answer: false
+    row: "Skydive is a feature, not a new model; the system card says it runs on GPT-6.1 Terra"
+    explain: "It is a new feature in ChatGPT. The system card says it runs on a model called GPT-6.1 Terra."
+    quote: "powered by GPT-6.1 Terra"
+    url: "https://deploymentsafety.openai.com/gpt-6-1-terra/skydive"
+  - statement: "The demo of Steve Way editing by voice was a video recorded earlier. It was not done live."
+    answer: true
+    row: "The most shared part was a pre-recorded video: Steve Way edits with his little finger, then with his voice through Skydive"
+    explain: "TechRadar and Engadget both say it was recorded in advance. When you watch a demo, ask who made it and how it was chosen."
+    url: "https://www.engadget.com/2345641/chatgpt-can-now-use-your-computer-while-you-tell-it-what-to-do/"
+  - statement: "When OpenAI says \"17 times faster\", it means faster than its own older computer use feature, not faster than a person."
+    answer: true
+    row: "Reaction time is 17 times faster (Default) and 26 times faster (Fastest) than GPT-6.1 Terra with the old computer use feature"
+    explain: "It was compared with GPT-6.1 Terra using the old computer use feature. The number is about reaction time."
+    quote: "compared with GPT-6.1 Terra on the Fast tier using existing computer use"
 ai_roles:
   - { task: "Finding the official announcement, reading sources, writing", by: "AI (Claude)" }
   - { task: "Checking each paragraph against sources, writing the fact-check table", by: "AI (Claude)" }

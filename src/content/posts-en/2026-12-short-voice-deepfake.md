@@ -359,6 +359,22 @@ charts:
       value: 1.0
     - label: Cut to 4 s
       value: 0.9
+quiz:
+  - statement: "In these datasets, real and fake voices have very different shares of men and women, so a detector can guess from that."
+    answer: false
+    row: "The share of male and female speakers is not a shortcut in any of the 20 datasets"
+    explain: "In all 20 datasets, gender does not help to guess. The clues the study found were length, silence, loudness and what is said."
+    quote: "gender is not a shortcut in any of the 20 corpora"
+  - statement: "A real human voice cut to 1 second is more likely to be called AI than one cut to 4 seconds."
+    answer: true
+    row: "CommonVoice real voices cut to 4 seconds: 2.1% judged fake; cut to 1 second: 20.1%"
+    explain: "For the commercial detector in the study, the mistake rate went from 2.1% at 4 seconds to 20.1% at 1 second."
+    quote: "2.1% at 4 s to 20.1% at 1 s"
+  - statement: "If you make all clips the same length, the \"short means fake\" problem is solved."
+    answer: false
+    row: "Making all clips the same length does not fix it: looping to 6 seconds raises AASIST's 1-second mistakes to 29.7%; cutting to 3 seconds only makes the problem smaller"
+    explain: "When clips were repeated until they were 6 seconds long, one detector got worse. It called 29.7% of real 1-second voices fake."
+    quote: "Looping every clip to 6 s re-encodes clip length as repetition periodicity"
 ai_roles:
 - task: Choosing the topic, reading the full paper, writing the script
   by: AI (Claude)

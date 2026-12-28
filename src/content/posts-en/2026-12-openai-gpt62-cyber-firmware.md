@@ -75,6 +75,20 @@ verification:
   notes:
     - "On purpose, this article gives no technical details of any bug and no attack steps. It only explains what happened and how to read it."
     - "The announcement writes 'Mythos 5.2' without a company name; a Crypto Briefing headline calls it Claude Mythos 5.2, so we say it is Anthropic's model."
+quiz:
+  - statement: "After GPT-6.2 Cyber came out, anyone could sign up and use it."
+    answer: false
+    row: "Only approved Daybreak Red members, through the API and Codex; some customers through Amazon Bedrock"
+    explain: "It is only open to approved security teams (Daybreak Red members) and some selected customers on Amazon Bedrock."
+  - statement: "The 82.7% on ExploitBench Plus is how often the model found new bugs by itself."
+    answer: false
+    row: "ExploitBench Plus tests whether a model can 'use a known vulnerability' to run any code in Chrome's renderer"
+    explain: "In this test, the model is told about a known bug. The test asks if it can use that bug to run code. It does not ask the model to find new bugs."
+    quote: "use a known vulnerability to achieve arbitrary code execution (ACE) in Chrome's renderer"
+  - statement: "This model can study the firmware inside a router even without the source code."
+    answer: true
+    row: "The model can analyze compiled programs and firmware without source code, patch them, and test on devices or emulators"
+    explain: "It works directly on compiled programs and firmware. Then it patches them and tests the patch on a device or an emulator."
 ai_roles:
   - { task: "Choosing the topic, finding sources, reading the announcement, system card and news, writing the Chinese and English drafts", by: "AI（Claude）" }
   - { task: "Matching each claim to exact sentences, writing the check table, running the Python example", by: "AI（Claude）" }

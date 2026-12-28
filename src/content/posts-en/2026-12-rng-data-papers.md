@@ -81,6 +81,19 @@ verification:
   notes:
     - "500, 415, 409 and 380 come from different teams and dates and keep changing. We say whose number it is and from which day."
     - "\"Matches random numbers\" is not the same as \"faked\". Both teams say they make no claims about intent. We do not use the words \"fake papers\"."
+quiz:
+  - statement: "With the same seed and the same algorithm, a computer gives exactly the same \"random\" numbers every time."
+    answer: true
+    row: "Computer random numbers are pseudorandom: the same seed and the same algorithm give the same numbers every time"
+    explain: "Computer random numbers are \"pseudorandom\". A fixed formula makes them one after another. So they can be repeated, and that is how the tools could find them."
+  - statement: "If a tool flags a paper, that proves the authors faked their data on purpose."
+    answer: false
+    row: "Disclosed simulations, plotting jitter and imputation were excluded; no claims about intent; numbers may be forgotten placeholders or undisclosed simulations"
+    explain: "The people who ran the scan make no claim about intent. The numbers may be placeholders that someone forgot to replace, or a simulation that was not explained."
+  - statement: "Nature Communications had the most flagged papers, so it is a worse journal than the others."
+    answer: false
+    row: "Nature Communications had the most (168); this reflects its open-data rule, not worse journals"
+    explain: "This has to do with its rule that authors must share their raw data. Only open data can be checked."
 ai_roles:
   - { task: "Choosing the topic, finding sources, reading first-hand pages and news, drafting in Chinese and English", by: "AI (Claude)" }
   - { task: "Checking each section against the sources, writing the check table, running the random-number demo", by: "AI (Claude)" }

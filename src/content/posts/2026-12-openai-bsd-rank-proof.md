@@ -104,6 +104,21 @@ verification:
     - "12/22 補讀：排程第一次只細讀第 1 章，林老師要求補讀正文。補讀後新增「這個證明靠什麼」「論文最後一章：同餘數」兩節，修正 4 處說法（見查證表「已修正」）。"
     - "The Next Web 說 Lean 檔案有 23,600 個，本站沒自己數，文中沒用。"
     - "The Verge（擋）、Scientific American（禁止擷取）讀不到，只用 The Next Web 和 The Decoder 對照。"
+quiz:
+  - statement: "這篇論文把 BSD 猜想的每一個部分都證明了。"
+    answer: false
+    row: "沒有在一般情況下算出首項係數"
+    explain: "它說證明的是「秩」的部分。猜想裡預測的首項係數，論文寫明在一般情況下沒有算出來。"
+    quote: "We do not determine c_ralg in general"
+  - statement: "就算證明是對的，也不能馬上領到一百萬美元獎金。"
+    answer: true
+    row: "需在有審查的期刊發表、至少兩年、全球數學界普遍接受，再由研究所組委員會決定"
+    explain: "規則要求先在有審查的期刊發表，再經過至少兩年、被數學界普遍接受，才由克雷數學研究所決定。"
+    url: "https://www.claymath.org/wp-content/uploads/2022/03/millennium_prize_rules_0.pdf"
+  - statement: "這個證明只用到早就發表過的定理，沒有靠 OpenAI 自己的其他新論文。"
+    answer: false
+    row: "用到同日兩篇配套論文的結果：橢圓曲線的黎曼猜想 [36]（第二部分以「I.」開頭引用）、Ш 有限 [34]"
+    explain: "它大量用到 OpenAI 同一天放上的兩篇配套論文。要確認這個證明，等於也要確認那兩篇。"
 ai_roles:
   - { task: "選題、找來源、下載論文與倉庫文件、寫中英文草稿", by: "AI（Claude）" }
   - { task: "逐段對照來源、寫查證表、自己跑點數示範與同餘數檢驗", by: "AI（Claude）" }

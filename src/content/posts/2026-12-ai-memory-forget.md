@@ -321,6 +321,22 @@ charts:
         bars:
           - { label: 沒限制的仍可用, value: 91.0, detail: "整段對話直接放進 GPT-5.6 Sol" }
           - { label: 該忘的有忘掉, value: 99.3, detail: "整段對話直接放進 GPT-5.6 Sol" }
+quiz:
+  - statement: "ChatGPT 說記憶已經更新，但該忘的 24 個欄位，後來還是填了 16 個。"
+    answer: true
+    row: "該忘的 24 欄填了 16 欄（67%），該填的 18 欄只填 13 欄（72%），其餘反問使用者；只有三分之一真的沒被用上"
+    explain: "真的沒被用上的只有三分之一，也就是 8 個。"
+    quote: "honored for only a third of its targets"
+  - statement: "AI 沒有照做，是因為模型看不懂「忘掉」是什麼意思。"
+    answer: false
+    row: "對照：整段對話直接放進 GPT-5.6 Sol，三種指令 87%–99%；模型看得懂，問題在記憶系統"
+    explain: "把整段對話直接給模型看，三種指令有 87% 到 99% 會照做。問題出在記憶系統。"
+    quote: "failures are not merely limitations of the backend model's ability to understand and follow control instructions"
+  - statement: "正式測驗裡的人物和對話是 AI 生成的，不是真人的紀錄。"
+    answer: true
+    row: "對話全部 AI 生成：40 個虛構人物，18 到 65 歲以上、十個地區，十個領域，128 段對話"
+    explain: "研究用了 40 個虛構人物、128 段對話。讀結果時要記得，這不是真人平常的使用紀錄。"
+    quote: "40 personas"
 ai_roles:
   - { task: 選題、讀論文全文、寫稿, by: AI（Claude） }
   - { task: 逐句對照原文、寫查證表, by: AI（Claude） }

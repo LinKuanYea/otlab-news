@@ -80,6 +80,20 @@ verification:
     - "Conflict of interest: Anthropic published the report, and Anthropic's Claude wrote the first draft."
     - "OpenAI's numbers (about 20 countries, 70,000 leads, about 70 signed, the list of tools) all come from news reports; we did not read OpenAI's own report."
     - "Anthropic says at least 15 countries were targeted, Meta's section says ads ran in at least 9, and OpenAI says about 20. They count different things, so we give them separately."
+quiz:
+  - statement: "From the start, these ads said clearly that the job was to be a soldier in Russia."
+    answer: false
+    row: "The ads offered non-combat jobs as drivers, plumbers or technicians, about $15,000 on arrival and about $2,500 a month"
+    explain: "The ads offered \"non-combat\" jobs, such as driver, plumber or technician. They also promised about $15,000 on arrival."
+  - statement: "The report says the group never planned to pay the full $15,000 it promised."
+    answer: true
+    row: "Financial records show the $15,000 was never meant to be paid in full; recruits were to be sent into combat"
+    explain: "The report bases this on the company's financial records. The recruits were to be sent into combat."
+    quote: "the operation never intended to make the one-time payment in full"
+  - statement: "The report proves that the Russian government directed and paid for this operation."
+    answer: false
+    row: "The company was often in contact with Russian military offices and FSB border officials, but no evidence they directed or paid for it"
+    explain: "The report says the company was often in contact with Russian military offices and border officials. But it found no evidence that they directed it or paid for it."
 ai_roles:
   - { task: "Choosing the topic, finding sources, reading the report and news, writing the Chinese and English drafts", by: "AI (Claude)" }
   - { task: "Checking each paragraph against sources, writing the check table", by: "AI (Claude)" }

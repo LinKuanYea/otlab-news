@@ -267,6 +267,23 @@ verification:
     - "法條差異：官員與媒體說「安裝的民眾」可罰 1 萬到 20 萬（第 66 條第 1 項），但對應罰則第 81 條第 1 項寫的是販賣者。文章兩者並列，不下法律結論。"
     - "Yudan Yi 的職位：官網寫現任 Head of GNSS，Taipei Times 12/15 寫前員工，照官網。"
     - "47 個基準站、設備是哪一款、站點是否還在運作，本站都無法獨立確認。"
+quiz:
+  - statement: "電信管理法第 81 條第 1 項寫的處罰對象，是「販賣」未經審驗器材的人。"
+    answer: true
+    row: "第 66 條第 1 項：審驗合格「始得販賣」；第 81 條第 1 項處罰販賣未審驗器材者，警告或 1 萬到 20 萬"
+    explain: "媒體引述官員說安裝的民眾會被罰，但這一項條文寫的是販賣。主管機關會怎麼適用，還要看官方說明。"
+    quote: "違反第六十六條第一項規定，販賣未經審驗合格之電信管制射頻器材者，處警告或新臺幣一萬元以上二十萬元以下罰鍰。"
+    url: "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0060111"
+  - statement: "官員說全台有 47 個基準站，也公布了這個數字是怎麼統計的。"
+    answer: false
+    row: "官員未具名；沒找到國防部或 NCC 的書面新聞稿；47 的統計方法未公布"
+    explain: "報導只寫「統計顯示」，沒有說明是誰統計、怎麼統計。官員也沒有具名。"
+  - statement: "GEODNET 向媒體承認，公司和軍方有合作。"
+    answer: false
+    row: "Horton 用電子郵件回覆：和任何軍隊或國防承包商都沒關係；只追蹤民用訊號；解讀軍用訊號需特殊設備與安全許可"
+    explain: "公司的說法是否認：和任何軍隊或國防承包商都沒有關係。這是公司自己的說法，官員的說法和它不同。"
+    quote: "GEODNET has no affiliation with any militaries or any defense contractors"
+    url: "https://www.taipeitimes.com/News/taiwan/archives/2026/12/16/2003869559"
 ai_roles:
   - { task: "找來源、讀報導與法條、寫稿", by: "AI（Claude）" }
   - { task: "逐段對照來源、寫查證表", by: "AI（Claude）" }

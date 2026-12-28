@@ -67,6 +67,20 @@ verification:
   notes:
     - "新聞標題多寫「低將近 9 分」，論文數字是 8.83 分（調整後平均 100.25 對 109.08）。"
     - "論文說的是「相關」，文中避免寫成「造成」。"
+quiz:
+  - statement: "在這個研究裡，用 ChatGPT 寫功課的學生不算「教育類 AI」的使用者。"
+    answer: true
+    row: "用 ChatGPT 寫功課的人也被算成通用類"
+    explain: "研究依 App 的主要功能分類，所以 ChatGPT 算通用類，不管你拿它做什麼。"
+  - statement: "這個研究證明了，用作業 AI 會讓高中生變笨。"
+    answer: false
+    row: "Nagata：這個研究沒有顯示 AI 讓青少年變笨；AI 可以是支撐，也可以是捷徑"
+    explain: "這是同一個時間點的比較，看不出誰影響誰。第一作者 Nagata 也說，這個研究沒有顯示 AI 讓青少年變笨。"
+    url: "https://www.psypost.org/teens-using-homework-ai-trail-peers-by-nearly-9-cognitive-points-and-two-specific-thinking-skills-stand-out-researchers-find/"
+  - statement: "用陪伴型 AI 的人，認知分數和沒用的人看不出差別。"
+    answer: true
+    row: "通用類總合 107.84 對 108.64、陪伴類 109.81 對 108.44，都不顯著"
+    explain: "平均是 109.81 對 108.44，差距在統計上不顯著。通用類也一樣看不出差別。"
 ai_roles:
   - { task: "選題、找來源、讀論文全文與報導、寫中英文草稿", by: "AI（Claude）" }
   - { task: "逐段對照論文、寫查證表", by: "AI（Claude）" }

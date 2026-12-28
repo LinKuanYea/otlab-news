@@ -398,6 +398,22 @@ charts:
           - { label: "剪成 2 秒", value: 1.7 }
           - { label: "剪成 3 秒", value: 1.0 }
           - { label: "剪成 4 秒", value: 0.9 }
+quiz:
+  - statement: "這些資料集的真假聲音，男女比例差很多，偵測器靠這個就能猜。"
+    answer: false
+    row: "性別比例在 20 個資料集都不是捷徑"
+    explain: "20 個資料集裡，性別比例都不能拿來猜真假。長度、空白、音量和說話內容，才是研究找到的線索。"
+    quote: "gender is not a shortcut in any of the 20 corpora"
+  - statement: "同樣是真人說話，剪成 1 秒會比剪成 4 秒更容易被當成 AI。"
+    answer: true
+    row: "CommonVoice 真聲音剪成 4 秒誤判 2.1%、1 秒 20.1%"
+    explain: "那個商用偵測器的誤判率，從 4 秒的 2.1% 升到 1 秒的 20.1%。"
+    quote: "2.1% at 4 s to 20.1% at 1 s"
+  - statement: "把所有聲音都補成一樣長，就能解決「短的被當成假的」這個問題。"
+    answer: false
+    row: "統一長度救不了：循環補到 6 秒讓 AASIST 1 秒誤判升到 29.7%；剪到 3 秒只是減少"
+    explain: "用重複播放補到 6 秒，其中一個偵測器對 1 秒真聲音的誤判，反而升到 29.7%。"
+    quote: "Looping every clip to 6 s re-encodes clip length as repetition periodicity"
 ai_roles:
   - { task: 選題、讀論文全文、寫稿, by: AI（Claude） }
   - { task: 逐句對照原文、寫查證表, by: AI（Claude） }

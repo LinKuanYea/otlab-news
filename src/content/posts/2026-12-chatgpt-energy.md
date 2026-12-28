@@ -292,6 +292,20 @@ charts:
         bars:
           - { label: "直接用水", value: 0.97, detail: "機房現場" }
           - { label: "間接用水", value: 11, detail: "發電用水，只算美國" }
+quiz:
+  - statement: "問 ChatGPT 一題的耗電，平均值是中位數的將近九倍。"
+    answer: true
+    row: "平均 2.9 瓦小時，約中位數的 8.8 倍"
+    explain: "中位數 0.33 瓦小時，平均 2.9 瓦小時。少數又長又難的工作，把平均拉高了。"
+  - statement: "ChatGPT 回答一題用掉的水，大部分是用在資料中心現場冷卻。"
+    answer: false
+    row: "間接用水中位數 0.91 毫升、平均 11 毫升"
+    explain: "發電用掉的水更多。中位數是 0.91 毫升，現場用水只有 0.002 毫升。間接用水只算了美國。"
+  - statement: "這份報告的數字，已經有外部學者拿到資料重新驗證過。"
+    answer: false
+    row: "OpenAI 自己算、自己公布；Watershed 的 John Bistline 博士看過方法草稿，但沒拿到資料和程式，也沒獨立驗證結果"
+    explain: "有一位外部學者看過研究方法的草稿，但沒有拿到資料和程式，也沒有獨立驗證結果。"
+    quote: "did not include access to the underlying data or code, or independent verification of the results"
 ai_roles:
   - { task: "選題、讀報告、寫稿", by: "AI（Claude）" }
   - { task: "逐句對照報告、寫查證表", by: "AI（Claude）" }

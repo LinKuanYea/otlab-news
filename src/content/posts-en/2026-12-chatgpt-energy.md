@@ -251,6 +251,20 @@ charts:
     - label: Indirect water
       value: 11
       detail: For making electricity, US only
+quiz:
+  - statement: "For one ChatGPT question, the average electricity use is nearly nine times the median."
+    answer: true
+    row: "The average is 2.9 Wh, about 8.8 times the median"
+    explain: "The median is 0.33 watt-hours and the average is 2.9. A small number of long, hard jobs pull the average up."
+  - statement: "Most of the water used to answer one ChatGPT question is for cooling at the data center itself."
+    answer: false
+    row: "Indirect water: median 0.91 mL, average 11 mL"
+    explain: "Making the electricity uses more. The median is 0.91 mL, but only 0.002 mL is used at the data center. The number for making electricity covers only the US."
+  - statement: "An outside researcher got the data and checked the numbers in this report again."
+    answer: false
+    row: "OpenAI calculated and published it itself; Dr. John Bistline of Watershed read a draft of the method, but did not get the data or code and did not independently check the results"
+    explain: "One outside researcher read a draft of the method. But this person did not get the data or the code, and did not check the results independently."
+    quote: "did not include access to the underlying data or code, or independent verification of the results"
 ai_roles:
 - task: Choosing the topic, reading the report, writing the script
   by: AI (Claude)

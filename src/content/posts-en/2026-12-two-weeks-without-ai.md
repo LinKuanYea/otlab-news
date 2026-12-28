@@ -279,6 +279,19 @@ verification:
     - "The paper has no separate \"Limitations\" section. In the \"Things to keep in mind\" part of the article, these points are written by the authors themselves: the analysis of how it works is exploratory (p6–7), mood and overall mental well-being did not change (p6), real usage records did not differ significantly (p8), the two groups had different dropout rates and a different statistical method was used (p11 footnote 3, p12), and giving up AI completely is not practical (p11). The points about who the participants were, self-reports and blocking only in Chrome are reminders that this site put together from the paper's description."
     - "Script check table, line 11: \"adults\" is not stated in the main text, so it is now marked as not confirmed. The payment note was corrected to $22.25 for surveys plus an $80 bonus for the treatment group (the old note said $40 a week plus $80). What the video itself says was not changed."
     - "Small differences inside the paper (they do not affect the article): the share using it for productivity is 84.7% on p2 but 84.4% on p1 and p3; the number in the follow-up survey is 442 on p8, but p12 says 433 of the 500 people who finished the last survey; the baseline survey is on Day 1 in the Figure 1 caption on p4 but on Day 0 on p12."
+quiz:
+  - statement: "People who stopped using AI for two weeks worked clearly longer each day."
+    answer: false
+    row: "No clear difference between the two groups in daily working time"
+    explain: "There was no clear difference in daily working time between the two groups."
+  - statement: "After two weeks without AI, people were also in a clearly better mood."
+    answer: false
+    row: "Stopping did not change mood or overall mental well-being"
+    explain: "They felt less lonely. But their mood and overall mental well-being did not clearly change."
+  - statement: "People who stopped for two weeks felt less lonely than the other group, but the gap was small."
+    answer: true
+    row: "Loneliness fell more in the two-week group than in the control group, by about 0.1 standard deviations"
+    explain: "The gap was about 0.1 standard deviations. \"Small\" is our own reading, because the study was designed to find gaps of 0.3 or more."
 ai_roles:
   - { task: "Choosing the topic, reading the full paper, writing the script", by: "AI (Claude)" }
   - { task: "Checking each line against the paper, writing the check table", by: "AI (Claude)" }

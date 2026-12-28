@@ -198,6 +198,23 @@ verification:
     - "The two reports describe the home feed limit differently (TechCrunch lists it as a separate measure; The Next Web says it happens during quiet hours). The article shows both as they are."
     - "The reports give no numbers on the model's accuracy, its error rate or how many people are affected, so this post has no charts."
     - "Added note to line 8 of the video script check table: by \"App Store\", the reports mean the phone's app store (Apple or Google), not only Apple's App Store."
+quiz:
+  - statement: "Reddit's age prediction sometimes reads your posts and comments to guess your age."
+    answer: true
+    row: "If that is not enough, it also reads posts and comments and checks which subreddits you subscribe to"
+    explain: "The model first looks at how old the account is and its email address. If that is not enough, it reads posts, comments and subscriptions too."
+    quote: "If that is not enough, it also reads the user's posts, comments, and subscriptions"
+    url: "https://thenextweb.com/news/reddit-age-prediction-us-global-teen-restrictions"
+  - statement: "If Reddit guesses an adult's age wrong, that person must show ID or stop using Reddit."
+    answer: false
+    row: "Verification is not required; you can keep using the protected version, which has fewer features"
+    explain: "They can keep using it without verifying. But they stay on the protected version, which has fewer features."
+    url: "https://techcrunch.com/2026/12/07/reddit-tightens-teens-access-to-certain-features-and-mature-content/"
+  - statement: "After reading the two news reports, you still do not know how often this model is wrong."
+    answer: true
+    row: "The reports do not say how accurate the model is, how often it is wrong, or how many accounts have been flagged"
+    explain: "Neither report gives its accuracy, its error rate, or the number of accounts it flagged."
+    url: "https://thenextweb.com/news/reddit-age-prediction-us-global-teen-restrictions"
 ai_roles:
   - { task: "Choosing the topic, reading the reports, writing the script", by: "AI (Claude)" }
   - { task: "Checking the script line by line against the reports, writing the check table", by: "AI (Claude)" }

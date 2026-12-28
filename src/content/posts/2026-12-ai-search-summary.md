@@ -438,6 +438,21 @@ charts:
         bars:
           - { label: "人口少的郡", value: 67.65, detail: "67.65%" }
           - { label: "人口多的郡", value: 61.74, detail: "61.74%" }
+quiz:
+  - statement: "看到 AI 摘要之後，更多人覺得需要點進來源看看。"
+    answer: false
+    row: "表示需要點連結：一般搜尋 67.65%／61.74%，AI 摘要 35.80%／32.80%"
+    explain: "剛好相反。覺得需要點連結的比例，從六成多掉到三成多。"
+  - statement: "有 AI 摘要時大家評分比較高，是因為它找到的來源比較好。"
+    answer: false
+    row: "作者解讀：分數變高來自摘要文字本身，不是來源比較好"
+    explain: "換成同樣的來源、但拿掉摘要，分數就沒那麼高。作者認為，分數變高來自摘要文字本身。"
+    quote: "not related to a difference in the substance of sources, but instead attributable to the presence of the AIO summary text itself"
+  - statement: "2025 年 12 月的測試裡，大約九成的搜尋都跳出 AI 摘要。"
+    answer: true
+    row: "2025 年 12 月收到 361,444 次搜尋，327,969 次跳出 AI 摘要，90.7%"
+    explain: "361,444 次搜尋裡有 327,969 次，也就是 90.7%。搜尋的都是美國地方公共事務的問句。"
+    quote: "Google shows an AIO in response to 90.7% of our queries (327,969 out of 361,444)"
 ai_roles:
   - { task: 選題、讀論文全文、寫稿, by: AI（Claude） }
   - { task: 逐句對照原文、寫查證表, by: AI（Claude） }

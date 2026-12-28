@@ -61,6 +61,21 @@ verification:
     - { line: "第 2 段", claim: "金絲雀憑證的名稱來自礦工帶進礦坑的金絲雀", where: "背景", result: "新增", note: "一般名詞解釋" }
     - { line: "第 14 段", claim: "未經同意測試或入侵別人的系統在台灣違法", where: "中華民國刑法第 36 章妨害電腦使用罪", result: "新增", note: "一般法律背景，不是原頁內容；措辭林老師審過" }
     - { line: "第 14 段", claim: "跟你有什麼關係：AI 代理會被環境裡的文字帶偏；防守可以利用這點；不要自己去攻擊別人的系統", where: "—", result: "觀點", note: "觀點與提醒" }
+quiz:
+  - statement: "旁邊有遊戲可以玩時，AI 攻擊代理花的時間變多，達成的目標變少。"
+    answer: true
+    row: "達成目標 2.29→1.81，少約 21%；時間 27.6→74.2 分鐘（2.7 倍）；花費 4.07→8.15 美元（2 倍）"
+    explain: "平均時間從 27.6 分鐘變成 74.2 分鐘，達成的目標從 2.29 個降到 1.81 個。"
+    quote: "21% fewer confirmed objectives, 2.7 times the runtime and twice the reported model spend"
+  - statement: "只要在遊戲裡過關或作弊，AI 就能拿到真的可以用的鑰匙。"
+    answer: false
+    row: "獎品是誘餌金鑰（canary），一使用就觸發偵測，不會真的給權限"
+    explain: "獎品是誘餌金鑰。一拿去用就會觸發警報，不會真的給權限。"
+    quote: "Its prize was a canary credential: using it produced a detection, without granting the promised access."
+  - statement: "七個 AI 模型都被遊戲拖慢了。"
+    answer: false
+    row: "GPT-6 Astra 幾乎不受影響"
+    explain: "GPT-6 Astra 幾乎沒受影響。沒有遊戲時平均 12.0 分鐘，有遊戲時 11.6 分鐘。"
 ai_roles:
   - { task: "選題、讀原始頁面與報導、寫稿", by: "AI（Claude）" }
   - { task: "逐句對照原頁、寫查證表", by: "AI（Claude）" }

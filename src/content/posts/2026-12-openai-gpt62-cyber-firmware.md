@@ -76,6 +76,20 @@ verification:
   notes:
     - "本文刻意不寫任何漏洞的技術細節或攻擊步驟，只說明「發生了什麼」和「怎麼解讀」。"
     - "發表文寫「Mythos 5.2」，沒寫公司；Crypto Briefing 標題寫成 Claude Mythos 5.2。文中依此說明是 Anthropic 的模型。"
+quiz:
+  - statement: "GPT-6.2 Cyber 推出後，任何人都可以註冊來用。"
+    answer: false
+    row: "只給審核過的 Daybreak Red 成員，透過 API 和 Codex；也透過 Amazon Bedrock 給選定客戶"
+    explain: "它只開放給審核過的資安團隊（Daybreak Red 成員）和 Amazon Bedrock 上選定的客戶。"
+  - statement: "ExploitBench Plus 的 82.7%，代表模型自己找到新漏洞的成功率。"
+    answer: false
+    row: "ExploitBench Plus 測的是「用已知漏洞」在 Chrome 渲染器裡執行任意程式碼"
+    explain: "這個測驗是先把已知的漏洞告訴模型，看它能不能利用那個漏洞執行程式，不是要它自己找新的。"
+    quote: "use a known vulnerability to achieve arbitrary code execution (ACE) in Chrome's renderer"
+  - statement: "就算沒有原始碼，這個模型也能分析路由器裡的韌體。"
+    answer: true
+    row: "模型能分析編譯好的程式和韌體，不需要原始碼，直接修補並在裝置或模擬器上測試"
+    explain: "它直接分析已經編譯好的程式和韌體，修補之後再到裝置或模擬器上測試。"
 ai_roles:
   - { task: "選題、找來源、讀發表文、系統卡與報導、寫中英文草稿", by: "AI（Claude）" }
   - { task: "逐項對照原句、寫查證表、自己跑 Python 示範", by: "AI（Claude）" }

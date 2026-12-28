@@ -101,6 +101,21 @@ verification:
     - "December 22 re-read: the first draft only read Chapter 1 closely. After reading the body we added two sections (\"What the proof rests on\" and \"The last chapter: congruent numbers\") and corrected 4 claims (marked 已修正 in the table)."
     - "The Next Web says there are 23,600 Lean files. We did not count them, so we do not use the number."
     - "The Verge (blocked) and Scientific American (no fetching allowed) could not be read. We compared with The Next Web and The Decoder."
+quiz:
+  - statement: "This paper proves every part of the BSD conjecture."
+    answer: false
+    row: "The leading coefficient is not determined in general"
+    explain: "It says it proves the part about the rank. The conjecture also predicts a number called the leading coefficient. The paper says it does not find that number in general."
+    quote: "We do not determine c_ralg in general"
+  - statement: "Even if the proof is right, nobody can collect the one-million-dollar prize right away."
+    answer: true
+    row: "Refereed journal publication, at least two years, general acceptance; then a committee and the institute decide"
+    explain: "The rules ask for a paper in a refereed journal, then at least two years, and general acceptance by mathematicians. After that, the Clay Mathematics Institute decides."
+    url: "https://www.claymath.org/wp-content/uploads/2022/03/millennium_prize_rules_0.pdf"
+  - statement: "This proof only uses theorems published long ago. It does not depend on OpenAI's other new papers."
+    answer: false
+    row: "Uses results from two companion papers released the same day: the Riemann hypothesis for elliptic curves [36] (cited in Part II with the prefix \"I.\") and finiteness of Ш [34]"
+    explain: "It uses results from two companion papers that OpenAI posted on the same day, many times. To check this proof, people also have to check those two."
 ai_roles:
   - { task: "Choosing the story, finding sources, downloading the paper and repository files, drafting Chinese and English", by: "AI（Claude）" }
   - { task: "Checking each section against sources, writing the check table, running the point-count demo and congruent-number test", by: "AI（Claude）" }
