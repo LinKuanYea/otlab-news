@@ -162,3 +162,5 @@ The second reason goes the other way: students who already find learning harder 
 Many students have photo-to-answer apps on their phones. This study cannot tell you "if you use it, you will get less smart." But it points to something: the difference may not be the app's name, but whether you let AI think for you or with you. Taking a photo of a question and reading the answer is different from asking AI for one hint when you are stuck and then solving it again yourself.
 
 Think about it: the last time you used AI for homework, did you hand in the answer right away, or did you try the problem again yourself? If you designed a homework AI that doesn't let people take shortcuts, what rules would you add?
+
+Read more: [Does using AI make your brain lazy? Five studies side by side](/en/posts/2026-12-ai-lazy-brain-studies/)

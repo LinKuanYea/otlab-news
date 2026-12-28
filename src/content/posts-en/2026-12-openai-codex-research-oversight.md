@@ -160,3 +160,5 @@ The people in this study know AI better than almost anyone, and they still misse
 Three simple habits: ask the AI to list at the end "what decisions it made on its own." Check the important parts yourself. Before you hand it in, ask yourself whether you could explain every choice to your teacher.
 
 Think about it: for the last assignment you did with AI, can you name three things it decided for you?
+
+Read more: [Does using AI make your brain lazy? Five studies side by side](/en/posts/2026-12-ai-lazy-brain-studies/)

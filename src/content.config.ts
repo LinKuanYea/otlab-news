@@ -56,7 +56,7 @@ const fields = z.object({
   video: z
     .object({
       youtube_id: z.string().optional(), // 上傳後填；公開、不公開、私人都要填
-      status: z.enum(['公開', '不公開', '私人', '未上傳', '製作中']).default('未上傳'),
+      status: z.enum(['公開', '不公開', '私人', '未上傳', '製作中', '無影片']).default('未上傳'),
       style: z.string().optional(), // 例如 白板手繪、迷因大字
       checked_on: z.string().optional(), // 最後一次到 YouTube 核對狀態的日期（台北）
       // 影片和文字版不一樣的地方（例如影片是查證前做的）。有寫就會顯示在影片上方。

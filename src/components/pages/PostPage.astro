@@ -28,7 +28,7 @@ const showScript = d.verification.script_rows.length > 0;
     <p class="dek">{d.summary}</p>
     {lang === 'en' && <p class="tr"><a href={zhHref} hreflang="zh-Hant-TW">{T.translatedNote}</a></p>}
 
-    <section class="video" aria-label={T.videoLabel}>
+    {d.video.status !== '無影片' && <section class="video" aria-label={T.videoLabel}>
       {d.video.youtube_id && ['公開', '不公開'].includes(d.video.status) ? (
         <>
           {d.video.differs.length > 0 && (
@@ -47,7 +47,7 @@ const showScript = d.verification.script_rows.length > 0;
       ) : (
         <p class="novid">{T.novid(d.video.status)}</p>
       )}
-    </section>
+    </section>}
 
     <section class="body">
       <Content />

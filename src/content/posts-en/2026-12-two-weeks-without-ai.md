@@ -410,3 +410,5 @@ This study does not say that AI is harmful or that you should quit it. Its messa
 Next time you get stuck on homework, try asking the classmate next to you first. Or get a few people together to talk about it. Then use AI to check and add details. You may get more than an answer. You may also have a good chat.
 
 When was the last time you asked AI about something that you could have asked a person?
+
+Read more: [Does using AI make your brain lazy? Five studies side by side](/en/posts/2026-12-ai-lazy-brain-studies/)

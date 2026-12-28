@@ -30,6 +30,7 @@ const labels: Record<string, string> = {
   私人: 'Private',
   未上傳: 'Not uploaded',
   製作中: 'In production',
+  無影片: 'No video',
   論文: 'Paper',
   官方: 'Official',
   新聞: 'News report',
