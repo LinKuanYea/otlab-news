@@ -24,6 +24,16 @@ sources:
   url: https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf
   kind: 官方
   license: Not confirmed; we only quote claims and numbers, and we drew all charts ourselves
+- title: "How People Use ChatGPT (a study of ChatGPT use by OpenAI and university researchers, NBER Working Paper 34255)"
+  url: https://www.nber.org/papers/w34255
+  kind: 論文
+  license: "Not confirmed; we only quote numbers"
+  note: "Used only for the starting number of questions per day in the calculator"
+- title: "Liberty Times / CNA news report on summer electricity prices for homes (in Chinese)"
+  url: https://ec.ltn.com.tw/article/breakingnews/5432329
+  kind: 新聞
+  license: "Not confirmed; we only quote numbers"
+  note: "Quotes Taipower’s 2025 average electricity use per home; used only in the calculator"
 verification:
   checked_on: '2026-12-14'
   method: Read the report PDF and the explainer page with a web page tool (WebFetch). The tool does not give the full text word for word. Instead, we got a page-by-page summary of every page, and then asked for short original quotes with page numbers about the method, the results, what was left out and the outside review. Every number and claim in the article was matched to a page of the report or a part of the explainer page.
@@ -205,6 +215,51 @@ verification:
     where: —
     result: 觀點
     note: A question for readers
+  - line: "Calculator"
+    claim: "a typical question is 0.33 Wh, the average is 2.9, and a long job starts at 2.7 (the 90th percentile)"
+    where: "Report p11, Table 1"
+    result: 正確
+    note: "\"Energy 0.33 Wh / 2.7 Wh / 2.9 Wh\". The report gives no separate number for a long job or for one Codex question"
+  - line: "Calculator"
+    claim: "a long reasoning question is 3.91 Wh"
+    where: "Report p4, p13–14"
+    result: 正確
+    note: "The report quotes a Microsoft study (Oviedo et al.): \"3.91 Wh for a long reasoning query\". It is an estimate for DeepSeek and Llama models on H100 chips, not for ChatGPT"
+  - line: "Calculator"
+    claim: "the heaviest 10% of questions use at least about 16 Wh each on average"
+    where: "Worked out from report p11, Table 1"
+    result: 新增
+    note: "Our own calculation, not a claim in the report. (2.9 − 0.5 × 0.33 − 0.4 × 2.7) ÷ 0.1 ≈ 16.6. With the most careful values before rounding, it is 15.8. The report does not say whether the percentiles and the average were weighted in exactly the same way; we assume they were"
+  - line: "Calculator"
+    claim: "about 3.6 messages per person per day, so we start with 4 questions"
+    where: "How People Use ChatGPT, p36"
+    result: 新增
+    note: "p36: in July 2025, more than 700 million weekly users sent more than 2.5 billion messages per day. 2.5 ÷ 0.7 ≈ 3.6 is our calculation. Personal plans only; one message is not always one question in the report"
+  - line: "Calculator"
+    claim: "a TV uses 81 watts"
+    where: "Report p11, footnote 8"
+    result: 正確
+    note: "\"an average active power of 81 W for the U.S. installed television base in 2020\". This gives about 15 seconds for 0.33 Wh and a little over 2 minutes for 2.9 Wh, which matches the report and the explainer page"
+  - line: "Calculator"
+    claim: "an average home in Taiwan uses about 345 kWh a month"
+    where: "Liberty Times / CNA, May 10, 2026"
+    result: 正確
+    note: "Taipower’s 2025 figure. PTS and Commercial Times also quote Taipower: 308 kWh outside summer and 418 kWh in summer, which also gives 345 when weighted by month. We could not read Taipower’s own page"
+  - line: "Calculator"
+    claim: "use the median for one quick question and the average for the total of many people"
+    where: "Report p11"
+    result: 正確
+    note: "\"we expect the median values to be most representative of most users\". Total = average × number of questions is what an average means"
+  - line: "Calculator"
+    claim: "the report does not mention the electricity for sending data from the data center to the user"
+    where: "Report p2, p5, p10"
+    result: 新增
+    note: "In the report, \"networking\" means equipment inside the data center. p10 leaves out users’ devices and does not discuss sending data outside the data center"
+  - line: "Calculator"
+    claim: "how many long jobs, how many people, and the limit of 100 questions"
+    where: "—"
+    result: 觀點
+    note: "These are our guesses. They have no source, and the calculator says so"
   script_rows: []
   notes:
   - 2026-12-14, rewritten as an article. Added background (why estimates differ, and the difference between inference and training); method (0.1% sample, what a query is, the three cloud companies and 27% of capacity, extra weight for Codex, sharing out electricity by tokens, sharing out PUE and standby machines, API not included); results (median, 90th percentile and average electricity use, direct and indirect water, indirect water without hydropower, carbon emissions); what was not counted, the 2.43 Wh pre-training number and the report's warning about using it; what the outside review covered; other limits (one month, 76% using regional average water efficiency, which makes estimates too high, not totals or local impacts); the change in efficiency from March to July; the comparison with Google's and Microsoft's estimates; and two charts.
@@ -213,6 +268,7 @@ verification:
   - "2026-12-15: The video, voiced again to match the check, is now public. Lines 2, 10 and 11 use the checked wording. Line 9 still gives \"writing code\" as the example, and there is a note above the video."
   - The original script also used i10X News, Gizbot and Quartz. These are news stories that retell the OpenAI report. The numbers on this page come only from OpenAI's original report.
   - The full report was read through a web page tool, not by downloading the PDF. The tool only gave page-by-page summaries and short original quotes, so the full text was not read word for word. Every quoted sentence has a report page number. Appendix A (p15–17) was read as a summary only, and the article does not use it.
+  - "2026-12-25, added the electricity calculator. We read p4, p11 and p13–14 of the report and the explainer page again to check its numbers, and looked up a study of ChatGPT use and the electricity use of homes in Taiwan. We tested the math with a program and checked it against the 8.8 times and the 15 seconds of TV in the article."
 charts:
 - title: 'Electricity for one ChatGPT question: the average is nearly nine times the median'
   unit: Wh
@@ -265,6 +321,7 @@ quiz:
     row: "OpenAI calculated and published it itself; Dr. John Bistline of Watershed read a draft of the method, but did not get the data or code and did not independently check the results"
     explain: "One outside researcher read a draft of the method. But this person did not get the data or the code, and did not check the results independently."
     quote: "did not include access to the underlying data or code, or independent verification of the results"
+calc: energy
 ai_roles:
 - task: Choosing the topic, reading the report, writing the script
   by: AI (Claude)
@@ -278,6 +335,8 @@ ai_roles:
   by: Lin
 - task: Translating the post into English (text, tables, charts)
   by: AI (Claude); reviewed by Lin
+- task: "Electricity calculator (finding assumptions and sources, writing the code, checking the math)"
+  by: "AI (Claude)"
 corrections:
   - date: "2026-12-25"
     kind: "更正"
@@ -286,6 +345,9 @@ corrections:
     after: "0.002 mL"
     what: "Our chart code kept only two decimal places, so a very small number became 0. The numbers in the text and the fact-check table were already right."
     found: "While checking every chart on the site."
+  - date: "2026-12-29"
+    kind: 補充
+    what: "We added a calculator to the electricity section, so you can change the numbers yourself. It lists its assumptions and sources. The text and the original numbers have not changed. This is new content that lets readers try different assumptions."
 translated_on: '2026-12-14'
 video_differs:
   - 'Line 9 of the video gives "writing code" as an example. The report says the average is pushed up by a small number of long, hard jobs, but it does not say these are coding jobs. The explainer page''s example is asking Codex to pick the most promising drug candidate.'
@@ -312,6 +374,8 @@ Imagine putting all the questions in order, from the least electricity to the mo
 <div data-chart-slot="0"></div>
 
 Why is the gap so big? The report says the averages are "heavily skewed by power users" (pulled up a lot by heavy users). "Power users, working on longer and harder tasks, end up using many more tokens," so they also use more electricity. The explainer page gives an example: asking Codex to "select a leading drug candidate" (find the most promising possible new medicine) from lab data. A small number of big jobs like this pull the average up. It ends up even higher than the 90th percentile (2.7 Wh). The 90th percentile is the number that 90% of questions are below. In other words, most questions use very little electricity, but a few very heavy jobs decide the average.
+
+<div data-calc-slot></div>
 
 ## Water: little at the data center, much more for making electricity
 

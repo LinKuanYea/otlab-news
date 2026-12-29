@@ -29,6 +29,16 @@ sources:
     url: https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf
     kind: 官方
     license: "未確認；只引用說法與數字，圖表都自己畫"
+  - title: "How People Use ChatGPT（OpenAI 與學者的 ChatGPT 使用研究，NBER 工作論文 34255）"
+    url: https://www.nber.org/papers/w34255
+    kind: 論文
+    license: "未確認；只引用數字"
+    note: "只用在試算的「一天幾題」預設值"
+  - title: "自由財經（中央社）：夏月電價 6/1 實施，住宅月均電費增至 1084 元"
+    url: https://ec.ltn.com.tw/article/breakingnews/5432329
+    kind: 新聞
+    license: "未確認；只引用數字"
+    note: "引用台電 2025 年住宅每戶平均用電，只用在試算"
 verification:
   checked_on: "2026-12-14"
   method: "用網頁擷取工具（WebFetch）讀報告 PDF 與說明頁。工具不提供逐字全文，改取全部頁面的逐頁摘要，再針對方法、結果、排除項目、外部審閱等問題取回原文短句和頁碼；文章每個數字與說法逐一對到報告頁碼或說明頁段落。"
@@ -210,6 +220,51 @@ verification:
       where: "—"
       result: "觀點"
       note: "給讀者的提問"
+    - line: "試算"
+      claim: "一般問題每題 0.33 瓦小時，平均 2.9，長工作預設 2.7（第 90 百分位）"
+      where: "報告 p11 表 1"
+      result: 正確
+      note: "Energy 0.33 Wh／2.7 Wh／2.9 Wh。報告沒有單獨公布長工作或 Codex 一題的耗電"
+    - line: "試算"
+      claim: "長推理問題 3.91 瓦小時"
+      where: "報告 p4、p13–14"
+      result: 正確
+      note: "報告引 Microsoft 研究（Oviedo et al.）：3.91 Wh for a long reasoning query。是在 H100 上跑 DeepSeek 和 Llama 模型的估計，不是 ChatGPT"
+    - line: "試算"
+      claim: "最耗電的一成，平均一題至少約 16 瓦小時"
+      where: "由報告 p11 表 1 推算"
+      result: 新增
+      note: "本站推算，不是報告的說法。(2.9 − 0.5 × 0.33 − 0.4 × 2.7) ÷ 0.1 ≈ 16.6；用四捨五入前最保守的值算是 15.8。報告沒有寫百分位和平均的加權是否完全相同，這裡當成相同"
+    - line: "試算"
+      claim: "每人每天約 3.6 則訊息，預設取 4 題"
+      where: "How People Use ChatGPT p36"
+      result: 新增
+      note: "p36：2025 年 7 月每週超過 7 億人使用、每天超過 25 億則訊息；2.5 ÷ 0.7 ≈ 3.6 是本站換算。只含個人方案；一則訊息不一定等於報告裡的一題"
+    - line: "試算"
+      claim: "電視以 81 瓦換算"
+      where: "報告 p11 註 8"
+      result: 正確
+      note: "an average active power of 81 W for the U.S. installed television base in 2020。0.33 瓦小時約 15 秒、2.9 瓦小時約 2 分多鐘，和報告、說明頁一致"
+    - line: "試算"
+      claim: "台灣住宅每戶每月平均約 345 度"
+      where: "自由財經（中央社）2026-05-10"
+      result: 正確
+      note: "台電 2025 年統計。公視、工商時報也引用台電：非夏月 308 度、夏月 418 度，按月份加權也是 345。沒有讀到台電自己的網頁"
+    - line: "試算"
+      claim: "隨手一題看中位數，很多人的總量用平均"
+      where: "報告 p11"
+      result: 正確
+      note: "we expect the median values to be most representative of most users。總量＝平均 × 題數是平均的定義"
+    - line: "試算"
+      claim: "從機房傳到使用者手上的網路用電，報告沒有提到"
+      where: "報告 p2、p5、p10"
+      result: 新增
+      note: "報告的 networking 是機房裡的網路設備；p10 排除使用者裝置，沒有談到機房外的傳輸"
+    - line: "試算"
+      claim: "長工作幾題、幾個人、一天最多 100 題"
+      where: "—"
+      result: 觀點
+      note: "這些是假設，沒有來源，試算裡直接標明"
   script_rows:
     - line: "1"
       claim: "問 ChatGPT 一個問題要用掉多少電"
@@ -268,6 +323,7 @@ verification:
     - "2026-12-15：依查證結果重新配音的影片已公開上傳，第 2、10、11 句已是查證後的說法；第 9 句的例子仍是「寫程式」，影片上方有註明。"
     - "原稿另外參考的 i10X News、Gizbot、Quartz 是轉述 OpenAI 報告的新聞，本頁的數字只以 OpenAI 原始報告為準。"
     - "報告全文是透過網頁擷取工具讀取，沒有直接下載 PDF；工具只提供逐頁摘要和原文短句，沒有逐字讀完全文。引用的句子都附報告頁碼。附錄 A（p15–17）只讀摘要，文章沒有用到。"
+    - "2026-12-25 加上耗電試算：重讀報告 p4、p11、p13–14 和說明頁核對試算用的數字，另外查了 ChatGPT 使用研究和台灣住宅用電。算法用程式驗過，並和文章裡的 8.8 倍、電視 15 秒對過。"
 charts:
   - title: "一個 ChatGPT 問題的耗電：平均比中位數高將近九倍"
     unit: 瓦小時
@@ -306,12 +362,14 @@ quiz:
     row: "OpenAI 自己算、自己公布；Watershed 的 John Bistline 博士看過方法草稿，但沒拿到資料和程式，也沒獨立驗證結果"
     explain: "有一位外部學者看過研究方法的草稿，但沒有拿到資料和程式，也沒有獨立驗證結果。"
     quote: "did not include access to the underlying data or code, or independent verification of the results"
+calc: energy
 ai_roles:
   - { task: "選題、讀報告、寫稿", by: "AI（Claude）" }
   - { task: "逐句對照報告、寫查證表", by: "AI（Claude）" }
   - { task: "迷因大字畫面（程式繪製）", by: "AI（Claude）" }
   - { task: "改寫成文章、重新查證", by: "AI（Claude）" }
   - { task: "審稿、確認查證、決定發布", by: "林老師" }
+  - { task: "耗電試算（找假設和來源、寫程式、驗算）", by: "AI（Claude）" }
 corrections:
   - date: "2026-12-14"
     kind: "更正"
@@ -345,6 +403,9 @@ corrections:
     after: "0.002 毫升"
     what: "網站的圖表程式只留兩位小數，把很小的數字變成 0。內文和查證表的數字本來就對。"
     found: "檢查全站圖表時。"
+  - date: "2026-12-29"
+    kind: 補充
+    what: "在耗電那一節加上可以自己改數字的試算，附假設和來源。內文和原本的數字沒有改。這是新增的內容，讓讀者自己試不同的假設。"
 ---
 
 ## 發生什麼事
@@ -368,6 +429,8 @@ OpenAI 在 2026 年 12 月 9 日公布一份報告《Inference Water and Energy 
 <div data-chart-slot="0"></div>
 
 為什麼差這麼多？報告說，平均值被「重度使用者」大幅拉高：這些人讓 AI 做比較長、比較難的工作，模型要處理多很多 token，耗電也跟著上升。說明頁舉的例子是請 Codex 從實驗室資料裡挑出最有希望的候選藥物。少數這種大工作，把平均拉到比第 90 百分位（2.7 瓦小時）還高。換句話說，大部分問題都很省電，但少數非常耗電的工作決定了平均。
+
+<div data-calc-slot></div>
 
 ## 用水：機房現場很少，發電用水多很多
 

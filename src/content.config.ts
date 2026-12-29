@@ -107,6 +107,7 @@ const fields = z.object({
   }),
   ai_roles: z.array(z.object({ task: z.string(), by: z.string() })),
   charts: z.array(chart).default([]),
+  calc: z.enum(['energy']).optional(), // 內文裡的試算；目前只有耗電試算（src/lib/energyCalc.ts）
   quiz: z.array(quizItem).length(3).optional(),
   corrections: z.array(correction).default([]),
 });

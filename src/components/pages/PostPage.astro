@@ -7,6 +7,7 @@ import BarChart from '../BarChart.astro';
 import VerificationTable from '../VerificationTable.astro';
 import CorrectionItem from '../CorrectionItem.astro';
 import Quiz from '../Quiz.astro';
+import EnergyCalc from '../EnergyCalc.astro';
 
 interface Props { post: Post; lang: Lang }
 const { post, lang } = Astro.props;
@@ -57,6 +58,8 @@ const showScript = d.verification.script_rows.length > 0;
     <div class="charts">
       {d.charts.map((c, i) => <div data-chart-index={i}><BarChart id={`${post.id}-${i}`} {...c} lang={lang} /></div>)}
     </div>
+
+    {d.calc === 'energy' && <div data-calc><EnergyCalc lang={lang} /></div>}
 
     {d.quiz && <Quiz quiz={d.quiz} rows={d.verification.rows} url={d.primary.url} lang={lang} />}
 
@@ -134,4 +137,7 @@ const showScript = d.verification.script_rows.length > 0;
     const fig = document.querySelector<HTMLElement>(`[data-chart-index="${slot.dataset.chartSlot}"]`);
     if (fig) slot.replaceWith(fig);
   }
+  // 試算也一樣，搬到 <div data-calc-slot></div> 的位置
+  const calc = document.querySelector<HTMLElement>('[data-calc]');
+  if (calc) document.querySelector('[data-calc-slot]')?.replaceWith(calc);
 </script>

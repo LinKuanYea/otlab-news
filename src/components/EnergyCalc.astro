@@ -1,0 +1,13 @@
+---
+// 耗電試算。數字、算法、文字和畫面都在 src/lib/energyCalc.ts，這裡只負責放進頁面。
+import { render, CSS } from '../lib/energyCalc';
+import type { Lang } from '../lib/i18n';
+interface Props { lang?: Lang }
+const { lang = 'zh' } = Astro.props;
+---
+<Fragment set:html={`<style>${CSS}</style>${render(lang)}`} />
+
+<script>
+  import { mount } from '../lib/energyCalc';
+  for (const el of document.querySelectorAll<HTMLElement>('.ec')) mount(el);
+</script>

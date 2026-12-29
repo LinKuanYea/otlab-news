@@ -35,6 +35,7 @@
 | `verification.notes[]` | | 查證時改了什麼等補充 |
 | `ai_roles[]` | 是 | `task`、`by` |
 | `charts[]` | | 互動長條圖：`title`、`unit`、`max`、`note`（含出處頁碼）、`groups[].label`、`groups[].bars[]`（`label`、`value`、`detail`） |
+| `calc` | | 內文裡的試算，目前只有 `energy`（耗電）。內文寫 `<div data-calc-slot></div>` 決定位置。數字、算法和來源表在 `src/lib/energyCalc.ts`，改數字時查證表也要一起改 |
 | `quiz[]` | | 文章最後的真假題，剛好三題：`statement`（給讀者猜的話）、`answer`（`true`／`false`）、`row`（要和 `verification.rows` 某一列的 `claim` 一字不差）、`explain`、`quote`（原文原句，查證表說明欄有的才放）、`url`（依據不是 `primary` 時才寫） |
 | `corrections[]` | | 發布後的更正：`date`、`kind`（`更正`／`補充`／`改寫`，不寫就是 `更正`）、`where`（在文章的哪裡）、`before`（原本的句子）、`after`（改成什麼）、`what`、`found`（怎麼發現的）、`logged`（漏記後補上的日期）。`更正` 一定要有 `before` 和 `after`，不然建置失敗 |
 
