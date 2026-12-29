@@ -6,7 +6,9 @@ summary: "OpenAI 12 月 21 日推出資安專用模型 GPT-6.2 Cyber，說它能
 tags: ["資訊安全", "AI 工具", "研究判讀"]
 draft: false
 video:
-  status: 未上傳
+  youtube_id: "WW4fldfP2_g"
+  status: 公開
+  checked_on: "2026-12-29"
   style: "白板手繪"
 primary:
   title: "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak"
