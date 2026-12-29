@@ -85,8 +85,12 @@ charts:
 translated_on: "2026-12-15"
 corrections:
   - date: "2026-12-16"
-    what: "Fact-check record corrected: the Para 9 row said Bitdefender's 7,012 figure did not match the page. The page does have it (7,012 presses of \"go down\"); we had missed it because we only had a summary before. The method now says we read the full page. The article text is unchanged."
-    why: "Lin got the full text of the page, and we checked every sentence again"
+    kind: "更正"
+    where: "Fact-check table, note on the Para 9 row (the article text did not change)"
+    before: "Bitdefender's 7,012 staircase number did not match the page and was left out"
+    after: "The page also counts 7,012 presses of \"go down\" and 2,409 replies of \"You can't go down here\". The article does not use these two numbers."
+    what: "The page does have the number 7,012. We had only a summary at first and missed it, so we wrongly said the two did not match."
+    found: "Lin got the full text of the page, and we checked every sentence again."
 ---
 
 ## What happened

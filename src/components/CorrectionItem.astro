@@ -1,0 +1,39 @@
+---
+// 一筆更正：原本寫什麼、改成什麼、哪裡錯、怎麼發現。全站更正紀錄頁和每篇文章共用。
+import type { Correction } from '../lib/posts';
+import { postHref } from '../lib/posts';
+import { type Lang, t } from '../lib/i18n';
+
+// 全站頁給 title（有 id 就連到文章）；文章頁不給 title，改用 showKind 標出種類
+interface Props { c: Omit<Correction, 'title'> & { title?: string }; lang: Lang; showKind?: boolean }
+const { c, lang, showKind = false } = Astro.props;
+const T = t(lang).corr;
+---
+<article class="corr">
+  <p class="head"><time datetime={c.date}>{c.date}</time>{showKind && <span class="tag">{T.kinds[c.kind]}</span>}</p>
+  {c.title && <h3>{c.id ? <a href={`${postHref(c.id, lang)}#corrections`}>{c.title}</a> : c.title}</h3>}
+  {c.where && <p class="where">{c.where}</p>}
+  {c.before && c.after && (
+    <dl>
+      <div class="old"><dt>{T.before}</dt><dd>{c.before}</dd></div>
+      <div class="new"><dt>{T.after}</dt><dd>{c.after}</dd></div>
+    </dl>
+  )}
+  <p>{c.kind === '更正' && <strong>{T.wrong}</strong>}{c.what}</p>
+  {c.found && <p><strong>{T.found}</strong>{c.found}</p>}
+  {c.logged && <p class="where">{T.logged(c.logged)}</p>}
+</article>
+
+<style>
+  .corr { border-top: 1px solid var(--rule); padding: 14px 0 16px; overflow-wrap: anywhere; }
+  p { margin: 4px 0; }
+  .head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-weight: 700; }
+  h3 { font-size: 18px; margin: 2px 0; }
+  .where { color: var(--mute); font-size: 15px; }
+  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 8px; margin: 10px 0; }
+  dl > div { background: var(--panel); border-top: 3px solid var(--accent); padding: 6px 12px 8px; min-width: 0; }
+  dl > .new { border-color: var(--ok); }
+  dt { font-size: 14px; font-weight: 700; color: var(--accent); }
+  .new dt { color: var(--ok); }
+  dd { margin: 0; }
+</style>

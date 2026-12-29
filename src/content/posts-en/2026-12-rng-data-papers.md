@@ -122,8 +122,10 @@ charts:
           - { label: "Tables in the paper", value: 77 }
 corrections:
   - date: "2026-12-21"
-    what: "Clarification: in the second chart, the three groups (237 supplementary files, 105 PDF figures, 77 tables) add up to 419, four fewer than Elton's total of 423. The source does not explain this, and the chart note now says so. No numbers were changed."
-    why: "Found while re-reading Elton's post for the video"
+    kind: "補充"
+    where: "Note under the second chart"
+    what: "The three groups (237 supplementary files, 105 PDF figures, 77 tables) add up to 419, four fewer than Elton's total of 423. The source does not explain the gap, so the chart note now says so. No numbers were changed."
+    found: "While re-reading Elton's post for the video."
 ---
 
 ## What happened

@@ -113,8 +113,12 @@ charts:
           - { label: "Educational", value: 5.1, detail: "40 teens" }
 corrections:
   - date: "2026-12-19"
-    what: "Wording: \"Jason Nagata ... and his team\" changed to \"and colleagues\". The Chinese original does not say this, and we do not guess people's pronouns. Nothing else changed."
-    why: "Checked the live page right after publishing"
+    kind: "更正"
+    where: "First paragraph"
+    before: "Jason Nagata of the University of California, San Francisco (UCSF) and his team"
+    after: "Jason Nagata of the University of California, San Francisco (UCSF) and colleagues"
+    what: "We guessed a pronoun that we had not confirmed. The Chinese original does not use one."
+    found: "While reading the live page right after publishing."
 ---
 
 ## What happened

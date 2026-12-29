@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { type Lang, fmtShort as fmtShortL, path, label } from './i18n';
+import { siteCorrections } from './site-corrections';
 
 type Zh = CollectionEntry<'posts'>;
 type En = CollectionEntry<'posts_en'>;
@@ -63,12 +64,16 @@ export const postHref = (id: string, lang: Lang = 'zh') => path(lang, `/posts/${
 
 export const fmtShort = (d: Date, lang: Lang = 'zh') => fmtShortL(lang, d);
 
-// 某語言所有文章的更正（給全站更正紀錄頁）
-export async function allCorrections(lang: Lang) {
+// 一筆更正。id 是文章；全站的更正沒有 id。
+export type Correction = Zh['data']['corrections'][number] & { id?: string; title: string };
+
+// 某語言所有的更正（給全站更正紀錄頁），新的在前
+export async function allCorrections(lang: Lang): Promise<Correction[]> {
   const posts = await publishedPosts(lang);
-  return posts
-    .flatMap((p) => p.data.corrections.map((c) => ({ ...c, id: p.id, title: p.data.title })))
-    .sort((a, b) => b.date.localeCompare(a.date));
+  return [
+    ...siteCorrections.filter((c) => c.lang === lang),
+    ...posts.flatMap((p) => p.data.corrections.map((c) => ({ ...c, id: p.id, title: p.data.title }))),
+  ].sort((a, b) => b.date.localeCompare(a.date));
 }
 
 // 某語言的搜尋索引

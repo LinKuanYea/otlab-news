@@ -1,40 +1,57 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { allCorrections, postHref } from '../../lib/posts';
+import CorrectionItem from '../CorrectionItem.astro';
+import { allCorrections } from '../../lib/posts';
 import { type Lang, t, path } from '../../lib/i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const T = t(lang);
 const all = await allCorrections(lang);
+const of = (kind: string) => all.filter((c) => c.kind === kind);
+const S = lang === 'en'
+  ? [
+      { id: 'errors', kind: '更正', h: 'Things we got wrong', p: '' },
+      { id: 'notes', kind: '補充', h: 'Clarifications', p: 'Nothing was wrong here. We added a note so that readers are not confused.' },
+      { id: 'rewrites', kind: '改寫', h: 'Rewrites', p: 'The whole post was rewritten. Mistakes that we fixed on the way are listed above.' },
+    ]
+  : [
+      { id: 'errors', kind: '更正', h: '寫錯的地方', p: '' },
+      { id: 'notes', kind: '補充', h: '補充說明', p: '原本沒有錯，加一句說明，免得讀者疑惑。' },
+      { id: 'rewrites', kind: '改寫', h: '整篇改寫', p: '這幾篇一開始只放影片講稿，發布當天就改寫成完整文章。改寫時順便改正的錯，列在上面。' },
+    ];
+const sections = S.map((s) => ({ ...s, items: of(s.kind) })).filter((s) => s.items.length > 0);
 ---
 <Base title={T.corrPageH} lang={lang} alt={path(lang === 'zh' ? 'en' : 'zh', '/corrections/')}>
   <h1>{T.corrPageH}</h1>
   {lang === 'en' ? (
     <>
-      <p>Every correction made to an English post after it was published is listed here: the date, the post, what changed and why. Changes made while checking, before publication, are in each post’s fact-check record. The Chinese site keeps <a href="/corrections/" hreflang="zh-Hant-TW">its own corrections log</a> (in Chinese).</p>
-      <p>Found a mistake? Email <a href="mailto:news@otlab.org">news@otlab.org</a> with the post title and what you noticed. Once we confirm it, we fix it and record it here.</p>
+      <p>This page lists the mistakes we corrected after a post was published: what we wrote, what it says now, what was wrong and how we found it. These are the corrections to the English posts. The Chinese site has <a href="/corrections/" hreflang="zh-Hant-TW">its own list</a> (in Chinese).</p>
+      <p class="muted">Changes that do not affect the content, such as adding a video or moving a chart, are not listed. Changes made while checking, before publication, are in each post’s fact-check record.</p>
+      <p>Found a mistake? Email <a href="mailto:news@otlab.org">news@otlab.org</a> with the post title and what you noticed. Once we confirm it, we fix it and list it here.</p>
     </>
   ) : (
     <>
-      <p>文章發布後的每一次更正都列在這裡：哪一天、哪一篇、改了什麼、為什麼。發布前在查證時改的地方，寫在各篇的查證紀錄裡。</p>
-      <p>發現錯誤，請寫信到 <a href="mailto:news@otlab.org">news@otlab.org</a>，附上文章標題和你看到的問題；確認後會改正並記在這裡。</p>
+      <p>文章發布後才改正的錯誤都列在這裡：原本怎麼寫、改成什麼、哪裡錯、怎麼發現的。</p>
+      <p class="muted">嵌入影片、搬圖表這類不影響內容的修改不列。發布前查證時改的，寫在各篇的查證紀錄裡。</p>
+      <p>發現錯誤，請寫信到 <a href="mailto:news@otlab.org">news@otlab.org</a>，附上文章標題和你看到的問題。確認後會改正並列在這裡。</p>
     </>
   )}
-  {all.length === 0 ? (
-    <p class="muted">{T.corrPageNone}</p>
-  ) : (
-    <div class="scroll"><table>
-      <thead><tr>{T.corrCols.map((c) => <th>{c}</th>)}</tr></thead>
-      <tbody>
-        {all.map((c) => (
-          <tr><td>{c.date}</td><td><a href={`${postHref(c.id, lang)}#corrections`}>{c.title}</a></td><td>{c.what}</td><td>{c.why ?? ''}</td></tr>
-        ))}
-      </tbody>
-    </table></div>
+  {all.length === 0 && <p class="muted">{T.corrPageNone}</p>}
+  {sections.length > 1 && (
+    <ul class="jump">{sections.map((s) => <li><a href={`#${s.id}`}>{s.h}</a> {s.items.length}</li>)}</ul>
   )}
+  {sections.map((s) => (
+    <section id={s.id}>
+      <h2>{s.h}</h2>
+      {s.p && <p class="muted">{s.p}</p>}
+      {s.items.map((c) => <CorrectionItem c={c} lang={lang} />)}
+    </section>
+  ))}
 </Base>
 
 <style>
   h1 { font-size: clamp(28px, 6vw, 38px); }
+  h2 { font-size: 24px; margin: 36px 0 8px; }
+  .jump { display: flex; flex-wrap: wrap; gap: 6px 20px; list-style: none; padding: 0; margin: 20px 0 0; font-weight: 700; }
 </style>

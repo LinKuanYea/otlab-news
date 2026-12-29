@@ -422,11 +422,22 @@ ai_roles:
   - { task: 審稿、確認查證、決定發布, by: 林老師 }
 corrections:
   - date: "2026-12-14"
-    what: "改寫成完整文章：讀完全文 18 頁，依原始資料補上背景、方法、數字、限制和利益關係，並加上 3 張圖表。"
-    why: "原本內文只是影片講稿"
+    kind: "更正"
+    where: "內文「利益關係」與來源揭露"
+    before: "作者之一任職的 Resemble AI 是語音 AI 公司"
+    after: "包括第一作者在內，有三位作者的單位是 Resemble AI，這是語音 AI 公司"
+    what: "論文第 1 頁有三位作者標示 Resemble AI，我們只寫了一位。"
+    found: "翻譯英文版時對照原文。"
   - date: "2026-12-14"
-    what: "「利益關係」一段與來源揭露：「作者之一」任職 Resemble AI 改成「包括第一作者在內，有三位作者」；「論文說作者知道商用偵測器用了哪些資料集訓練」改成「論文說這個偵測器已知用了其中幾個有捷徑的資料集訓練」。"
-    why: "翻譯英文版時對照原文發現：論文 p1 有三位作者標示 Resemble AI；p3 原文是被動語態（The system is known to train on several of the audited, shortcut-affected corpora），沒說是作者知道。"
+    kind: "更正"
+    where: "內文「利益關係」、來源揭露與查證表"
+    before: "論文說作者知道那個商用偵測器用了哪些資料集訓練"
+    after: "論文說那個商用偵測器已知用了其中幾個有捷徑的資料集訓練"
+    what: "論文第 3 頁寫的是 The system is known to train on several of the audited, shortcut-affected corpora，沒有說是作者知道，也只說「其中幾個」。"
+    found: "翻譯英文版時對照原文。"
+  - date: "2026-12-14"
+    kind: "改寫"
+    what: "讀完論文全文 18 頁，補上背景、方法、數字、限制和利益關係，加 3 張圖。"
 ---
 
 ## 發生什麼事

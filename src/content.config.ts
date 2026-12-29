@@ -45,6 +45,22 @@ const quizItem = z.object({
   url: z.string().url().optional(), // 不寫就用 primary.url；依據是別的來源時寫那個來源的網址
 });
 
+// 發布後的更正。真的寫錯的（更正）一定要寫出原本的句子和改成什麼，少了就建置失敗。
+const correction = z
+  .object({
+    date: z.string(), // 改正的日期（台北）
+    kind: z.enum(['更正', '補充', '改寫']).default('更正'),
+    where: z.string().optional(), // 在文章的哪裡
+    before: z.string().optional(), // 原本怎麼寫：從 git 抄，不要憑印象重寫
+    after: z.string().optional(), // 改成什麼
+    what: z.string(), // 更正寫「哪裡錯」；補充和改寫寫「改了什麼」
+    found: z.string().optional(), // 怎麼發現的
+    logged: z.string().optional(), // 當時漏記、之後才補的，寫補記的日期
+  })
+  .refine((c) => c.kind !== '更正' || (!!c.before && !!c.after), {
+    message: '更正要寫 before（原本的句子）和 after（改成什麼）；只是補充說明或改寫，請寫 kind: 補充 或 kind: 改寫',
+  });
+
 const fields = z.object({
   title: z.string(),
   type: z.enum(['時事', '科普']),
@@ -92,9 +108,7 @@ const fields = z.object({
   ai_roles: z.array(z.object({ task: z.string(), by: z.string() })),
   charts: z.array(chart).default([]),
   quiz: z.array(quizItem).length(3).optional(),
-  corrections: z
-    .array(z.object({ date: z.string(), what: z.string(), why: z.string().optional() }))
-    .default([]),
+  corrections: z.array(correction).default([]),
 });
 
 // 真假題的 row 對不到查證表就建置失敗，避免查證表更正了、題目還是舊的

@@ -82,7 +82,14 @@ export const ui = {
     aiBy: '誰做的',
     corrH: '更正紀錄',
     corrNone: '發布後還沒有更正。',
-    corrItem: (c: { date: string; what: string; why?: string }) => `${c.what}${c.why ? `（${c.why}）` : ''}`,
+    corr: {
+      before: '原本寫',
+      after: '改成',
+      wrong: '哪裡錯：',
+      found: '怎麼發現：',
+      logged: (d: string) => `當時漏記，${d} 補上`,
+      kinds: { 更正: '更正', 補充: '補充說明', 改寫: '改寫' } as Record<string, string>,
+    },
     reportPre: '發現這篇有錯？請寫信到 ',
     reportPost: '，信件主旨會自動帶入文章標題。',
     reportSubject: (t: string) => `回報錯誤：${t}`,
@@ -133,7 +140,6 @@ export const ui = {
     searchNoJs: ['搜尋需要開啟 JavaScript；也可以從', '標籤', '瀏覽。'],
     // 更正紀錄
     corrPageH: '更正紀錄',
-    corrCols: ['日期', '文章', '改了什麼', '為什麼'],
     corrPageNone: '目前還沒有發布後的更正。',
   },
   en: {
@@ -178,7 +184,14 @@ export const ui = {
     aiBy: 'Done by',
     corrH: 'Corrections',
     corrNone: 'No corrections since this post was published.',
-    corrItem: (c: { date: string; what: string; why?: string }) => `${c.what}${c.why ? ` (${c.why})` : ''}`,
+    corr: {
+      before: 'Before',
+      after: 'Now',
+      wrong: 'What was wrong: ',
+      found: 'How we found it: ',
+      logged: (d: string) => `Not logged at the time; added ${d}`,
+      kinds: { 更正: 'Correction', 補充: 'Clarification', 改寫: 'Rewrite' } as Record<string, string>,
+    },
     reportPre: 'Found a mistake in this post? Email ',
     reportPost: '. The subject line will include the post title.',
     reportSubject: (t: string) => `Error report: ${t}`,
@@ -223,7 +236,6 @@ export const ui = {
     searchPh: 'For example: privacy, ChatGPT, deepfake',
     searchNoJs: ['Search needs JavaScript. You can also browse by ', 'tag', '.'],
     corrPageH: 'Corrections',
-    corrCols: ['Date', 'Post', 'What changed', 'Why'],
     corrPageNone: 'No corrections since publication so far.',
   },
 } as const;
