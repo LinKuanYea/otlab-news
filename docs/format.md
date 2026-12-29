@@ -39,6 +39,14 @@
 | `quiz[]` | | 文章最後的真假題，剛好三題：`statement`（給讀者猜的話）、`answer`（`true`／`false`）、`row`（要和 `verification.rows` 某一列的 `claim` 一字不差）、`explain`、`quote`（原文原句，查證表說明欄有的才放）、`url`（依據不是 `primary` 時才寫） |
 | `corrections[]` | | 發布後的更正：`date`、`kind`（`更正`／`補充`／`改寫`，不寫就是 `更正`）、`where`（在文章的哪裡）、`before`（原本的句子）、`after`（改成什麼）、`what`、`found`（怎麼發現的）、`logged`（漏記後補上的日期）。`更正` 一定要有 `before` 和 `after`，不然建置失敗 |
 
+## 名詞短片頁
+
+`/terms/` 和 `/en/terms/` 一頁放所有名詞，資料在 `src/data/terms.json`，每個名詞一筆，網址是 `/terms/#<id>`（YouTube 說明第一行放這個）。
+
+- `zh` 和 `en` 各寫一份，`rows` 列數和順序要一樣。`result` 多三種：`例子`、`提問`、`推論`。`line` 寫 `補充`（英文 `Extra`）的是影片沒講、只寫在這頁的說法。
+- `video.youtube_id` 和 `video.status` 上傳後手動改，`sync-videos.mjs` 不會核對這一頁。
+- 發布後的更正寫在 `corrections[]`（`date`、`zh`、`en`），顯示在那個名詞最下面。
+
 ## 注意
 
 - 查證表的值一律加雙引號（例如 `note: "3,143 個郡"`），因為數字裡的逗號會讓 YAML 讀錯。

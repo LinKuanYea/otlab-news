@@ -1,0 +1,544 @@
+{
+ "terms": [
+  {
+   "id": "binary-search",
+   "checked_on": "2026-12-29",
+   "video": {
+    "status": "未上傳",
+    "style": "白板手繪"
+   },
+   "zh": {
+    "name": "二分搜尋",
+    "title": "一百萬筆資料，最多看 20 筆就找到？",
+    "summary": "每看一筆就丟掉一半，所以很快。但資料要先排好，不然會把答案一起丟掉。",
+    "body": [
+     "二分搜尋每看一筆，就丟掉剩下的一半。一百萬筆資料，看到第 20 筆時，範圍只剩一筆。資料變成十億筆，也最多看 30 筆：資料多了一千倍，只要多看 10 筆。",
+     "能整批丟掉，靠的是順序。資料由小到大排好時，如果正中間的數比你要找的小，它前面的數一定更小，不用看就能丟。沒排好就沒有這個保證，影片裡的 7 就是這樣被丟掉的。",
+     "由大到小排好也可以用，只是丟的方向要反過來。"
+    ],
+    "codeH": "自己跑跑看",
+    "codeIntro": "下面用 Python 找 7。第一次是影片裡沒排好的七張牌，第二次是同樣七張、排好的。",
+    "code": {
+     "src": "def search(cards, target):\n    low, high = 0, len(cards) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        print(\"看\", cards[mid])\n        if cards[mid] == target:\n            return \"找到了\"\n        if cards[mid] < target:\n            # 丟掉前面一半\n            low = mid + 1\n        else:\n            # 丟掉後面一半\n            high = mid - 1\n    return \"找不到\"\n\nprint(search([7, 2, 9, 4, 1, 8, 3], 7))\nprint(search([1, 2, 3, 4, 7, 8, 9], 7))",
+     "out": "看 4\n看 8\n看 1\n找不到\n看 4\n看 8\n看 7\n找到了"
+    },
+    "codeNote": "沒排好的那次，看了 4、8、1 就結束了，從頭到尾沒看到 7。",
+    "q": "如果資料沒排，你又只找一次，要先排序，還是一筆一筆看？",
+    "a": "一筆一筆看。這樣最多把每一筆看過一次，就有答案。要先排序的話，光是排，就至少要把每一筆都看過，排完還要再找。如果同一批資料要找很多次，先排好才划算。",
+    "rows": [
+     {
+      "line": "1",
+      "claim": "一百萬筆資料裡找一筆，最多看 20 筆就夠？",
+      "where": "本站自己跑程式",
+      "result": "正確",
+      "note": "1,000,000 筆由小到大的資料，每一筆都找一次，最多看 20 筆；找不存在的也是 20 筆。"
+     },
+     {
+      "line": "2",
+      "claim": "這叫二分搜尋：先看正中間那一筆。",
+      "where": "NIST 辭典，定義",
+      "result": "正確",
+      "note": "原文：Search a sorted array by repeatedly dividing the search interval in half."
+     },
+     {
+      "line": "3",
+      "claim": "要找的比它大，就丟掉前面一半；比它小，就丟掉後面一半。",
+      "where": "NIST 辭典，定義",
+      "result": "正確",
+      "note": "原文：If the value of the search key is less than the item in the middle of the interval, narrow the interval to the lower half. Otherwise narrow it to the upper half."
+     },
+     {
+      "line": "4",
+      "claim": "但它不是什麼資料都能用。",
+      "where": "NIST 辭典，定義第一句",
+      "result": "正確",
+      "note": "定義一開始就限定 a sorted array，也就是排好的陣列。"
+     },
+     {
+      "line": "5",
+      "claim": "試試這七張牌：7、2、9、4、1、8、3，我們要找 7。",
+      "where": "本站自己編的",
+      "result": "例子",
+      "note": ""
+     },
+     {
+      "line": "6",
+      "claim": "正中間是 4，7 比較大，所以往右邊找。",
+      "where": "本站自己跑程式",
+      "result": "正確",
+      "note": "七張的正中間是第 4 張，數字是 4。程式接著只看 1、8、3。"
+     },
+     {
+      "line": "7",
+      "claim": "可是 7 在最左邊，這樣永遠找不到。",
+      "where": "本站自己跑程式",
+      "result": "正確",
+      "note": "用這七張牌找 7，程式回傳「找不到」。"
+     },
+     {
+      "line": "8",
+      "claim": "所以前提是，資料要先由小到大排好。",
+      "where": "NIST 辭典，定義第一句",
+      "result": "正確",
+      "note": "由大到小也可以，但丟的方向要反過來。影片只講由小到大。"
+     },
+     {
+      "line": "9",
+      "claim": "如果資料沒排，你又只找一次，要先排序，還是一筆一筆看？",
+      "where": "影片的提問",
+      "result": "提問",
+      "note": "我們的答案寫在「影片最後的問題」。"
+     },
+     {
+      "line": "補充",
+      "claim": "十億筆資料，最多看 30 筆。",
+      "where": "本站自己算",
+      "result": "新增",
+      "note": "2 的 30 次方是 1,073,741,824，比十億大；2 的 29 次方是 536,870,912，比十億小。"
+     },
+     {
+      "line": "補充",
+      "claim": "資料沒排、只找一次，一筆一筆看就好。",
+      "where": "本站的推論",
+      "result": "推論",
+      "note": "排序至少要把每一筆都看過，之後還要再找。"
+     }
+    ],
+    "sources": [
+     {
+      "title": "美國國家標準技術研究院（NIST）演算法辭典：binary search",
+      "url": "https://xlinux.nist.gov/dads/HTML/binarySearch.html",
+      "note": "讀了整頁。"
+     }
+    ],
+    "read": "NIST 辭典那一頁全文；數字和例子自己寫程式跑過（Python 3.13）"
+   },
+   "en": {
+    "name": "Binary search",
+    "title": "One million items, and you only look at 20?",
+    "summary": "Each look throws away half of what is left, so it is fast. But the data must be sorted first, or you may throw away the answer too.",
+    "body": [
+     "Each time binary search looks at one item, it throws away half of what is left. With one million items, only one is left by the 20th look. With one billion items, you need 30 looks at most. That is a thousand times more data, but only 10 more looks.",
+     "You can throw away half because the data is in order. If the data goes from small to large and the middle number is smaller than your target, every number before it is smaller too. You can drop them all without looking. If the data is not sorted, nothing promises this. That is how the 7 in the video got lost.",
+     "Data sorted from large to small also works. You just throw away the opposite half."
+    ],
+    "codeH": "Try it yourself",
+    "codeIntro": "This Python code looks for 7. The first search uses the seven unsorted cards from the video. The second uses the same seven cards, sorted.",
+    "code": {
+     "src": "def search(cards, target):\n    low, high = 0, len(cards) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        print(\"look at\", cards[mid])\n        if cards[mid] == target:\n            return \"found\"\n        if cards[mid] < target:\n            # drop the first half\n            low = mid + 1\n        else:\n            # drop the second half\n            high = mid - 1\n    return \"not found\"\n\nprint(search([7, 2, 9, 4, 1, 8, 3], 7))\nprint(search([1, 2, 3, 4, 7, 8, 9], 7))",
+     "out": "look at 4\nlook at 8\nlook at 1\nnot found\nlook at 4\nlook at 8\nlook at 7\nfound"
+    },
+    "codeNote": "In the unsorted search, the program looks at 4, 8 and 1, then stops. It never sees the 7.",
+    "q": "If the data is not sorted and you only search once, should you sort it first, or check the items one by one?",
+    "a": "Check them one by one. You look at each item once at most, and you have your answer. If you sort first, sorting alone must look at every item at least once, and then you still have to search. Sorting first pays off when you will search the same data many times.",
+    "rows": [
+     {
+      "line": "1",
+      "claim": "Can you find one item among a million by looking at 20 at most?",
+      "where": "Our own program",
+      "result": "正確",
+      "note": "We searched for every item in a sorted list of 1,000,000. The most looks needed was 20. Searching for a missing item also took 20 at most."
+     },
+     {
+      "line": "2",
+      "claim": "This is called binary search: look at the middle item first.",
+      "where": "NIST dictionary, definition",
+      "result": "正確",
+      "note": "“Search a sorted array by repeatedly dividing the search interval in half.”"
+     },
+     {
+      "line": "3",
+      "claim": "If your target is larger, throw away the first half. If it is smaller, throw away the second half.",
+      "where": "NIST dictionary, definition",
+      "result": "正確",
+      "note": "“If the value of the search key is less than the item in the middle of the interval, narrow the interval to the lower half. Otherwise narrow it to the upper half.”"
+     },
+     {
+      "line": "4",
+      "claim": "But it does not work on every kind of data.",
+      "where": "NIST dictionary, first line of the definition",
+      "result": "正確",
+      "note": "The definition starts with “a sorted array”."
+     },
+     {
+      "line": "5",
+      "claim": "Try these seven cards: 7, 2, 9, 4, 1, 8, 3. We want to find 7.",
+      "where": "Our own example",
+      "result": "例子",
+      "note": ""
+     },
+     {
+      "line": "6",
+      "claim": "The middle card is 4. 7 is larger, so we go right.",
+      "where": "Our own program",
+      "result": "正確",
+      "note": "The middle of seven cards is the 4th one, which is 4. The program then looks only at 1, 8 and 3."
+     },
+     {
+      "line": "7",
+      "claim": "But the 7 is at the far left, so we will never find it.",
+      "where": "Our own program",
+      "result": "正確",
+      "note": "Searching these seven cards for 7 returns “not found”."
+     },
+     {
+      "line": "8",
+      "claim": "So the rule is: sort the data from small to large first.",
+      "where": "NIST dictionary, first line of the definition",
+      "result": "正確",
+      "note": "Large to small also works if you throw away the opposite half. The video only covers small to large."
+     },
+     {
+      "line": "9",
+      "claim": "If the data is not sorted and you only search once, should you sort it first, or check one by one?",
+      "where": "A question to viewers",
+      "result": "提問",
+      "note": "Our answer is under “The question at the end of the video”."
+     },
+     {
+      "line": "Extra",
+      "claim": "One billion items take 30 looks at most.",
+      "where": "Our own calculation",
+      "result": "新增",
+      "note": "2 to the power of 30 is 1,073,741,824, which is more than a billion. 2 to the power of 29 is 536,870,912, which is less."
+     },
+     {
+      "line": "Extra",
+      "claim": "For one search in unsorted data, just check one by one.",
+      "where": "Our reasoning",
+      "result": "推論",
+      "note": "Sorting must look at every item at least once, and then you still have to search."
+     }
+    ],
+    "sources": [
+     {
+      "title": "NIST Dictionary of Algorithms and Data Structures: binary search",
+      "url": "https://xlinux.nist.gov/dads/HTML/binarySearch.html",
+      "note": "We read the whole page."
+     }
+    ],
+    "read": "the whole NIST page; we ran the numbers and examples ourselves (Python 3.13)"
+   }
+  },
+  {
+   "id": "incognito",
+   "checked_on": "2026-12-29",
+   "video": {
+    "status": "未上傳",
+    "style": "迷因大字"
+   },
+   "zh": {
+    "name": "無痕模式",
+    "title": "開無痕模式，學校就看不到你逛什麼？",
+    "summary": "它只管這台裝置不留紀錄。學校、網站和電信業者，還是可能看得到你的活動。",
+    "body": [
+     "無痕模式管的是「這台裝置留下什麼」。把無痕視窗全部關掉以後，Chrome 不會留下你逛過哪些網站，Cookie 和網站資料也會清掉。但是你下載的檔案和加入的書籤，會留下來。",
+     "它管不到「別人看到什麼」。你逛的網站，還有管理網路的單位，像是學校、公司、電信業者，都可能看得到你的活動。",
+     "很多人高估了它。2018 年有一篇研究找了 460 位美國網路受試者，先請每個人仔細讀一段瀏覽器對這個模式的說明，再問 20 個情境。做題時可以隨時回去看說明，還是有很多人答錯。",
+     "研究測了 12 段真的瀏覽器說明，其中 10 段的效果，和研究者故意寫得很模糊的說明沒有明顯差別。比較好的是電腦版 Chrome 的兩個版本，20 題平均多對 1 題。"
+    ],
+    "chart": {
+     "title": "460 人裡，有多少人誤以為無痕模式做得到這些事",
+     "unit": "%",
+     "max": 100,
+     "note": "Wu 等人的簡報，第 17 和 19 張。受試者是美國的網路受試者，不是臺灣學生；瀏覽器說明是研究當時的版本。",
+     "groups": [
+      {
+       "label": "",
+       "bars": [
+        {
+         "label": "登入帳號再搜尋，不會和帳號連在一起",
+         "value": 56.3
+        },
+        {
+         "label": "別人估不出你的位置",
+         "value": 40.2
+        },
+        {
+         "label": "雇主追蹤不到你",
+         "value": 37.0
+        },
+        {
+         "label": "別人拿不到你的 IP 位址",
+         "value": 25.2
+        },
+        {
+         "label": "政府追蹤不到你",
+         "value": 22.6
+        },
+        {
+         "label": "電信業者追蹤不到你",
+         "value": 22.0
+        }
+       ]
+      }
+     ]
+    },
+    "q": "用完學校的電腦，除了關視窗，你還會做什麼？",
+    "a": "保險起見，先登出你登入過的帳號，再把下載的檔案刪掉，最後關掉每一個無痕視窗。只要還有一個沒關，這次的無痕就還沒結束。",
+    "rows": [
+     {
+      "line": "1",
+      "claim": "開了無痕模式，學校就看不到你逛什麼網站嗎？",
+      "where": "影片的提問",
+      "result": "提問",
+      "note": ""
+     },
+     {
+      "line": "2",
+      "claim": "不對，學校還是可能看得到。",
+      "where": "Chrome 說明，第一節最後一段",
+      "result": "正確",
+      "note": "原文：您造訪的網站 (包括 Google 網站) 和管理所用網路的機構 (例如學校、雇主或網際網路服務供應商)，可能有權觀察您在無痕模式下的活動。"
+     },
+     {
+      "line": "3",
+      "claim": "無痕模式只管這台裝置：視窗全關掉，就不會留下你逛過哪些網站。",
+      "where": "Chrome 說明，第一節",
+      "result": "正確",
+      "note": "原文：無痕模式工作階段結束後，Chrome 不會保留網站資料或您造訪的網站記錄。要關掉所有無痕視窗才算結束。"
+     },
+     {
+      "line": "4",
+      "claim": "可是你去過的網站和電信業者，都可能看得到你的活動。",
+      "where": "Chrome 說明，第一節最後一段",
+      "result": "正確",
+      "note": "和第 2 句同一段。影片把「網際網路服務供應商」說成電信業者。"
+     },
+     {
+      "line": "5",
+      "claim": "下載的檔案，也會留在裝置上。",
+      "where": "Chrome 說明，第一節",
+      "result": "正確",
+      "note": "原文：下載的檔案會保留在裝置上，直到您刪除為止。"
+     },
+     {
+      "line": "6",
+      "claim": "2018 年有個 460 人的實驗，超過一半以為，登入 Google 再用無痕搜尋，不會記到自己名下。",
+      "where": "Wu 等人的簡報，第 10、17、44 張",
+      "result": "正確",
+      "note": "56.3%，259 人。受試者是美國的網路受試者。"
+     },
+     {
+      "line": "7",
+      "claim": "其實一登入，Google 就知道是你。",
+      "where": "Wu 等人的簡報，第 17 張",
+      "result": "正確",
+      "note": "簡報把「登入時搜尋不會和帳號連在一起」列為錯誤的想法。影片用的是白話說法。"
+     },
+     {
+      "line": "8",
+      "claim": "用完學校的電腦，除了關視窗，你還會做什麼？",
+      "where": "影片的提問",
+      "result": "提問",
+      "note": "我們的答案寫在「影片最後的問題」。"
+     },
+     {
+      "line": "補充",
+      "claim": "關掉以後，Cookie 和網站資料會清掉；下載的檔案和書籤會留下來。",
+      "where": "Chrome 說明，第一節",
+      "result": "新增",
+      "note": "說明頁分開列出這兩項。"
+     },
+     {
+      "line": "補充",
+      "claim": "每個人先讀一段瀏覽器說明，再答 20 個情境，可以隨時回去看。",
+      "where": "Wu 等人的簡報，第 10、13 張",
+      "result": "新增",
+      "note": "12 段來自真的瀏覽器，1 段是對照用的模糊說明。"
+     },
+     {
+      "line": "補充",
+      "claim": "40.2%、37.0%、25.2%、22.6%、22.0%（圖表的其他數字）",
+      "where": "Wu 等人的簡報，第 17、19 張",
+      "result": "新增",
+      "note": "依序是位置、雇主、IP 位址、政府、電信業者。"
+     },
+     {
+      "line": "補充",
+      "claim": "12 段裡有 10 段和模糊說明沒有明顯差別；電腦版 Chrome 兩個版本，20 題平均多對 1 題。",
+      "where": "Wu 等人的簡報，第 21、22 張",
+      "result": "新增",
+      "note": "對照組平均答對 10.4 題。"
+     },
+     {
+      "line": "補充",
+      "claim": "先登出、刪掉下載的檔案，再關掉每一個無痕視窗。",
+      "where": "Chrome 說明＋本站的建議",
+      "result": "推論",
+      "note": "「下載的檔案會留下」和「全部關掉才算結束」出自說明；先登出是本站的建議。"
+     }
+    ],
+    "sources": [
+     {
+      "title": "Google Chrome 說明：以無痕模式瀏覽",
+      "url": "https://support.google.com/chrome/answer/95464?hl=zh-Hant",
+      "note": "讀了整頁。其他瀏覽器的做法可能不一樣。"
+     },
+     {
+      "title": "Wu 等人（2018），Your Secrets Are Safe，作者簡報和講者稿",
+      "url": "https://docs.google.com/presentation/d/1YhrJK6DC_NemwzWcmvV_EtdM__j44e4zNWz8LclIrAc/htmlpresent",
+      "note": "讀了第 1 到 27 張和第 44 張。論文本文在 ACM 網站，這次沒有讀到，數字以作者的簡報為準。"
+     }
+    ],
+    "read": "Chrome 說明全頁；作者簡報第 1 到 27 張和第 44 張。論文本文沒有讀到"
+   },
+   "en": {
+    "name": "Incognito mode",
+    "title": "Does incognito mode hide what you browse from your school?",
+    "summary": "It only stops your own device from keeping a record. Your school, the websites and the internet provider may still see your activity.",
+    "body": [
+     "Incognito mode controls what stays on this device. After you close every incognito window, Chrome does not keep a record of the sites you visited. It also clears cookies and site data. But the files you download and the bookmarks you save will stay.",
+     "It does not control what other people can see. The websites you visit may still see your activity. So may whoever runs the network: your school, a company or the internet provider.",
+     "Many people expect too much from it. In a 2018 study, 460 people in the US took an online survey. Each person first read a browser’s explanation of this mode, then answered questions about 20 situations. They could go back to the explanation at any time. Many still got the answers wrong.",
+     "The study tested 12 explanations from real browsers. Ten of them were not clearly better than a vague text that the researchers wrote on purpose. Two versions of desktop Chrome did better: on average, people got one more question right out of 20."
+    ],
+    "chart": {
+     "title": "Out of 460 people, how many wrongly believed incognito mode does this",
+     "unit": "%",
+     "max": 100,
+     "note": "Slides by Wu and others, slides 17 and 19. The people were online survey takers in the US, not students in Taiwan. The browser explanations are the versions used at that time.",
+     "groups": [
+      {
+       "label": "",
+       "bars": [
+        {
+         "label": "Searches are not linked to your account, even if you are logged in",
+         "value": 56.3
+        },
+        {
+         "label": "Nobody can estimate your location",
+         "value": 40.2
+        },
+        {
+         "label": "Your employer cannot track you",
+         "value": 37.0
+        },
+        {
+         "label": "Nobody can collect your IP address",
+         "value": 25.2
+        },
+        {
+         "label": "The government cannot track you",
+         "value": 22.6
+        },
+        {
+         "label": "Your internet provider cannot track you",
+         "value": 22.0
+        }
+       ]
+      }
+     ]
+    },
+    "q": "After using a school computer, what else would you do besides closing the window?",
+    "a": "To be safe, log out of your accounts, delete the files you downloaded, and then close every incognito window. If even one is still open, the session has not ended.",
+    "rows": [
+     {
+      "line": "1",
+      "claim": "If you turn on incognito mode, is your browsing hidden from your school?",
+      "where": "A question to viewers",
+      "result": "提問",
+      "note": ""
+     },
+     {
+      "line": "2",
+      "claim": "No. Your school may still see it.",
+      "where": "Chrome Help, first section, last paragraph",
+      "result": "正確",
+      "note": "“Websites you visit, including Google sites, and organizations that manage your network, like your school, employer, or internet service provider, may be able to observe your activity in Incognito.”"
+     },
+     {
+      "line": "3",
+      "claim": "Incognito mode only covers this device: close all the windows, and it keeps no record of the sites you visited.",
+      "where": "Chrome Help, first section",
+      "result": "正確",
+      "note": "“After your Incognito session ends, Chrome doesn't retain site data or a record of the sites you visited.” The session ends when you close all incognito windows."
+     },
+     {
+      "line": "4",
+      "claim": "But the websites you visit and the internet provider may see your activity.",
+      "where": "Chrome Help, first section, last paragraph",
+      "result": "正確",
+      "note": "Same paragraph as line 2."
+     },
+     {
+      "line": "5",
+      "claim": "Files you download also stay on the device.",
+      "where": "Chrome Help, first section",
+      "result": "正確",
+      "note": "“Files that you download will remain on your device until you delete them.”"
+     },
+     {
+      "line": "6",
+      "claim": "In a 2018 study of 460 people, more than half believed that a private search made while logged in to Google would not be linked to them.",
+      "where": "Slides by Wu and others, slides 10, 17 and 44",
+      "result": "正確",
+      "note": "56.3%, or 259 people. They were online survey takers in the US."
+     },
+     {
+      "line": "7",
+      "claim": "In fact, once you log in, Google knows it is you.",
+      "where": "Slides by Wu and others, slide 17",
+      "result": "正確",
+      "note": "The slide lists “searches could not be associated (while logged in)” as a wrong belief. The video says this in everyday words."
+     },
+     {
+      "line": "8",
+      "claim": "After using a school computer, what else would you do besides closing the window?",
+      "where": "A question to viewers",
+      "result": "提問",
+      "note": "Our answer is under “The question at the end of the video”."
+     },
+     {
+      "line": "Extra",
+      "claim": "Cookies and site data are cleared when you close it. Downloaded files and bookmarks stay.",
+      "where": "Chrome Help, first section",
+      "result": "新增",
+      "note": "The help page lists these two points separately."
+     },
+     {
+      "line": "Extra",
+      "claim": "Each person read one explanation, answered questions about 20 situations, and could go back to the text.",
+      "where": "Slides by Wu and others, slides 10 and 13",
+      "result": "新增",
+      "note": "12 explanations came from real browsers. One was a vague text used for comparison."
+     },
+     {
+      "line": "Extra",
+      "claim": "40.2%, 37.0%, 25.2%, 22.6% and 22.0% (the other numbers in the chart)",
+      "where": "Slides by Wu and others, slides 17 and 19",
+      "result": "新增",
+      "note": "In order: location, employer, IP address, government, internet provider."
+     },
+     {
+      "line": "Extra",
+      "claim": "Ten of the 12 explanations were not clearly different from the vague text. With two versions of desktop Chrome, people got one more question right out of 20.",
+      "where": "Slides by Wu and others, slides 21 and 22",
+      "result": "新增",
+      "note": "People who read the vague text got 10.4 questions right on average."
+     },
+     {
+      "line": "Extra",
+      "claim": "Log out, delete your downloads, then close every incognito window.",
+      "where": "Chrome Help, plus our advice",
+      "result": "推論",
+      "note": "The help page says downloads stay and all windows must be closed. Logging out first is our advice."
+     }
+    ],
+    "sources": [
+     {
+      "title": "Google Chrome Help: Browse in Incognito mode",
+      "url": "https://support.google.com/chrome/answer/95464?hl=en",
+      "note": "We read the whole page. Other browsers may work differently."
+     },
+     {
+      "title": "Wu and others (2018), Your Secrets Are Safe: the authors’ slides and speaker notes",
+      "url": "https://docs.google.com/presentation/d/1YhrJK6DC_NemwzWcmvV_EtdM__j44e4zNWz8LclIrAc/htmlpresent",
+      "note": "We read slides 1 to 27 and slide 44. We could not read the paper itself, which is on the ACM website, so the numbers come from the authors’ slides."
+     }
+    ],
+    "read": "the whole Chrome Help page; slides 1 to 27 and slide 44. We did not read the paper itself"
+   }
+  }
+ ]
+}

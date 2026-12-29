@@ -91,6 +91,7 @@ const p = (x: string) => path(lang, x);
         <a class="brand" href={p('/')}>{T.brand[0]} <span>{T.brand[1]}</span></a>
         <nav class="site" aria-label={T.navLabel}>
           <a href={p('/')}>{T.nav.latest}</a>
+          <a href={p('/terms/')}>{T.nav.terms}</a>
           <a href={p('/tags/')}>{T.nav.tags}</a>
           <a href={p('/search/')}>{T.nav.search}</a>
           <a href={p('/about/')}>{T.nav.about}</a>
