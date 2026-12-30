@@ -20,7 +20,7 @@ const all = groups.flatMap((g) => g.bars.map((b) => ({ ...b, group: g.label })))
 const top = max ?? Math.max(...all.map((b) => b.value)) * 1.1;
 // 英文單位遇到 1 要用單數（1 day，不是 1 days）
 const singular: Record<string, string> = {
-  days: 'day', papers: 'paper', goals: 'goal', points: 'point', minutes: 'minute', seconds: 'second', findings: 'finding', people: 'person',
+  days: 'day', papers: 'paper', goals: 'goal', points: 'point', minutes: 'minute', seconds: 'second', findings: 'finding', people: 'person', months: 'month',
 };
 const unitOf = (v: number) => (lang === 'en' && v === 1 ? singular[unit] ?? unit : unit);
 // 保留原始資料的小數位數（最多兩位），0.33 不會被四捨五入成 0.3；
