@@ -6,8 +6,10 @@ summary: "微軟 12 月 23 日公布報告：數百台攻擊者的伺服器忘�
 tags: ["AI 代理", "資安", "AI 幻覺"]
 draft: false
 video:
-  status: 未上傳
+  youtube_id: "4_beAu1xaEg"
+  status: 公開
   style: "迷因大字"
+  checked_on: "2026-12-31"
 primary:
   title: "Behind the prompts: What agentic attackers’ own conversations reveal"
   authors: "Microsoft Security Research、Microsoft Threat Intelligence"
