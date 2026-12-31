@@ -6,8 +6,10 @@ summary: "會被刪除的是「只連結 Facebook，而且沒設定電話號碼�
 tags: ["LINE", "帳號安全", "防詐騙"]
 draft: false
 video:
-  status: 製作中
+  youtube_id: "2nbXm9KcJ18"
+  status: 公開
   style: "迷因大字"
+  checked_on: "2026-12-31"
 primary:
   title: "【重要通知】將刪除僅連動FB且未設定電話的LINE帳號"
   authors: "LINE 台灣官方 BLOG"
