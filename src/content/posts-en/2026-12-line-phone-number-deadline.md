@@ -23,7 +23,7 @@ sources:
 verification:
   checked_on: "2026-12-31"
   reviewed_by: Lin
-  method: "On the evening of December 31, we opened four official LINE pages in a browser and checked each sentence against them. The quotes in the table are our English translations of the Chinese pages. The English menu names come from LINE's English help pages."
+  method: "On the evening of December 31, we opened four official LINE pages in a browser and checked each sentence against them. The quotes in the table are our English translations of the Chinese pages. The English menu names come from LINE's English help pages, and we matched the ones in the three steps to Mr. Lin's screenshots."
   read: "We read all of the notice, the page on the end of Facebook login, and the page on phone numbers. On the page about missing codes, we read the main text and opened only the three folded sections that matter here. We did not test this with a real account that is linked only to Facebook."
   rows:
     - { line: "Read this first", claim: "It affects accounts linked only to Facebook that also have no phone number", where: "Official notice, key reminder", result: "正確", note: "linked only to Facebook, and has not set a phone number" }
@@ -52,7 +52,7 @@ verification:
     - { line: "Why is LINE doing this?", claim: "LINE suggests setting a phone number, an email address and a password, plus at least one of Apple or Google", where: "Official notice, suggested settings", result: "正確" }
   notes:
     - "People often say that every LINE account without a phone will be shut down. That is too broad. An account has to meet both conditions."
-    - "The screenshots are from Mr. Lin's own phone, in Chinese. His name, phone number, email and photo are covered."
+    - "The screenshots are from Mr. Lin's own phone, set to English; the Chinese article uses his Chinese screenshots. His name, phone number, email and photo are covered."
 ai_roles:
   - { task: "Finding sources, reading the official pages, writing the article and the fact-check table, translating into English", by: "AI (Claude)" }
   - { task: "Choosing the topic, the first round of checking, taking the screenshots", by: "Mr. Lin" }
@@ -72,21 +72,21 @@ ai_roles:
 
 ## Check in three steps
 
-These pictures are from an iPhone set to Chinese. Other phones may look a little different. Use the phone where you normally use LINE.
+These pictures are from an iPhone set to English. Other phones may look a little different. Use the phone where you normally use LINE.
 
-### Step 1: On Home, tap the gear at the top right
+### Step 1: On Home, tap the gear icon at the top right
 
-Tap **Home** at the bottom left. Then tap the gear at the top right to open **Settings**.
+Tap **Home** at the bottom left. Then tap the gear icon at the top right to open **Settings**.
 
-<figure style="margin:16px 0"><img src="/images/2026-12-line-phone-number-deadline/step1-home.png" width="900" height="670" loading="lazy" alt="LINE home screen with a red box around the gear at the top right" style="display:block;width:100%;max-width:440px;height:auto;border:1px solid var(--rule)"><figcaption class="muted">The gear is at the top right of the Home screen.</figcaption></figure>
+<figure style="margin:16px 0"><img src="/images/2026-12-line-phone-number-deadline/en-step1-home.png" width="900" height="608" loading="lazy" alt="LINE home screen with a red box around the gear icon at the top right" style="display:block;width:100%;max-width:440px;height:auto;border:1px solid var(--rule)"><figcaption class="muted">The gear icon is at the top right of the Home screen.</figcaption></figure>
 
 ### Step 2: Tap Account
 
-<figure style="margin:16px 0"><img src="/images/2026-12-line-phone-number-deadline/step2-settings.png" width="900" height="903" loading="lazy" alt="LINE settings screen with a red box around Account" style="display:block;width:100%;max-width:440px;height:auto;border:1px solid var(--rule)"><figcaption class="muted">In Chinese, Account is 我的帳號.</figcaption></figure>
+<figure style="margin:16px 0"><img src="/images/2026-12-line-phone-number-deadline/en-step2-settings.png" width="900" height="1007" loading="lazy" alt="LINE settings screen with a red box around Account" style="display:block;width:100%;max-width:440px;height:auto;border:1px solid var(--rule)"><figcaption class="muted">Account is the first item under Personal info. In Chinese, it is 我的帳號.</figcaption></figure>
 
 ### Step 3: Look at Phone number
 
-<figure style="margin:16px 0"><img src="/images/2026-12-line-phone-number-deadline/step3-phone-number.png" width="900" height="948" loading="lazy" alt="LINE account screen with a red box around Phone number; the number is covered" style="display:block;width:100%;max-width:440px;height:auto;border:1px solid var(--rule)"><figcaption class="muted">In Chinese, Phone number is 電話號碼. The gray block covers a real number, so this account is already set.</figcaption></figure>
+<figure style="margin:16px 0"><img src="/images/2026-12-line-phone-number-deadline/en-step3-phone-number.png" width="900" height="1011" loading="lazy" alt="LINE account screen with a red box around Phone number; the number is covered" style="display:block;width:100%;max-width:440px;height:auto;border:1px solid var(--rule)"><figcaption class="muted">The gray block covers a real number, so this account is already set. The Link buttons for Apple and Google are lower on the same screen. In Chinese, Phone number is 電話號碼.</figcaption></figure>
 
 - **You see a number:** this deletion does not affect you. Check that it is a number you still use.
 - **It is empty:** no number is set. Go to the next section now.
@@ -109,7 +109,7 @@ Tap **Home** at the bottom left. Then tap the gear at the top right to open **Se
 LINE added this on December 28. If you have trouble adding a number, link an Apple or Google account **before the same deadline**, and your LINE account will not be deleted.
 
 1. In **Account**, find **Apple** and **Google**.
-2. Choose an account that you use yourself. Tap **Link** and follow the screen.
+2. Choose an account that you use yourself. Tap **Link** on the right and follow the screen.
 3. Later, when the problem is solved, come back and add your phone number.
 
 The [Help Center](https://help.line.me/line/smartphone?contentId=200003337&lang=zh-Hant) gives the same advice to people who have no phone number.
