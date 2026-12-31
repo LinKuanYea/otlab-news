@@ -6,8 +6,10 @@ summary: "數發部資安署 12 月 29 日提醒，LINE 上有人傳偽裝成稅
 tags: ["LINE", "木馬程式", "防詐騙", "帳號安全"]
 draft: false
 video:
-  status: 未上傳
+  youtube_id: "CDGoUAhlzYM"
+  status: 公開
   style: "白板手繪"
+  checked_on: "2026-12-31"
 primary:
   title: "防範 LINE 流傳不明壓縮檔內藏惡意程式 資安署提出 3 項防護建議提醒民眾提高警覺"
   authors: "數位發展部資通安全署"
