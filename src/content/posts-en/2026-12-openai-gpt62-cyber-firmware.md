@@ -42,6 +42,11 @@ sources:
     kind: "新聞"
     license: "Not confirmed; we only cite what it says"
     note: "A live demo two weeks before the launch (a travel router)."
+  - title: "OpenAI: GPT-6.2 Cyber model page (no date)"
+    url: "https://developers.openai.com/api/docs/models/gpt-6.2-cyber"
+    kind: "官方"
+    license: "Not confirmed; we only cite its numbers"
+    note: "Price and who can use it. Checked December 31 by reading a stored copy with a web reading tool, and compared with OpenAI's pricing page."
 verification:
   checked_on: "2026-12-24"
   reviewed_by: Lin
@@ -69,7 +74,8 @@ verification:
     - { line: "Who can use it", claim: "Checks on identity and purpose, phishing-resistant multi-factor login, a physical FIDO2 key for individuals; requests about industrial controls, essential services and election systems are detected", where: "System card, Safeguards", result: "新增" }
     - { line: "Who can use it", claim: "The system card rates the cyber ability 'Critical', the top level, and says more ability raises the consequences of misuse", where: "System card: rating; 'raises the consequences of misuse'", result: "新增" }
     - { line: "Who can use it", claim: "Outside tester Irregular: 2 of its 18 hardest challenges solved (GPT-6.2 Astra: 0)", where: "System card, External", result: "新增" }
-    - { line: "Things to watch", claim: "No price or compute published; no word on what tests the patched firmware went through", where: "The New Stack", result: "正確" }
+    - { line: "Things to watch", claim: "No price or compute published; no word on what tests the patched firmware went through", where: "The New Stack", result: "正確", note: "This was true when the report came out on December 21. A price was listed later; see the next row." }
+    - { line: "Things to watch", claim: "The model page later listed a price: $40 per million input tokens and $200 per million output tokens; approval is still needed", where: "OpenAI model page: 'Your API organization needs Daybreak Red and approval for GPT-6.2 Cyber.'; OpenAI pricing page", result: "新增", note: "This is the price for requests with up to 272,000 input tokens. Above that, it is $80 for input and $300 for output." }
     - { line: "Things to watch", claim: "The New Stack's owner is an investor in OpenAI", where: "End of The New Stack article", result: "新增" }
     - { line: "Why it matters to us", claim: "Turn on router auto-updates and change default passwords; practice hacking only on your own devices or practice platforms", where: "—", result: "觀點" }
   notes:
@@ -89,6 +95,12 @@ quiz:
     answer: true
     row: "The model can analyze compiled programs and firmware without source code, patch them, and test on devices or emulators"
     explain: "It works directly on compiled programs and firmware. Then it patches them and tests the patch on a device or an emulator."
+corrections:
+  - date: "2026-12-31"
+    kind: "補充"
+    where: "Things to watch when reading this news, point 3"
+    what: "The article cites The New Stack's December 21 report, which says OpenAI did not publish a price. OpenAI's model page later listed one, so we added it to this point."
+    found: "We re-checked the sources before uploading the video."
 ai_roles:
   - { task: "Choosing the topic, finding sources, reading the announcement, system card and news, writing the Chinese and English drafts", by: "AI（Claude）" }
   - { task: "Matching each claim to exact sentences, writing the check table, running the Python example", by: "AI（Claude）" }
@@ -196,7 +208,7 @@ OpenAI tells software makers to "scan what you ship." Before releasing a securit
 
 - OpenAI ran and published all the scores itself. There is no peer review, and no outside group re-ran the main results.
 - Some numbers differ between the two official documents or between reports, such as the older model's scores. We give both.
-- The New Stack points out that OpenAI did not publish a price or how much computing power it used. It also did not say what tests the changed router firmware went through before it could be trusted in a real product. The New Stack's owner is also an investor in OpenAI.
+- The New Stack points out that OpenAI did not publish a price or how much computing power it used. It also did not say what tests the changed router firmware went through before it could be trusted in a real product. Added December 31: OpenAI's model page now lists a price: $40 per million input tokens and $200 per million output tokens. You still need approval to use the model. The New Stack's owner is also an investor in OpenAI.
 - This site is written with help from Claude, made by Anthropic, which competes with OpenAI. Chart 1 also compares an Anthropic model.
 
 ## Our view: one key, two doors

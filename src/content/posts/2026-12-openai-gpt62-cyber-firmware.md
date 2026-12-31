@@ -45,6 +45,11 @@ sources:
     kind: "新聞"
     license: "未確認；只引用說法"
     note: "發表前兩週的現場示範（旅行路由器）。"
+  - title: "OpenAI：GPT-6.2 Cyber 模型頁（沒寫日期）"
+    url: "https://developers.openai.com/api/docs/models/gpt-6.2-cyber"
+    kind: "官方"
+    license: "未確認；只引用數字"
+    note: "價格與使用資格。12 月 31 日查，用網頁擷取工具讀存檔，並對照 OpenAI 的價格頁。"
 verification:
   checked_on: "2026-12-24"
   reviewed_by: 林老師
@@ -72,7 +77,8 @@ verification:
     - { line: "誰能用、怎麼防", claim: "審核身分與用途、防釣魚多因素驗證、個人要實體 FIDO2 金鑰；偵測涉及工業控制、基礎服務、選舉系統的請求", where: "系統卡 Safeguards", result: "新增" }
     - { line: "誰能用、怎麼防", claim: "系統卡把資安能力列為最高的 Critical 等級，並寫能力提高也提高濫用的後果", where: "系統卡：分級；「raises the consequences of misuse」", result: "新增" }
     - { line: "誰能用、怎麼防", claim: "外部單位 Irregular：最難的 18 題解 2 題（GPT-6.2 Astra 0 題）", where: "系統卡 External", result: "新增" }
-    - { line: "讀這則新聞要注意的地方", claim: "沒公布價格、運算量；沒說修改後的韌體做了哪些測試", where: "The New Stack", result: "正確" }
+    - { line: "讀這則新聞要注意的地方", claim: "沒公布價格、運算量；沒說修改後的韌體做了哪些測試", where: "The New Stack", result: "正確", note: "這是 12 月 21 日報導時的情況。價格後來有了，見下一列。" }
+    - { line: "讀這則新聞要注意的地方", claim: "模型頁後來列出價格：每 100 萬個輸入 token 40 美元、輸出 token 200 美元，要通過審核才能用", where: "OpenAI 模型頁：「Your API organization needs Daybreak Red and approval for GPT-6.2 Cyber.」；OpenAI 價格頁", result: "新增", note: "這是單次輸入 27.2 萬個 token 以內的價格；超過的話，輸入 80 美元、輸出 300 美元。" }
     - { line: "讀這則新聞要注意的地方", claim: "The New Stack 的母公司投資 OpenAI", where: "The New Stack 文末", result: "新增" }
     - { line: "跟我們有什麼關係", claim: "家裡路由器開自動更新、改預設密碼；學資安只在自己的設備或練習平台", where: "—", result: "觀點" }
   notes:
@@ -92,6 +98,12 @@ quiz:
     answer: true
     row: "模型能分析編譯好的程式和韌體，不需要原始碼，直接修補並在裝置或模擬器上測試"
     explain: "它直接分析已經編譯好的程式和韌體，修補之後再到裝置或模擬器上測試。"
+corrections:
+  - date: "2026-12-31"
+    kind: "補充"
+    where: "讀這則新聞要注意的地方，第 3 點"
+    what: "文章引用 The New Stack 12 月 21 日的報導，說 OpenAI 沒公布價格。OpenAI 的模型頁後來列出價格，我們在這一點補上。"
+    found: "影片上傳前重查來源時發現。"
 ai_roles:
   - { task: "選題、找來源、讀發表文、系統卡與報導、寫中英文草稿", by: "AI（Claude）" }
   - { task: "逐項對照原句、寫查證表、自己跑 Python 示範", by: "AI（Claude）" }
@@ -199,7 +211,7 @@ OpenAI 還建議軟體公司「掃描你要出貨的東西」：發布修補前�
 
 - 所有分數都是 OpenAI 自己跑、自己公布的，沒有同儕審查，也沒有外部單位重測主要成績。
 - 有些數字兩份官方文件或報導不一致，例如前一代模型的分數，文中都並列。
-- The New Stack 指出：OpenAI 沒公布價格、用了多少運算，也沒說修改過的路由器韌體做了哪些測試，確定可以放到真正的產品上。The New Stack 的母公司也投資 OpenAI。
+- The New Stack 指出：OpenAI 沒公布價格、用了多少運算，也沒說修改過的路由器韌體做了哪些測試，確定可以放到真正的產品上。12 月 31 日補充：OpenAI 的模型頁後來列出價格，每 100 萬個輸入 token 40 美元、輸出 token 200 美元，仍然要通過審核才能用。The New Stack 的母公司也投資 OpenAI。
 - 本站由 Anthropic 的 Claude 協助撰寫，Anthropic 是 OpenAI 的競爭對手，圖一也比較了 Anthropic 的模型。
 
 ## 本站觀點：同一把鑰匙，兩邊都能用
